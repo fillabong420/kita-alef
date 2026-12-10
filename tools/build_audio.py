@@ -38,7 +38,9 @@ h=lambda x:hashlib.sha1(x.encode()).hexdigest()[:12]
 if not SENT:  # first run with this file: clips whose text needs no fix are already right
   for V0,t0,l0,k0 in jobs:
     if os.path.exists(f'{OUT}/{V0}/{k0}.mp3') and respell(t0,l0,V0)==t0: SENT[V0+'/'+k0]=h(t0)
-todo=[j for j in jobs if not os.path.exists(f'{OUT}/{j[0]}/{j[3]}.mp3') or SENT.get(j[0]+'/'+j[3])!=h(respell(j[1],j[2],j[0]))]
+PINNED=json.load(open(os.path.join(OUT,'..','tools','pinned.json'))) if os.path.exists(os.path.join(OUT,'..','tools','pinned.json')) else {}
+# clips picked by ear (tools/pinned.json) are never re-recorded
+todo=[j for j in jobs if (j[0]+'/'+j[3]) not in PINNED and ( not os.path.exists(f'{OUT}/{j[0]}/{j[3]}.mp3') or SENT.get(j[0]+'/'+j[3])!=h(respell(j[1],j[2],j[0])))]
 print('after pronunciation fixes, to make',len(todo),'chars',sum(len(respell(j[1],j[2],j[0])) for j in todo),flush=True)
 def cut_context(wav,mp3):
   out=subprocess.run(['ffmpeg','-hide_banner','-i',wav,'-af','silencedetect=noise=-35dB:d=0.05','-f','null','-'],capture_output=True,text=True).stderr
