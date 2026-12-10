@@ -209,7 +209,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 8</p>
+    <p class="note">גרסה 9</p>
   </div>
 </div>
 
@@ -436,12 +436,14 @@ function checkTrace(){
   if(!g||!u)return;
   const c=cov/g,o=out/u;
   if(c>.5&&o<.35){T.done=true;paintTrace();const extra=addStar();const E=T.set==='en',[p,pd]=praise(E);$('tCheer').textContent=pd+' ⭐';
-    say([[p,E?'en':'he'],...(E?en(`${glyph()} is for ${EN[T.i][1]}`):he(T.set==='num'?`כָּתַבְתָּ ${tName()}`:`כָּתַבְתָּ אֶת הָאוֹת ${tName()}`)),...extra])}
+    say([[p,E?'en':'he'],...(E?en(`${glyph()} is for ${EN[T.i][1]}`):he(T.set==='num'?`כָּתַבְתָּ ${tName()}`:`כָּתַבְתָּ אֶת הָאוֹת ${tName()}`)),...extra],
+      {onDone:()=>{if(mode==='trace'&&T.done&&T.i===at&&T.set===st){clearTimeout(timer);timer=setTimeout(()=>stepT(1),1200)}}});
+    const at=T.i,st=T.set;clearTimeout(timer);timer=setTimeout(()=>{if(mode==='trace'&&T.done&&T.i===at&&T.set===st)stepT(1)},20000)}
   else if(o>.45&&u>40){$('tCheer').textContent='נסו ללכת על הקו ✏️'}
 }
 const ro=new ResizeObserver(()=>{if(!$('trace').classList.contains('hide'))sizeTrace()});ro.observe(cv);
 $('tSets').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;T.set=b.dataset.set;T.i=0;startTrace();clearTrace()});
-const stepT=d=>{const n=TS[T.set].length;T.i=(T.i+d+n)%n;startTrace();clearTrace()};
+const stepT=d=>{clearTimeout(timer);const n=TS[T.set].length;T.i=(T.i+d+n)%n;startTrace();clearTrace()};
 $('tNext').addEventListener('click',()=>stepT(1));$('tPrev').addEventListener('click',()=>stepT(-1));
 $('tClear').addEventListener('click',clearTrace);$('tSay').addEventListener('click',tSpeak);
 
