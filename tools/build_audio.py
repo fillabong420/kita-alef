@@ -16,20 +16,52 @@ jobs=[]
 for V in VOICES:
   os.makedirs(f'{OUT}/{V}',exist_ok=True)
   for it in items: jobs.append((V,it['t'],it['l'],it['ids'][V]))
-todo=[j for j in jobs if not os.path.exists(f'{OUT}/{j[0]}/{j[3]}.mp3')]
-print('total',len(jobs),'to make',len(todo),'chars',sum(len(j[1]) for j in todo),flush=True)
+print('total',len(jobs),flush=True)
+# ---- pronunciation fixes (chosen by ear) ----
+import re,hashlib,subprocess,tempfile
+HEB='\u05B0-\u05EA'
+FIX_ALL={'שָׁלוֹשׁ':'שלוש','חָמֵשׁ':'חָמֵש','שֵׁשׁ':'שֵש','שֶׁבַע':'שבע','שְׁמוֹנֶה':'שמונה','תֵּשַׁע':'תשע','עֶשְׂרִים':'עֶסְרִים',
+  'לְשָׁלוֹשׁ':'לשלוש','לְחָמֵשׁ':'לְחָמֵש','לְשֵׁשׁ':'לְשֵש','לְשֶׁבַע':'לשבע','לִשְׁמוֹנֶה':'לשמונה','לְתֵשַׁע':'לתשע','לְעֶשְׂרִים':'לְעֶסְרִים',
+  'אֶפֶס':'0','לְאֶפֶס':'ל-0'}
+FIX_VOICE={'Leda':{'עֶשֶׂר':'eser','לְעֶשֶׂר':'לְ-eser'},'Puck':{'עֶשֶׂר':'eser','לְעֶשֶׂר':'לְ-eser'}}
+TRIM={'אֶפֶס':'המספר, 0.','אֶפֶס?':'המספר, 0?'}   # said on their own: record with context, then cut the context off
+def respell(t,l,V):
+  if l!='he': return t
+  if t in TRIM: return TRIM[t]
+  m={**FIX_ALL,**FIX_VOICE.get(V,{})}
+  for w in sorted(m,key=len,reverse=True):
+    t=re.sub(f'(?<![{HEB}]){re.escape(w)}(?![{HEB}])',m[w],t)
+  return t
+SENT_F=os.path.join(OUT,'..','tools','sent.json')
+SENT=json.load(open(SENT_F)) if os.path.exists(SENT_F) else {}
+h=lambda x:hashlib.sha1(x.encode()).hexdigest()[:12]
+if not SENT:  # first run with this file: clips whose text needs no fix are already right
+  for V0,t0,l0,k0 in jobs:
+    if os.path.exists(f'{OUT}/{V0}/{k0}.mp3') and respell(t0,l0,V0)==t0: SENT[V0+'/'+k0]=h(t0)
+todo=[j for j in jobs if not os.path.exists(f'{OUT}/{j[0]}/{j[3]}.mp3') or SENT.get(j[0]+'/'+j[3])!=h(respell(j[1],j[2],j[0]))]
+print('after pronunciation fixes, to make',len(todo),'chars',sum(len(respell(j[1],j[2],j[0])) for j in todo),flush=True)
+def cut_context(wav,mp3):
+  out=subprocess.run(['ffmpeg','-hide_banner','-i',wav,'-af','silencedetect=noise=-35dB:d=0.05','-f','null','-'],capture_output=True,text=True).stderr
+  st=[float(x) for x in re.findall(r'silence_start: ([\d.]+)',out)];en=[float(x) for x in re.findall(r'silence_end: ([\d.]+)',out)]
+  g=[(a,b) for a,b in zip(st,en) if a>0.45 and b-a>=0.15]
+  if not g: raise RuntimeError('no pause to cut at')
+  subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-ss',str(g[0][1]-0.03),'-i',wav,'-af','afade=t=in:d=0.015,silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-45dB','-ar','24000','-b:a','64k',mp3],check=True)
 lock=threading.Lock();done=[0];chars=[0];fails=[]
 def synth(j):
-  V,t,l,k=j;lang='he-IL' if l=='he' else 'en-US'
-  body=json.dumps({"input":{"text":t},"voice":{"languageCode":lang,"name":f"{lang}-Chirp3-HD-{V}"},"audioConfig":{"audioEncoding":"MP3","sampleRateHertz":24000}}).encode()
+  V,t0,l,k=j;lang='he-IL' if l=='he' else 'en-US';t=respell(t0,l,V);trim=l=='he' and t0 in TRIM
+  body=json.dumps({"input":{"text":t},"voice":{"languageCode":lang,"name":f"{lang}-Chirp3-HD-{V}"},"audioConfig":{"audioEncoding":"LINEAR16" if trim else "MP3","sampleRateHertz":24000}}).encode()
   for attempt in range(8):
     try:
       r=urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize",data=body,headers={"Content-Type":"application/json","X-Goog-Api-Key":KEY})
       a=base64.b64decode(json.load(urllib.request.urlopen(r,timeout=60))["audioContent"])
-      open(f'{OUT}/{V}/{k}.mp3','wb').write(a)
+      if trim:
+        w=tempfile.mktemp(suffix='.wav');open(w,'wb').write(a);cut_context(w,f'{OUT}/{V}/{k}.mp3');os.remove(w)
+      else: open(f'{OUT}/{V}/{k}.mp3','wb').write(a)
+      with lock: SENT[V+'/'+k]=h(t)
       with lock:
         done[0]+=1;chars[0]+=len(t)
-        if done[0]%250==0: print(done[0],'done',chars[0],'chars',flush=True)
+        if done[0]%250==0:
+          print(done[0],'done',chars[0],'chars',flush=True);json.dump(SENT,open(SENT_F,'w'),ensure_ascii=False,indent=0)
       return
     except urllib.error.HTTPError as e:
       if e.code in (429,500,503): time.sleep(2**attempt);continue
@@ -45,4 +77,5 @@ for V in VOICES:
     if f.endswith('.mp3') and (V,f[:-4]) not in used: os.remove(f'{OUT}/{V}/{f}')
 keys=sorted({j[3] for j in jobs if os.path.exists(f'{OUT}/{j[0]}/{j[3]}.mp3')})
 json.dump({"voices":VOICES,"keys":keys},open(f'{OUT}/index.json','w'))
+json.dump(SENT,open(SENT_F,'w'),ensure_ascii=False,indent=0)
 print('made',done[0],'chars',chars[0],'fails',len(fails));[print(f) for f in fails[:5]]
