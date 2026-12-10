@@ -38,6 +38,11 @@ def synth(j):
       time.sleep(2**attempt)
   fails.append((j,'retries',''))
 with ThreadPoolExecutor(8) as ex: list(ex.map(synth,todo))
+# prune clips no longer used
+used={(j[0],j[3]) for j in jobs}
+for V in VOICES:
+  for f in os.listdir(f'{OUT}/{V}'):
+    if f.endswith('.mp3') and (V,f[:-4]) not in used: os.remove(f'{OUT}/{V}/{f}')
 keys=sorted({j[3] for j in jobs if os.path.exists(f'{OUT}/{j[0]}/{j[3]}.mp3')})
 json.dump({"voices":VOICES,"keys":keys},open(f'{OUT}/index.json','w'))
 print('made',done[0],'chars',chars[0],'fails',len(fails));[print(f) for f in fails[:5]]

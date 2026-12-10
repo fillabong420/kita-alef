@@ -265,7 +265,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 16</p>
+    <p class="note">גרסה 17</p>
   </div>
 </div>
 
@@ -430,7 +430,7 @@ const PB={
   tenAsk:(a,T)=>he(`${NUM[a]} וְעוֹד כַּמָּה שָׁוֶה ${NUML[T]}?`),tenRight:(a,T)=>he(`${NUM[a]} וְעוֹד ${NUM[T-a]} שָׁוֶה ${NUML[T]}`),tenHint:()=>he('סִפְרוּ אֶת הָעִגּוּלִים הָרֵיקִים'),
   cmpAsk:big=>he(big?'אֵיזֶה מִסְפָּר גָּדוֹל יוֹתֵר?':'אֵיזֶה מִסְפָּר קָטָן יוֹתֵר?'),cmpRight:(hi,lo)=>he(`${NUM[hi]} גָּדוֹל יוֹתֵר, ${NUM[lo]} קָטָן יוֹתֵר`),
   cmpWrong:(v,big)=>he(`${NUM[v]} ${big?'קָטָן':'גָּדוֹל'} יוֹתֵר`),
-  cntAsk:()=>he('כַּמָּה יֵשׁ? בּוֹאוּ נִסְפֹּר'),cntTotal:n=>he(`יֵשׁ ${NUM[n]}!`),cntAgain:()=>he('בּוֹאוּ נִסְפֹּר שׁוּב'),
+  cntAsk:()=>he('כמה יש? בואו נספור'),cntTotal:n=>he(`יש ${strip(NUM[n])}!`),cntAgain:()=>he('בּוֹאוּ נִסְפֹּר שׁוּב'),
   numAsk:t=>he(`אֵיפֹה הַמִּסְפָּר ${NUM[t]}?`),
   seqAsk:()=>he('אֵיזֶה מִסְפָּר חָסֵר?'),seqRight:s=>he([s,s+1,s+2,s+3].map(x=>NUM[x]).join(', ')),
   patAsk:()=>he('מָה בָּא בַּהֶמְשֵׁךְ?'),shapeIs:(s,c)=>he(`זֶה ${s[1]} ${c[1]}`),
@@ -447,7 +447,7 @@ const PB={
   esndAsk:d=>en(`${d[1]}. Which letter does ${d[1]} start with?`),esndRight:d=>en(`${d[1]} starts with ${d[0]}. ${d[0]} says ${PHON[d[0]]}`),esndSays:L=>en(`${L} says ${PHON[L]}`),
   trAsk:(set,i)=>set==='en'?en(`Let's write the letter ${EN[i][0]}`):set==='num'?he(`כּוֹתְבִים אֶת הַמִּסְפָּר ${NUM[i]}`):he(`כּוֹתְבִים אֶת הָאוֹת ${HE[i][1]}`),
   trDone:(set,i)=>set==='en'?en(`${EN[i][0]} is for ${EN[i][1]}`):set==='num'?he(`הַמִּסְפָּר ${NUM[i]} כָּתוּב יָפֶה!`):he(`הָאוֹת ${HE[i][1]} כְּתוּבָה יָפֶה!`),
-  stkNew:s=>he(`יֵשׁ מַדְבֵּקָה חֲדָשָׁה בָּאַלְבּוֹם: ${s[1]}!`),stkName:s=>he(s[1]),wow:()=>he('וָואוּ! עוֹד עֶשֶׂר כּוֹכָבִים!'),
+  stkNew:s=>he(`יש מדבקה חדשה באלבום: ${s[2]}!`),stkName:s=>he(s[1]),wow:()=>he('וָואוּ! עוֹד עֶשֶׂר כּוֹכָבִים!'),
   tapHe:()=>he('לוֹחֲצִים עַל אוֹת וְשׁוֹמְעִים'),tapEn:()=>en('Tap a letter to hear it'),album:()=>he('הָאַלְבּוֹם שֶׁלִּי'),
   voiceOn:()=>he('הַהַקְרָאָה פּוֹעֶלֶת'),hello:()=>he('שָׁלוֹם! בּוֹחֲרִים מִשְׂחָק'),hi:()=>he('שָׁלוֹם!'),
   testHe:()=>he('שָׁלוֹם! בּוֹאוּ נִלְמַד יַחַד'),testEn:()=>en('Hello! Let us learn together'),rateHe:()=>he('כָּכָה אֲנִי מְדַבֶּרֶת')
