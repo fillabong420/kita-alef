@@ -265,7 +265,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 15</p>
+    <p class="note">גרסה 16</p>
   </div>
 </div>
 
@@ -327,6 +327,11 @@ const blobs=new Map();
 function getClip(url){if(!blobs.has(url))blobs.set(url,fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{blobs.delete(url);throw e}));return blobs.get(url)}
 const warm=parts=>{(parts||[]).forEach(([t,l])=>{const u=clipUrl(t,l);if(u)getClip(u).catch(()=>{})})};
 const AU=new Audio();AU.preload='auto';
+/* phones only allow sound that starts from a tap: play a silent blip on the first tap so later clips may play */
+const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+let unlocked=false;
+const unlock=()=>{if(unlocked)return;unlocked=true;try{AU.src=SIL;const p=AU.play();if(p&&p.catch)p.catch(()=>{unlocked=false})}catch(e){unlocked=false}};
+document.addEventListener('pointerdown',unlock,true);document.addEventListener('keydown',unlock,true);
 const clipRate=()=>S.rate<0.8?0.85:S.rate>0.9?1.15:1;
 const spin=on=>{const x=$('spin');if(x)x.classList.toggle('hide',!on)};
 function speakTTS(t,l,start,end){
@@ -802,7 +807,7 @@ function paintSet(){
   if(!('speechSynthesis'in window)){$('vInfo').textContent='הדפדפן הזה לא תומך בדיבור. נסו Chrome או Safari.';return}
   const h=voiceFor('he'),e=voiceFor('en');
   for(const[l,id]of[['he','vHe'],['en','vEn']]){const cur=voiceFor(l);$(id).innerHTML=voicesOf(l).map(v=>`<option value="${esc(v.name)}"${cur&&v.name===cur.name?' selected':''}>${esc(v.name)}${GOOD.test(v.name)?' ⭐':''}</option>`).join('')||'<option>לא נמצא קול</option>'}
-  $('vInfo').textContent=h?'':'לא נמצא קול בעברית ❗';
+  $('vInfo').textContent=(VOICES[S.voice]?(MAN?`✅ ההקלטות של ${S.voice==='leda'?'לדה':'פאק'} פעילות (${MAN.size} קטעים).`:'⚠️ ההקלטות לא זמינות כאן, לכן משתמשים בקול הטאבלט. הן עובדות רק בכתובת fillabong420.github.io/kita-alef'):'משתמשים בקול הטאבלט.')+(h?'':' · לא נמצא קול בעברית במכשיר ❗');
 }
 function openSet(){armed=null;$('dlg').classList.remove('hide');paintSet()}
 let gateAns=0;
