@@ -1,6 +1,6 @@
 // Offline support. The app page is fetched fresh when online (so updates arrive),
 // and served from the cache when offline. Bump VERSION on every release.
-const VERSION = 'kita-alef-v11';
+const VERSION = 'kita-alef-v12';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {

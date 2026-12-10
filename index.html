@@ -88,6 +88,8 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 .q .op{color:var(--c1)}
 .box{min-width:1.3em;padding:0 .1em;border-radius:18px;background:var(--card2);box-shadow:inset 0 -5px 0 rgba(0,0,0,.08);text-align:center}
 .box.miss{color:var(--c1)}
+.box.fill{color:var(--c2);background:light-dark(#dcf7ee,#1f4d44);animation:pop .6s}
+.pat .sv.fill{animation:pop .6s;filter:drop-shadow(0 0 6px rgba(43,191,154,.9))}
 .objs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin:10px 0 4px;direction:ltr;min-height:50px}
 .grp{display:flex;flex-wrap:wrap;gap:4px;max-width:46%;justify-content:center;font-size:clamp(28px,5vw,42px)}
 .grp.full{max-width:100%;font-size:clamp(40px,8vw,64px);gap:10px 16px}
@@ -210,7 +212,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 11</p>
+    <p class="note">גרסה 12</p>
   </div>
 </div>
 
@@ -328,14 +330,14 @@ const GAMES={
   seq:{t:'מה חסר?',make(){
     if(Math.random()<.5){const hi=Math.min(Math.max(maxN(),10),20);const s=rnd(hi-2),k=1+rnd(3),arr=[s,s+1,s+2,s+3],c=arr[k];
       return{top:`<p class="prompt">איזה מספר חסר?</p>`+qLine(...arr.map((x,i)=>i===k?'?':String(x))).replace(/<span>(\d+)<\/span>/g,'<span class="box">$1</span>'),
-        opts:numOpts(near(c,0,hi+3)),v:c,ask:he('אֵיזֶה מִסְפָּר חָסֵר?'),right:he(arr.map(x=>NUM[x]).join(', ')),wrong:o=>he(`${NUM[o.v]}? נַסּוּ שׁוּב`)}}
+        opts:numOpts(near(c,0,hi+3)),v:c,reveal(){const b=document.querySelector('#gTop .box.miss');if(b){b.textContent=c;b.classList.add('fill')}},ask:he('אֵיזֶה מִסְפָּר חָסֵר?'),right:he(arr.map(x=>NUM[x]).join(', ')),wrong:o=>he(`${NUM[o.v]}? נַסּוּ שׁוּב`)}}
     const byColor=Math.random()<.5,col=pick(CL),shp=pick(SH);
     const units=byColor?shuffle(CL.slice()).slice(0,3).map(c=>({k:shp[0],c:c[0],w:`${shp[1]} ${c[1]}`})):shuffle(SH.slice()).slice(0,3).map(s=>({k:s[0],c:col[0],w:`${s[1]} ${col[1]}`}));
     const tp=pick(['AB','AAB','ABB','ABC']),idx=[...tp].map(ch=>ch.charCodeAt(0)-65);
     const seq=Array.from({length:7},(_,i)=>idx[i%idx.length]),ans=seq[6],used=[...new Set(idx)];
     const opts=shuffle(units.filter((u,i)=>used.includes(i)||i===2).map((u,i)=>({v:units.indexOf(u),h:svg(u.k,u.c),cls:'lite'})));
     return{top:`<p class="prompt">מה בא בהמשך?</p><div class="pat">${seq.slice(0,6).map(i=>svg(units[i].k,units[i].c)).join('')}<span class="qm">?</span></div>`,
-      cols:opts.length,opts,v:ans,ask:he('מָה בָּא בַּהֶמְשֵׁךְ?'),right:he(`${units[ans].w}`),wrong:o=>he(`זֶה ${units[o.v].w}. נַסּוּ שׁוּב`)}}},
+      cols:opts.length,opts,v:ans,reveal(){const q=document.querySelector('#gTop .qm');if(q)q.outerHTML=svg(units[ans].k,units[ans].c).replace('class="sv"','class="sv fill"')},ask:he('מָה בָּא בַּהֶמְשֵׁךְ?'),right:he(`${units[ans].w}`),wrong:o=>he(`זֶה ${units[o.v].w}. נַסּוּ שׁוּב`)}}},
   snd:{t:'צליל פותח',make(){const ls=Object.keys(WB),L=pick(ls),w=pick(WB[L]);
     const others=shuffle(ls.filter(x=>!sameSound(x,L))).slice(0,2).map(x=>[x,pick(WB[x])]);
     const opts=shuffle([[L,w],...others].map(([l,ww])=>({v:l,w:ww[0],h:`<span class="em">${ww[1]}</span><small>${ww[0]}</small>`,cls:'lite'})));
@@ -378,7 +380,7 @@ function nextQ(){
 }
 $('gAns').addEventListener('click',e=>{
   const b=e.target.closest('.a');if(!b||G.done)return;const i=+b.dataset.i,o=G.opts[i];
-  if(i===G.ok){G.done=true;b.classList.add('ok');const extra=addStar();const E=G.en||gen.en;const[p,pd]=praise(E);
+  if(i===G.ok){G.done=true;b.classList.add('ok');if(G.reveal)G.reveal();const extra=addStar();const E=G.en||gen.en;const[p,pd]=praise(E);
     $('gCheer').textContent=pd+' ⭐';const q=G;
     say([[p,E?'en':'he'],...G.right,...extra],{
       onEach:k=>{if(q.count&&k>=1&&k<=q.count){const it=document.querySelectorAll('#gTop .grp.gray span')[k-1];if(it)it.classList.add('lit')}},
