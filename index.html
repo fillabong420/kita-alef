@@ -96,6 +96,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 .grp.rtl{direction:rtl}
 .grp.gray span{display:inline-block;filter:grayscale(1);opacity:.6;transition:filter .35s,opacity .35s,transform .35s}
 .grp.gray span.lit{filter:none;opacity:1;transform:scale(1.2)}
+.grp span{transition:opacity .35s,filter .35s}
 .grp span.gone{opacity:.25;text-decoration:line-through;filter:grayscale(1)}
 .bigL{font-size:clamp(100px,20vw,170px);font-weight:900;line-height:1;text-align:center}
 .pat{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;direction:ltr}
@@ -212,7 +213,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 12</p>
+    <p class="note">גרסה 13</p>
   </div>
 </div>
 
@@ -310,10 +311,11 @@ const GAMES={
     const w=`${NUM[a]} וְעוֹד ${NUM[b]}`;
     return{top:qLine(String(a),'+',String(b),'=','?')+`<div class="objs">${grp(a,o)}<b style="font-size:40px;color:var(--c1)">+</b>${grp(b,o2)}</div>`,
       opts:numOpts(near(c,0,m)),v:c,ask:he(`כַּמָּה זֶה ${w}?`),right:he(`${w} שָׁוֶה לְ${strip(NUM[c])}`),wrong:o=>he(`${NUM[o.v]}? נַסּוּ שׁוּב`)}}},
-  sub:{t:'חיסור',make(){const m=maxN();const a=1+rnd(m),b=rnd(a+1),c=a-b,o=pick(OBJ);
+  sub:{t:'חיסור',make(){const m=maxN();const a=1+rnd(m),b=Math.random()<.08?0:1+rnd(a),c=a-b,o=pick(OBJ);
+    const cross=()=>{const it=[...document.querySelectorAll('#gTop .grp span')];it.slice(a-b).forEach((x,i)=>setTimeout(()=>x.classList.add('gone'),i*250))};
     const w=`${NUM[a]} פָּחוֹת ${NUM[b]}`;
-    return{top:qLine(String(a),'−',String(b),'=','?')+`<div class="objs">${grp(a,o,b)}</div>`,
-      opts:numOpts(near(c,0,m)),v:c,ask:he(`כַּמָּה זֶה ${w}?`),right:he(`${w} שָׁוֶה לְ${strip(NUM[c])}`),wrong:o=>he(`${NUM[o.v]}? נַסּוּ שׁוּב`)}}},
+    return{top:qLine(String(a),'−',String(b),'=','?')+`<div class="objs">${grp(a,o,0)}</div>`,reveal:cross,hint:cross,
+      opts:numOpts(near(c,0,m)),v:c,ask:he(`כַּמָּה זֶה ${w}?`),right:he(`${w} שָׁוֶה לְ${strip(NUM[c])}`),wrong:o=>he(b?`${NUM[o.v]}? בּוֹאוּ נוֹרִיד ${NUM[b]} וְנִסְפֹּר מָה נִשְׁאַר`:`${NUM[o.v]}? פָּחוֹת אֶפֶס זֶה לֹא מוֹרִידִים כְּלוּם. נַסּוּ שׁוּב`)}}},
   cmp:{t:'גדול או קטן',make(){const m=maxN();let a=rnd(m+1),b;do{b=rnd(m+1)}while(b===a);const big=Math.random()<.5,o=pick(OBJ);
     const hi=Math.max(a,b),lo=Math.min(a,b);
     return{top:`<p class="prompt">${big?'🐘 איזה מספר גדול יותר?':'🐭 איזה מספר קטן יותר?'}</p>`,cols:2,
@@ -380,13 +382,13 @@ function nextQ(){
 }
 $('gAns').addEventListener('click',e=>{
   const b=e.target.closest('.a');if(!b||G.done)return;const i=+b.dataset.i,o=G.opts[i];
-  if(i===G.ok){G.done=true;b.classList.add('ok');if(G.reveal)G.reveal();const extra=addStar();const E=G.en||gen.en;const[p,pd]=praise(E);
+  if(i===G.ok){G.done=true;b.classList.add('ok');if(G.reveal&&!G.hinted)G.reveal();const extra=addStar();const E=G.en||gen.en;const[p,pd]=praise(E);
     $('gCheer').textContent=pd+' ⭐';const q=G;
     say([[p,E?'en':'he'],...G.right,...extra],{
       onEach:k=>{if(q.count&&k>=1&&k<=q.count){const it=document.querySelectorAll('#gTop .grp.gray span')[k-1];if(it)it.classList.add('lit')}},
       onDone:()=>{if(G===q){clearTimeout(timer);timer=setTimeout(nextQ,1200)}}});
     timer=setTimeout(nextQ,30000)}
-  else{b.classList.add('no');say(G.wrong?G.wrong(o):he('נַסּוּ שׁוּב'))}
+  else{b.classList.add('no');if(G.hint&&!G.hinted){G.hinted=1;G.hint()}say(G.wrong?G.wrong(o):he('נַסּוּ שׁוּב'))}
 });
 $('gSay').addEventListener('click',()=>say(G.ask));
 $('gNext').addEventListener('click',nextQ);
