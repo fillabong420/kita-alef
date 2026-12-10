@@ -188,6 +188,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 .opt.on{background:var(--ink);color:var(--bg)}
 .opt.warn{background:var(--c1);color:#fff}
 .note{font-size:15px;opacity:.85}
+.sel{flex:1;min-height:48px;font:inherit;font-size:16px;padding:8px 12px;border-radius:14px;border:0;background:var(--bg);color:var(--ink)}
 </style>
 <div class="dlg hide" id="dlg" role="dialog" aria-label="הגדרות">
   <div class="board">
@@ -197,13 +198,15 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <div class="row"><button class="opt" id="resetStars">איפוס כוכבים</button></div>
     <h3>דיבור</h3>
     <div class="row"><span>מהירות:</span><button class="opt" data-rate="0.7">איטי</button><button class="opt" data-rate="0.85">רגיל</button><button class="opt" data-rate="1">מהיר</button></div>
+    <div class="row"><label for="vHe" style="min-width:5em">קול בעברית:</label><select id="vHe" class="sel"></select></div>
+    <div class="row"><label for="vEn" style="min-width:5em">English:</label><select id="vEn" class="sel en"></select></div>
     <div class="row"><button class="opt" id="testHe">🔊 בדיקת עברית</button><button class="opt en" id="testEn">🔊 English test</button></div>
     <p class="note" id="vInfo"></p>
-    <p class="note">אם אין קול בעברית: באנדרואיד נכנסים להגדרות ← שפה וקלט ← המרת טקסט לדיבור ← מנוע Google, ומורידים "עברית". באייפד נכנסים להגדרות ← נגישות ← תוכן מוקרא ← קולות ← עברית.</p>
+    <p class="note">טיפ לקול טבעי יותר: קולות עם ⭐ הם בדרך כלל האיכותיים. אם אין קול בעברית או שהוא רובוטי: באנדרואיד נכנסים להגדרות ← שפה וקלט ← המרת טקסט לדיבור ← מנוע Google, ומורידים "עברית" (ובאפשרויות הקול בוחרים קול אחר אם יש). באייפד נכנסים להגדרות ← נגישות ← תוכן מוקרא ← קולות ← עברית ומורידים את "כרמית (משופר)", ואז סוגרים ופותחים את האפליקציה.</p>
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 4</p>
+    <p class="note">גרסה 5</p>
   </div>
 </div>
 
@@ -248,7 +251,9 @@ const maxN=()=>(K()&&K().max)||10;
 let voices=[];
 const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
 if('speechSynthesis'in window){loadV();speechSynthesis.onvoiceschanged=loadV}
-const voiceFor=l=>{const ids=l==='he'?['he','iw']:['en'];const m=voices.filter(v=>ids.some(i=>v.lang.toLowerCase().replace('_','-').startsWith(i)));return m.find(v=>/google|enhanced|premium|carmit/i.test(v.name))||m[0]};
+const voicesOf=l=>{const ids=l==='he'?['he','iw']:['en'];return voices.filter(v=>ids.some(i=>v.lang.toLowerCase().replace('_','-').startsWith(i)))};
+const GOOD=/natural|neural|premium|enhanced|network|online|siri|wavenet|google/i;
+const voiceFor=l=>{const m=voicesOf(l),want=l==='he'?S.vHe:S.vEn;return m.find(v=>v.name===want)||m.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||m.find(v=>GOOD.test(v.name))||(l==='en'&&m.find(v=>/en-us/i.test(v.lang)))||m[0]};
 function say(parts){
   if(!('speechSynthesis'in window))return;
   try{speechSynthesis.cancel();
@@ -452,7 +457,8 @@ function paintSet(){
   loadV();
   if(!('speechSynthesis'in window)){$('vInfo').textContent='הדפדפן הזה לא תומך בדיבור. נסו Chrome או Safari.';return}
   const h=voiceFor('he'),e=voiceFor('en');
-  $('vInfo').textContent=`קול עברית: ${h?h.name:'לא נמצא ❗'} · English: ${e?e.name:'not found ❗'}`;
+  for(const[l,id]of[['he','vHe'],['en','vEn']]){const cur=voiceFor(l);$(id).innerHTML=voicesOf(l).map(v=>`<option value="${esc(v.name)}"${cur&&v.name===cur.name?' selected':''}>${esc(v.name)}${GOOD.test(v.name)?' ⭐':''}</option>`).join('')||'<option>לא נמצא קול</option>'}
+  $('vInfo').textContent=h?'':'לא נמצא קול בעברית ❗';
 }
 $('setBtn').addEventListener('click',()=>{armed=null;$('dlg').classList.remove('hide');paintSet()});
 $('closeDlg').addEventListener('click',()=>$('dlg').classList.add('hide'));
@@ -466,6 +472,8 @@ $('dlg').addEventListener('click',e=>{
   if(b.dataset.del){const id=+b.dataset.del;if(armed==='del'+id){S.kids=S.kids.filter(k=>k.id!==id);if(S.cur===id)S.cur=S.kids[0]?S.kids[0].id:0;save();paintKid();armed=null}else{armed='del'+id;paintSet();return}}
   if(b.id!=='closeDlg')paintSet();
 });
+$('vHe').addEventListener('change',e=>{S.vHe=e.target.value;save();say(he('שָׁלוֹם! בּוֹאוּ נִלְמַד יַחַד'))});
+$('vEn').addEventListener('change',e=>{S.vEn=e.target.value;save();say(en('Hello! Let us learn together'))});
 $('testHe').addEventListener('click',()=>say(he('שָׁלוֹם! בּוֹאוּ נִלְמַד יַחַד')));
 $('testEn').addEventListener('click',()=>say(en('Hello! Let us learn together')));
 
