@@ -45,6 +45,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--c3);outline-off
   <h1 id="title">מוכנים לכיתה א</h1>
   <button class="pill" id="kidBtn" aria-label="החלפת ילד"></button>
   <button class="pill" data-go="album" aria-label="כוכבים ואלבום"><span class="star">★</span><b id="stars">0</b></button>
+  <span class="pill hide" id="spin" aria-live="polite">⏳</span>
   <button class="pill" id="muteBtn" aria-label="השתקה"></button>
   <button class="pill" id="setBtn" aria-label="הגדרות להורים">⚙️</button>
 </header>
@@ -254,6 +255,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <div class="row"><span>מספרים עד:</span><button class="opt" data-max="5">5</button><button class="opt" data-max="10">10</button><button class="opt" data-max="20">20</button></div>
     <div class="row"><button class="opt" id="resetStars">איפוס כוכבים</button></div>
     <h3>דיבור</h3>
+    <div class="row"><span>קול:</span><button class="opt" data-voice="leda">לדה (אישה)</button><button class="opt" data-voice="puck">פאק (גבר)</button><button class="opt" data-voice="device">קול הטאבלט</button></div>
     <div class="row"><span>מהירות:</span><button class="opt" data-rate="0.7">איטי</button><button class="opt" data-rate="0.85">רגיל</button><button class="opt" data-rate="1">מהיר</button></div>
     <div class="row"><label for="vHe" style="min-width:5em">קול בעברית:</label><select id="vHe" class="sel"></select></div>
     <div class="row"><label for="vEn" style="min-width:5em">English:</label><select id="vEn" class="sel en"></select></div>
@@ -263,7 +265,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 14</p>
+    <p class="note">גרסה 15</p>
   </div>
 </div>
 
@@ -312,19 +314,51 @@ const voicesOf=l=>{const ids=l==='he'?['he','iw']:['en'];return voices.filter(v=
 const GOOD=/natural|neural|premium|enhanced|network|online|siri|wavenet|google/i;
 const voiceFor=l=>{const m=voicesOf(l),want=l==='he'?S.vHe:S.vEn;return m.find(v=>v.name===want)||m.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||m.find(v=>GOOD.test(v.name))||(l==='en'&&m.find(v=>/en-us/i.test(v.lang)))||m[0]};
 let sayId=0;
+/* recorded voices: clips made ahead of time with Google Chirp 3 HD, listed in audio/index.json.
+   A phrase with no clip (or no network) is spoken by the device voice instead. */
+const VOICES={leda:'Leda',puck:'Puck'};
+if(!S.voice)S.voice='leda';
+let MAN=null;
+fetch('audio/index.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)MAN=new Set(j.keys)}).catch(()=>{});
+const fnv=(bytes,h)=>{for(const b of bytes){h^=b;h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,'0')};
+const clipId=(V,t,l)=>{const b=new TextEncoder().encode(`${V}|${l}|${t}`);return fnv(b,0x811c9dc5)+fnv(b.slice().reverse(),0x01000193)};
+function clipUrl(t,l){const V=VOICES[S.voice];if(!MAN||!V)return null;const k=clipId(V,t,l);return MAN.has(k)?`audio/${V}/${k}.mp3`:null}
+const blobs=new Map();
+function getClip(url){if(!blobs.has(url))blobs.set(url,fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{blobs.delete(url);throw e}));return blobs.get(url)}
+const warm=parts=>{(parts||[]).forEach(([t,l])=>{const u=clipUrl(t,l);if(u)getClip(u).catch(()=>{})})};
+const AU=new Audio();AU.preload='auto';
+const clipRate=()=>S.rate<0.8?0.85:S.rate>0.9?1.15:1;
+const spin=on=>{const x=$('spin');if(x)x.classList.toggle('hide',!on)};
+function speakTTS(t,l,start,end){
+  if(!('speechSynthesis'in window)){start();setTimeout(end,600);return}
+  try{const u=new SpeechSynthesisUtterance(t);u.lang=l==='he'?'he-IL':'en-US';const v=voiceFor(l);if(v)u.voice=v;u.rate=S.rate;u.onstart=start;u.onend=end;u.onerror=end;speechSynthesis.speak(u)}catch(e){start();setTimeout(end,600)}
+}
 /* say(parts,{onEach(i),onDone()}): onEach fires as part i starts; onDone once, after the last part ends */
 function say(parts,o={}){
   const id=++sayId;let fin=false;const done=()=>{if(fin||id!==sayId)return;fin=true;o.onDone&&o.onDone()};
-  if(S.muted||!('speechSynthesis'in window)||!parts.length){parts.forEach((_,i)=>setTimeout(()=>{if(id===sayId&&o.onEach)o.onEach(i)},i*550));setTimeout(done,parts.length*550+900);return}
-  try{speechSynthesis.cancel();
-  parts.forEach(([t,l],i)=>{const u=new SpeechSynthesisUtterance(t);u.lang=l==='he'?'he-IL':'en-US';const v=voiceFor(l);if(v)u.voice=v;u.rate=S.rate;
-    u.onstart=()=>{if(id===sayId&&o.onEach)o.onEach(i)};
-    if(i===parts.length-1){u.onend=done;u.onerror=done}
-    speechSynthesis.speak(u)})}catch(e){parts.forEach((_,i)=>o.onEach&&o.onEach(i));setTimeout(done,1500)}
+  if(S.muted||!parts.length){parts.forEach((_,i)=>setTimeout(()=>{if(id===sayId&&o.onEach)o.onEach(i)},i*550));setTimeout(done,parts.length*550+900);return}
+  try{speechSynthesis.cancel()}catch(e){}
+  AU.pause();spin(false);
+  let i=0;
+  const next=()=>{
+    if(id!==sayId)return;if(i>=parts.length){done();return}
+    const k=i++,[t,l]=parts[k];let moved=false;
+    const go=()=>{if(moved||id!==sayId)return;moved=true;next()};
+    const each=()=>{if(id===sayId&&o.onEach)o.onEach(k)};
+    const tts=()=>speakTTS(t,l,each,go);
+    const url=clipUrl(t,l);
+    if(!url){tts();return}
+    const slow=setTimeout(()=>{if(id===sayId)spin(true)},350);
+    getClip(url).then(src=>{clearTimeout(slow);spin(false);if(id!==sayId)return;
+      AU.src=src;AU.playbackRate=clipRate();AU.onended=go;AU.onerror=()=>{if(!moved)tts()};
+      const p=AU.play();each();if(p&&p.catch)p.catch(()=>{if(id===sayId&&!moved)tts()})})
+     .catch(()=>{clearTimeout(slow);spin(false);if(id===sayId)tts()});
+  };
+  next();
 }
-const hush=()=>{sayId++;try{speechSynthesis.cancel()}catch(e){}};
+const hush=()=>{sayId++;try{speechSynthesis.cancel()}catch(e){}try{AU.pause()}catch(e){}spin(false)};
 function paintMute(){$('muteBtn').textContent=S.muted?'🔇':'🔊';$('muteBtn').setAttribute('aria-label',S.muted?'הפעלת הקראה':'השתקת הקראה')}
-$('muteBtn').addEventListener('click',()=>{S.muted=!S.muted;save();paintMute();if(S.muted)hush();else say(he('הַהַקְרָאָה פּוֹעֶלֶת'))});
+$('muteBtn').addEventListener('click',()=>{S.muted=!S.muted;save();paintMute();if(S.muted)hush();else say(PB.voiceOn())});
 paintMute();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
 const he=t=>[[t,'he']],en=t=>[[t,'en']];
@@ -332,7 +366,7 @@ const he=t=>[[t,'he']],en=t=>[[t,'en']];
 /* ---- kid + stars ---- */
 function paintKid(){const k=K();$('kidBtn').innerHTML=k?`<span style="font-size:1.4em">${k.av}</span>${esc(k.name)}`:'👤';$('stars').textContent=k?k.stars:0;$('albN').textContent=`${nStk(k)}/30`}
 function addStar(){const k=K();if(!k)return[];k.stars++;save();paintKid();
-  if(k.stars%10===0){const n=k.stars/10;if(n<=STK.length){const s=STK[n-1];showPrize(s);return he(`יֵשׁ מַדְבֵּקָה חֲדָשָׁה בָּאַלְבּוֹם: ${s[1]}!`)}return he('וָואוּ! עוֹד עֶשֶׂר כּוֹכָבִים!')}return[]}
+  if(k.stars%10===0){const n=k.stars/10;if(n<=STK.length){const s=STK[n-1];showPrize(s);return PB.stkNew(s)}return PB.wow()}return[]}
 
 /* ---- navigation ---- */
 const SCR=['home','game','letters','trace','who','album'];
@@ -343,9 +377,9 @@ function go(m){
   if(!K()&&m!=='who')m='who';
   if(m==='home'){show('home');return}
   if(m==='who'){show('who','מי משחק?');paintKids();return}
-  if(m==='he'||m==='en'){show('letters',m==='he'?'אותיות בעברית':'English ABC');buildGrid();say(m==='he'?he('לוֹחֲצִים עַל אוֹת וְשׁוֹמְעִים'):en('Tap a letter to hear it'));return}
+  if(m==='he'||m==='en'){show('letters',m==='he'?'אותיות בעברית':'English ABC');buildGrid();say(m==='he'?PB.tapHe():PB.tapEn());return}
   if(m==='trace'){show('trace','כותבים באצבע');startTrace();return}
-  if(m==='album'){show('album','האלבום שלי');paintAlbum();say(he('הָאַלְבּוֹם שֶׁלִּי'));return}
+  if(m==='album'){show('album','האלבום שלי');paintAlbum();say(PB.album());return}
   startGame(m);
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
@@ -380,6 +414,64 @@ const qLine=(...xs)=>'<div class="q">'+xs.map(x=>x==='?'?'<span class="box miss"
 const fillMiss=v=>{const b=document.querySelector('#gTop .box.miss');if(b){b.textContent=v;b.classList.add('fill')}};
 const lc=x=>x.toLowerCase();
 const PHON={A:'ah',B:'buh',C:'kuh',D:'duh',E:'eh',F:'fff',G:'guh',H:'huh',I:'ih',J:'juh',K:'kuh',L:'lll',M:'mmm',N:'nnn',O:'aw',P:'puh',Q:'kwuh',R:'rrr',S:'sss',T:'tuh',U:'uh',V:'vvv',W:'wuh',X:'ks',Y:'yuh',Z:'zzz'};
+/* ---- phrase book: every sentence the app speaks comes from here, so all of them can be recorded ahead of time ---- */
+const NUML=['לְאֶפֶס','לְאַחַת','לִשְׁתַּיִם','לְשָׁלוֹשׁ','לְאַרְבַּע','לְחָמֵשׁ','לְשֵׁשׁ','לְשֶׁבַע','לִשְׁמוֹנֶה','לְתֵשַׁע','לְעֶשֶׂר','לְאַחַת עֶשְׂרֵה','לִשְׁתֵּים עֶשְׂרֵה','לִשְׁלוֹשׁ עֶשְׂרֵה','לְאַרְבַּע עֶשְׂרֵה','לַחֲמֵשׁ עֶשְׂרֵה','לְשֵׁשׁ עֶשְׂרֵה','לִשְׁבַע עֶשְׂרֵה','לִשְׁמוֹנֶה עֶשְׂרֵה','לִתְשַׁע עֶשְׂרֵה','לְעֶשְׂרִים'];
+const PB={
+  again:()=>he('נַסּוּ שׁוּב'),againEn:()=>en('Try again'),
+  num:v=>he(NUM[v]),numQ:v=>he(`${NUM[v]}?`),isNum:v=>he(`זֶה ${NUM[v]}`),
+  addAsk:(a,b)=>he(`כַּמָּה זֶה ${NUM[a]} וְעוֹד ${NUM[b]}?`),addRight:(a,b)=>he(`${NUM[a]} וְעוֹד ${NUM[b]} שָׁוֶה ${NUML[a+b]}`),
+  subAsk:(a,b)=>he(`כַּמָּה זֶה ${NUM[a]} פָּחוֹת ${NUM[b]}?`),subRight:(a,b)=>he(`${NUM[a]} פָּחוֹת ${NUM[b]} שָׁוֶה ${NUML[a-b]}`),
+  subHint:b=>he(b?`בּוֹאוּ נוֹרִיד ${NUM[b]} וְנִסְפֹּר מָה נִשְׁאַר`:'פָּחוֹת אֶפֶס זֶה לֹא מוֹרִידִים כְּלוּם. נַסּוּ שׁוּב'),
+  tenAsk:(a,T)=>he(`${NUM[a]} וְעוֹד כַּמָּה שָׁוֶה ${NUML[T]}?`),tenRight:(a,T)=>he(`${NUM[a]} וְעוֹד ${NUM[T-a]} שָׁוֶה ${NUML[T]}`),tenHint:()=>he('סִפְרוּ אֶת הָעִגּוּלִים הָרֵיקִים'),
+  cmpAsk:big=>he(big?'אֵיזֶה מִסְפָּר גָּדוֹל יוֹתֵר?':'אֵיזֶה מִסְפָּר קָטָן יוֹתֵר?'),cmpRight:(hi,lo)=>he(`${NUM[hi]} גָּדוֹל יוֹתֵר, ${NUM[lo]} קָטָן יוֹתֵר`),
+  cmpWrong:(v,big)=>he(`${NUM[v]} ${big?'קָטָן':'גָּדוֹל'} יוֹתֵר`),
+  cntAsk:()=>he('כַּמָּה יֵשׁ? בּוֹאוּ נִסְפֹּר'),cntTotal:n=>he(`יֵשׁ ${NUM[n]}!`),cntAgain:()=>he('בּוֹאוּ נִסְפֹּר שׁוּב'),
+  numAsk:t=>he(`אֵיפֹה הַמִּסְפָּר ${NUM[t]}?`),
+  seqAsk:()=>he('אֵיזֶה מִסְפָּר חָסֵר?'),seqRight:s=>he([s,s+1,s+2,s+3].map(x=>NUM[x]).join(', ')),
+  patAsk:()=>he('מָה בָּא בַּהֶמְשֵׁךְ?'),shapeIs:(s,c)=>he(`זֶה ${s[1]} ${c[1]}`),
+  sndAsk:L=>he(`אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת ${HEN[L]}?`),sndIs:(w,L)=>he(`${w} מַתְחִילָה בָּאוֹת ${HEN[L]}`),
+  heName:d=>he(d[1]),heAsk:d=>he(`אֵיפֹה הָאוֹת ${d[1]}?`),heLike:d=>he(`${d[1]} כְּמוֹ ${d[2]}`),heIs:L=>he(`זֹאת ${HEN[L]}`),
+  shpAsk:(type,s,c)=>he(type===0?`אֵיפֹה ${s[2]}?`:type===1?`אֵיפֹה הַצֶּבַע ${c[2]}?`:`אֵיפֹה ${s[2]} ${c[2]}?`),
+  enShpAsk:(type,s,c)=>en(type===0?`Where is the ${s[3]}?`:type===1?`Which one is ${c[3]}?`:`Where is the ${c[3]} ${s[3]}?`),
+  enThis:(s,c)=>en(`This is a ${c[3]} ${s[3]}`),enThat:(s,c)=>en(`That is a ${c[3]} ${s[3]}`),
+  ennCntAsk:()=>en("How many? Let's count!"),ennNum:n=>en(ENN[n]),ennTotal:n=>en(`${ENN[n]}!`),ennQ:v=>en(`${ENN[v]}?`),ennAgain:()=>en("Let's count again"),
+  ennAsk:t=>en(`Where is the number ${ENN[t]}?`),ennIs:t=>en(`This is ${ENN[t]}`),ennThat:v=>en(`That is ${ENN[v]}`),
+  enLetter:L=>en(L),enSays:d=>en(`${d[0]} says ${PHON[d[0]]}. ${d[0]} is for ${d[1]}`),
+  enqAsk:(type,L)=>en(type===0?`Where is big ${L}?`:type===1?`Where is small ${lc(L)}?`:`This is big ${L}. Where is small ${lc(L)}?`),
+  enqThat:(type,v)=>en(`That is ${type===0?'big':'small'} ${v}`),
+  esndAsk:d=>en(`${d[1]}. Which letter does ${d[1]} start with?`),esndRight:d=>en(`${d[1]} starts with ${d[0]}. ${d[0]} says ${PHON[d[0]]}`),esndSays:L=>en(`${L} says ${PHON[L]}`),
+  trAsk:(set,i)=>set==='en'?en(`Let's write the letter ${EN[i][0]}`):set==='num'?he(`כּוֹתְבִים אֶת הַמִּסְפָּר ${NUM[i]}`):he(`כּוֹתְבִים אֶת הָאוֹת ${HE[i][1]}`),
+  trDone:(set,i)=>set==='en'?en(`${EN[i][0]} is for ${EN[i][1]}`):set==='num'?he(`הַמִּסְפָּר ${NUM[i]} כָּתוּב יָפֶה!`):he(`הָאוֹת ${HE[i][1]} כְּתוּבָה יָפֶה!`),
+  stkNew:s=>he(`יֵשׁ מַדְבֵּקָה חֲדָשָׁה בָּאַלְבּוֹם: ${s[1]}!`),stkName:s=>he(s[1]),wow:()=>he('וָואוּ! עוֹד עֶשֶׂר כּוֹכָבִים!'),
+  tapHe:()=>he('לוֹחֲצִים עַל אוֹת וְשׁוֹמְעִים'),tapEn:()=>en('Tap a letter to hear it'),album:()=>he('הָאַלְבּוֹם שֶׁלִּי'),
+  voiceOn:()=>he('הַהַקְרָאָה פּוֹעֶלֶת'),hello:()=>he('שָׁלוֹם! בּוֹחֲרִים מִשְׂחָק'),hi:()=>he('שָׁלוֹם!'),
+  testHe:()=>he('שָׁלוֹם! בּוֹאוּ נִלְמַד יַחַד'),testEn:()=>en('Hello! Let us learn together'),rateHe:()=>he('כָּכָה אֲנִי מְדַבֶּרֶת')
+};
+/* every phrase the app can say, for recording ahead of time */
+function allPhrases(){
+  const o=[],add=p=>o.push(...p),R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+  PH.forEach(p=>add(he(p)));PE.forEach(p=>add(en(p)));
+  add(PB.again());add(PB.againEn());
+  R(0,23).forEach(v=>{add(PB.num(v));add(PB.numQ(v));add(PB.isNum(v));add(PB.ennNum(v));add(PB.ennTotal(v));add(PB.ennQ(v));add(PB.ennIs(v));add(PB.ennThat(v))});
+  R(0,19).forEach(a=>R(1,20-a).forEach(b=>{add(PB.addAsk(a,b));add(PB.addRight(a,b))}));
+  R(1,20).forEach(a=>R(0,a).forEach(b=>{add(PB.subAsk(a,b));add(PB.subRight(a,b))}));
+  R(0,20).forEach(b=>add(PB.subHint(b)));
+  [5,10].forEach(T=>R(0,T).forEach(a=>{add(PB.tenAsk(a,T));add(PB.tenRight(a,T))}));add(PB.tenHint());
+  add(PB.cmpAsk(true));add(PB.cmpAsk(false));R(0,20).forEach(hi=>R(0,hi-1).forEach(lo=>add(PB.cmpRight(hi,lo))));R(0,20).forEach(v=>{add(PB.cmpWrong(v,true));add(PB.cmpWrong(v,false))});
+  add(PB.cntAsk());add(PB.cntAgain());R(1,15).forEach(n=>add(PB.cntTotal(n)));
+  R(0,20).forEach(t=>{add(PB.numAsk(t));add(PB.ennAsk(t))});
+  add(PB.seqAsk());R(0,20).forEach(x=>add(PB.seqRight(x)));add(PB.patAsk());
+  SH.forEach(sh=>CL.forEach(c=>{add(PB.shapeIs(sh,c));add(PB.enThis(sh,c));add(PB.enThat(sh,c));add(PB.shpAsk(2,sh,c));add(PB.enShpAsk(2,sh,c))}));
+  SH.forEach(sh=>{add(PB.shpAsk(0,sh,CL[0]));add(PB.enShpAsk(0,sh,CL[0]))});CL.forEach(c=>{add(PB.shpAsk(1,SH[0],c));add(PB.enShpAsk(1,SH[0],c))});
+  Object.keys(WB).forEach(L=>{add(PB.sndAsk(L));WB[L].forEach(w=>add(PB.sndIs(w[0],L)))});
+  HE.forEach((d,i)=>{add(PB.heName(d));add(PB.heAsk(d));add(PB.heLike(d));add(PB.heIs(d[0]));add(PB.trAsk('he',i));add(PB.trDone('he',i))});
+  EN.forEach((d,i)=>{add(PB.enLetter(d[0]));add(PB.enSays(d));[0,1,2].forEach(t=>{add(PB.enqAsk(t,d[0]));add(PB.enqThat(t,d[0]))});add(PB.esndAsk(d));add(PB.esndRight(d));add(PB.esndSays(d[0]));add(PB.trAsk('en',i));add(PB.trDone('en',i))});
+  R(0,9).forEach(i=>{add(PB.trAsk('num',i));add(PB.trDone('num',i))});
+  STK.forEach(x=>{add(PB.stkNew(x));add(PB.stkName(x))});
+  add(PB.ennCntAsk());add(PB.ennAgain());
+  ['wow','tapHe','tapEn','album','voiceOn','hello','hi','testHe','testEn','rateHe'].forEach(k=>add(PB[k]()));
+  const seen=new Set();return o.filter(([t,l])=>{const k=l+'|'+t;if(seen.has(k))return false;seen.add(k);return true});
+}
 
 const GAMES={
   add:{t:'חיבור',make(){const m=lim(),f=again();let a,b;
@@ -387,7 +479,7 @@ const GAMES={
     if(a==null){a=rnd(m);b=1+rnd(Math.max(1,m-a))}
     const c=a+b,o=pick(OBJ),o2=pick(OBJ),w=`${NUM[a]} וְעוֹד ${NUM[b]}`;
     return{key:`${a}+${b}`,top:qLine(String(a),'+',String(b),'=','?')+`<div class="objs">${grp(a,o)}<b style="font-size:40px;color:var(--c1)">+</b>${grp(b,o2)}</div>`,
-      opts:numOpts(near(c,0,m)),v:c,ask:he(`כַּמָּה זֶה ${w}?`),right:he(`${w} שָׁוֶה לְ${strip(NUM[c])}`),wrong:o=>he(`${NUM[o.v]}? נַסּוּ שׁוּב`)}}},
+      opts:numOpts(near(c,0,m)),v:c,ask:PB.addAsk(a,b),right:PB.addRight(a,b),wrong:o=>[...PB.numQ(o.v),...PB.again()]}}},
   sub:{t:'חיסור',make(){const m=lim(),f=again();let a,b;
     if(f){[a,b]=f.split('-').map(Number);if(!(a<=m&&b<=a))a=null}
     if(a==null){a=1+rnd(m);b=Math.random()<.08?0:1+rnd(a)}
@@ -395,65 +487,65 @@ const GAMES={
     const cross=()=>{const it=[...document.querySelectorAll('#gTop .grp span')];it.slice(a-b).forEach((x,i)=>setTimeout(()=>x.classList.add('gone'),i*250))};
     const w=`${NUM[a]} פָּחוֹת ${NUM[b]}`;
     return{key:`${a}-${b}`,top:qLine(String(a),'−',String(b),'=','?')+`<div class="objs">${grp(a,o,0)}</div>`,reveal:cross,hint:cross,
-      opts:numOpts(near(c,0,m)),v:c,ask:he(`כַּמָּה זֶה ${w}?`),right:he(`${w} שָׁוֶה לְ${strip(NUM[c])}`),wrong:o=>he(b?`${NUM[o.v]}? בּוֹאוּ נוֹרִיד ${NUM[b]} וְנִסְפֹּר מָה נִשְׁאַר`:`${NUM[o.v]}? פָּחוֹת אֶפֶס זֶה לֹא מוֹרִידִים כְּלוּם. נַסּוּ שׁוּב`)}}},
+      opts:numOpts(near(c,0,m)),v:c,ask:PB.subAsk(a,b),right:PB.subRight(a,b),wrong:o=>[...PB.numQ(o.v),...PB.subHint(b)]}}},
   ten:{t:'חברים של 10',make(){const T=maxN()>=10?10:5,f=again();let a=f!=null&&+f<=T?+f:rnd(T+1);const c=T-a;
     const frame=`<div class="tf${T===5?' t5':''}">${Array.from({length:T},(_,i)=>`<span class="${i<a?'on':''}"></span>`).join('')}</div>`;
     return{key:String(a),top:`<p class="prompt">כמה חסר כדי להגיע ל־${T}?</p>`+qLine(String(a),'+','?','=',String(T))+frame,opts:numOpts(near(c,0,T)),v:c,
       reveal(){fillMiss(c);[...document.querySelectorAll('#gTop .tf span:not(.on)')].forEach((x,i)=>setTimeout(()=>x.classList.add('add'),i*220))},
-      ask:he(`${NUM[a]} וְעוֹד כַּמָּה שָׁוֶה לְ${strip(NUM[T])}?`),right:he(`${NUM[a]} וְעוֹד ${NUM[c]} שָׁוֶה לְ${strip(NUM[T])}`),wrong:o=>he(`${NUM[o.v]}? סִפְרוּ אֶת הָעִגּוּלִים הָרֵיקִים`)}}},
+      ask:PB.tenAsk(a,T),right:PB.tenRight(a,T),wrong:o=>[...PB.numQ(o.v),...PB.tenHint()]}}},
   cmp:{t:'גדול או קטן',make(){const m=lim();let a=rnd(m+1),b;do{b=rnd(m+1)}while(b===a);const big=Math.random()<.5,o=pick(OBJ);
     const hi=Math.max(a,b),lo=Math.min(a,b);
     return{top:`<p class="prompt">${big?'🐘 איזה מספר גדול יותר?':'🐭 איזה מספר קטן יותר?'}</p>`,cols:2,
       opts:[a,b].map(n=>({v:n,h:`${n}<div class="grp">${Array(n).fill('<span>'+o+'</span>').join('')}</div>`})),
-      v:big?hi:lo,ask:he(big?'אֵיזֶה מִסְפָּר גָּדוֹל יוֹתֵר?':'אֵיזֶה מִסְפָּר קָטָן יוֹתֵר?'),
-      right:he(`${NUM[hi]} גָּדוֹל יוֹתֵר, ${NUM[lo]} קָטָן יוֹתֵר`),wrong:o=>he(`${NUM[o.v]} ${big?'קָטָן':'גָּדוֹל'} יוֹתֵר. נַסּוּ שׁוּב`)}}},
+      v:big?hi:lo,ask:PB.cmpAsk(big),
+      right:PB.cmpRight(hi,lo),wrong:o=>[...PB.cmpWrong(o.v,big),...PB.again()]}}},
   count:{t:'כמה יש?',make(){const m=Math.min(lim(),15),f=again();const n=f&&+f>=1&&+f<=m?+f:1+rnd(m),o=pick(OBJ);
     return{key:String(n),top:`<p class="prompt">כמה יש? 👆 סופרים</p><div class="objs">${grp(n,o,0,'full gray rtl')}</div>`,
-      opts:numOpts(near(n,1,Math.max(m,4))),v:n,ask:he('כַּמָּה יֵשׁ? בּוֹאוּ נִסְפֹּר'),count:n,
-      right:[...NUM.slice(1,n+1).map(w=>[w,'he']),[`יֵשׁ ${NUM[n]}!`,'he']],wrong:o=>he(`${NUM[o.v]}? בּוֹאוּ נִסְפֹּר שׁוּב`)}}},
+      opts:numOpts(near(n,1,Math.max(m,4))),v:n,ask:PB.cntAsk(),count:n,
+      right:[...NUM.slice(1,n+1).map(w=>[w,'he']),...PB.cntTotal(n)],wrong:o=>[...PB.numQ(o.v),...PB.cntAgain()]}}},
   num:{t:'איפה המספר?',make(){const m=lim(),f=again();const t=f!=null&&+f<=m?+f:rnd(m+1);
     return{key:String(t),cf:1,top:`<p class="prompt">איפה המספר? 🔊</p>`,opts:numOpts(near(t,0,m)),v:t,
-      ask:he(`אֵיפֹה הַמִּסְפָּר ${NUM[t]}?`),right:he(`זֶה ${NUM[t]}`),wrong:o=>he(`זֶה ${NUM[o.v]}. נַסּוּ שׁוּב`)}}},
+      ask:PB.numAsk(t),right:PB.isNum(t),wrong:o=>[...PB.isNum(o.v),...PB.again()]}}},
   seq:{t:'מה חסר?',make(){
     if(Math.random()<.5){const hi=Math.min(Math.max(lim(),5),20);const s=rnd(hi-2),k=1+rnd(3),arr=[s,s+1,s+2,s+3],c=arr[k];
       return{top:`<p class="prompt">איזה מספר חסר?</p>`+qLine(...arr.map((x,i)=>i===k?'?':String(x))).replace(/<span>(\d+)<\/span>/g,'<span class="box">$1</span>'),
-        opts:numOpts(near(c,0,hi+3)),v:c,reveal(){fillMiss(c)},ask:he('אֵיזֶה מִסְפָּר חָסֵר?'),right:he(arr.map(x=>NUM[x]).join(', ')),wrong:o=>he(`${NUM[o.v]}? נַסּוּ שׁוּב`)}}
+        opts:numOpts(near(c,0,hi+3)),v:c,reveal(){fillMiss(c)},ask:PB.seqAsk(),right:PB.seqRight(s),wrong:o=>[...PB.numQ(o.v),...PB.again()]}}
     const byColor=Math.random()<.5,col=pick(CL),shp=pick(SH);
-    const units=byColor?shuffle(CL.slice()).slice(0,3).map(c=>({k:shp[0],c:c[0],w:`${shp[1]} ${c[1]}`})):shuffle(SH.slice()).slice(0,3).map(s=>({k:s[0],c:col[0],w:`${s[1]} ${col[1]}`}));
+    const units=byColor?shuffle(CL.slice()).slice(0,3).map(c=>({k:shp[0],c:c[0],s:shp,cl:c})):shuffle(SH.slice()).slice(0,3).map(s=>({k:s[0],c:col[0],s,cl:col}));
     const tp=pick(['AB','AAB','ABB','ABC']),idx=[...tp].map(ch=>ch.charCodeAt(0)-65);
     const seq=Array.from({length:7},(_,i)=>idx[i%idx.length]),ans=seq[6],used=[...new Set(idx)];
     const opts=shuffle(units.filter((u,i)=>used.includes(i)||i===2).map((u,i)=>({v:units.indexOf(u),h:svg(u.k,u.c),cls:'lite'})));
     return{top:`<p class="prompt">מה בא בהמשך?</p><div class="pat">${seq.slice(0,6).map(i=>svg(units[i].k,units[i].c)).join('')}<span class="qm">?</span></div>`,
-      cols:opts.length,opts,v:ans,reveal(){const q=document.querySelector('#gTop .qm');if(q)q.outerHTML=svg(units[ans].k,units[ans].c).replace('class="sv"','class="sv fill"')},ask:he('מָה בָּא בַּהֶמְשֵׁךְ?'),right:he(`${units[ans].w}`),wrong:o=>he(`זֶה ${units[o.v].w}. נַסּוּ שׁוּב`)}}},
+      cols:opts.length,opts,v:ans,reveal(){const q=document.querySelector('#gTop .qm');if(q)q.outerHTML=svg(units[ans].k,units[ans].c).replace('class="sv"','class="sv fill"')},ask:PB.patAsk(),right:PB.shapeIs(units[ans].s,units[ans].cl),wrong:o=>[...PB.shapeIs(units[o.v].s,units[o.v].cl),...PB.again()]}}},
   snd:{t:'צליל פותח',make(){const ls=Object.keys(WB),f=again(),L=f&&WB[f]?f:pick(ls),w=pick(WB[L]);
     const others=shuffle(ls.filter(x=>!sameSound(x,L))).slice(0,2).map(x=>[x,pick(WB[x])]);
     const opts=shuffle([[L,w],...others].map(([l,ww])=>({v:l,w:ww[0],h:`<span class="em">${ww[1]}</span><small>${ww[0]}</small>`,cls:'lite'})));
     return{key:L,cf:1,top:`<p class="prompt">איזו מילה מתחילה באות</p><div class="bigL">${L}</div>`,cols:3,opts,v:L,
-      ask:he(`אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת ${HEN[L]}?`),
-      right:he(`${w[0]} מַתְחִילָה בָּאוֹת ${HEN[L]}`),wrong:o=>he(`${o.w} מַתְחִילָה בָּאוֹת ${HEN[o.v]}. נַסּוּ שׁוּב`)}}},
+      ask:PB.sndAsk(L),
+      right:PB.sndIs(w[0],L),wrong:o=>[...PB.sndIs(o.w,o.v),...PB.again()]}}},
   enn:{t:'Numbers',en:true,make(){const m=Math.min(lim(),20),f=again();
     const cnt=f?f[0]==='c':Math.random()<.5,fv=f?+f.slice(1):null;
     if(cnt){const top=Math.min(m,12),n=fv&&fv<=top?fv:1+rnd(top),o=pick(OBJ);
       return{key:'c'+n,top:`<p class="prompt en">How many?</p><div class="objs">${grp(n,o,0,'full gray')}</div>`,opts:numOpts(near(n,1,Math.max(m,4))),v:n,count:n,
-        ask:en("How many? Let's count!"),right:[...ENN.slice(1,n+1).map(w=>[w,'en']),[`${ENN[n]}!`,'en']],wrong:o=>en(`${ENN[o.v]}? Let's count again`)}}
+        ask:PB.ennCntAsk(),right:[...ENN.slice(1,n+1).map(w=>[w,'en']),...PB.ennTotal(n)],wrong:o=>[...PB.ennQ(o.v),...PB.ennAgain()]}}
     const t=fv!=null&&fv<=m?fv:rnd(m+1);
     return{key:'f'+t,top:`<p class="prompt en">Where is the number? 🔊</p>`,opts:numOpts(near(t,0,m)),v:t,
-      ask:en(`Where is the number ${ENN[t]}?`),right:en(`This is ${ENN[t]}`),wrong:o=>en(`That is ${ENN[o.v]}. Try again`)}}},
+      ask:PB.ennAsk(t),right:PB.ennIs(t),wrong:o=>[...PB.ennThat(o.v),...PB.againEn()]}}},
   heq:{t:'אותיות בעברית',make(){const f=again(),t=(f&&HE.find(d=>d[0]===f))||pick(HE),set=shuffle([t,...shuffle(HE.filter(d=>d!==t)).slice(0,3)]);
     return{key:t[0],cf:1,top:`<p class="prompt">איפה האות ${strip(t[1])}?</p>`,opts:set.map(d=>({v:d[0],h:d[0]})),v:t[0],
-      ask:he(`אֵיפֹה הָאוֹת ${t[1]}?`),right:he(`${t[1]} כְּמוֹ ${t[2]}`),wrong:o=>he(`זֹאת ${HEN[o.v]}. נַסּוּ שׁוּב`)}}},
+      ask:PB.heAsk(t),right:PB.heLike(t),wrong:o=>[...PB.heIs(o.v),...PB.again()]}}},
   enq:{t:'English ABC',en:true,make(){const f=again(),t=(f&&EN.find(d=>d[0]===f))||pick(EN),type=rnd(3);
     const set=shuffle([t,...shuffle(EN.filter(d=>d!==t)).slice(0,3)]),L=t[0];
     const q=type===0?`Where is big ${L}?`:type===1?`Where is small ${lc(L)}?`:`This is big ${L}. Where is small ${lc(L)}?`;
     const top=type===2?`<p class="prompt en">Find the small letter</p><div class="bigL en">${L}</div>`:`<p class="prompt en">Where is ${type===0?'big':'small'} letter? 🔊</p>`;
     return{key:L,cf:1,top,opts:set.map(d=>({v:d[0],h:`<span class="en">${type===0?d[0]:lc(d[0])}</span>`})),v:L,
-      ask:en(q),right:en(`${L} says ${PHON[L]}. ${L} is for ${t[1]}`),wrong:o=>en(`That is ${type===0?'big':'small'} ${o.v}. Try again`)}}},
+      ask:PB.enqAsk(type,L),right:PB.enSays(t),wrong:o=>[...PB.enqThat(type,o.v),...PB.againEn()]}}},
   esnd:{t:'First letter',en:true,make(){const pool=EN.filter(d=>d[0]!=='X'),f=again(),t=(f&&pool.find(d=>d[0]===f))||pick(pool);
     const clash=(a,b)=>(a+b==='CK'||a+b==='KC');
     const set=shuffle([t,...shuffle(pool.filter(d=>d!==t&&!clash(d[0],t[0]))).slice(0,2)]);
     return{key:t[0],cf:1,top:`<p class="prompt en">Which letter does it start with?</p><div class="bigL">${t[2]}</div>`,cols:3,
       opts:set.map(d=>({v:d[0],h:`<span class="en">${d[0]}${lc(d[0])}</span>`})),v:t[0],
-      ask:en(`${t[1]}. Which letter does ${t[1]} start with?`),right:en(`${t[1]} starts with ${t[0]}. ${t[0]} says ${PHON[t[0]]}`),wrong:o=>en(`${o.v} says ${PHON[o.v]}. Try again`)}}},
+      ask:PB.esndAsk(t),right:PB.esndRight(t),wrong:o=>[...PB.esndSays(o.v),...PB.againEn()]}}},
   shp:{t:'צורות וצבעים',lang:true,make(){const E=S.shpLang==='en',type=rnd(3);let opts,t;
     const desc=(s,c)=>E?`${c[3]} ${s[3]}`:`${s[1]} ${c[1]}`;
     if(type===0){const ss=shuffle(SH.slice()).slice(0,4);opts=ss.map(s=>({s,c:pick(CL)}));t=pick(opts)}
@@ -463,8 +555,8 @@ const GAMES={
     const q=E?(type===0?`Where is the ${t.s[3]}?`:type===1?`Which one is ${t.c[3]}?`:`Where is the ${t.c[3]} ${t.s[3]}?`)
              :(type===0?`אֵיפֹה ${t.s[2]}?`:type===1?`אֵיפֹה הַצֶּבַע ${t.c[2]}?`:`אֵיפֹה ${t.s[2]} ${t.c[2]}?`);
     const L=E?'en':'he',qd=E?q:(type===0?`איפה ה${t.s[4]}?`:type===1?`איפה הצבע ה${t.c[4]}?`:`איפה ה${t.s[4]} ה${t.c[4]}?`);
-    return{en:E,top:`<p class="prompt${E?' en':''}">${qd}</p>`,opts,v,ask:[[q,L]],
-      right:[[E?`This is a ${desc(t.s,t.c)}`:`זֶה ${desc(t.s,t.c)}`,L]],wrong:o=>[[E?`That is a ${desc(o.s,o.c)}. Try again`:`זֶה ${desc(o.s,o.c)}. נַסּוּ שׁוּב`,L]]}}}
+    return{en:E,top:`<p class="prompt${E?' en':''}">${qd}</p>`,opts,v,ask:E?PB.enShpAsk(type,t.s,t.c):PB.shpAsk(type,t.s,t.c),
+      right:E?PB.enThis(t.s,t.c):PB.shapeIs(t.s,t.c),wrong:o=>E?[...PB.enThat(o.s,o.c),...PB.againEn()]:[...PB.shapeIs(o.s,o.c),...PB.again()]}}}
 };
 let gen=null,G=null;
 function startGame(id){gid=id;gen=GAMES[id];show('game',gen.t);$('gLang').classList.toggle('hide',!gen.lang);paintLang();nextQ()}
@@ -473,7 +565,7 @@ function nextQ(){
   $('gTop').innerHTML=G.top;$('gCheer').textContent='';
   $('gAns').className='ans'+(G.cols?' c'+G.cols:'');
   $('gAns').innerHTML=G.opts.map((o,i)=>`<button class="a ${o.cls||''}" style="background:${COL[i%4]}" data-i="${i}">${o.h}</button>`).join('');
-  say(G.ask);
+  say(G.ask);warm(G.right);
 }
 $('gAns').addEventListener('click',e=>{
   const b=e.target.closest('.a');if(!b||G.done)return;const i=+b.dataset.i,o=G.opts[i];
@@ -483,7 +575,7 @@ $('gAns').addEventListener('click',e=>{
       onEach:k=>{if(q.count&&k>=1&&k<=q.count){const it=document.querySelectorAll('#gTop .grp.gray span')[k-1];if(it)it.classList.add('lit')}},
       onDone:()=>{if(G===q){clearTimeout(timer);timer=setTimeout(nextQ,1200)}}});
     timer=setTimeout(nextQ,30000)}
-  else{b.classList.add('no');if(G.first){G.first=false;learn(false,G.key,G.cf?o.v:null)}if(G.hint&&!G.hinted){G.hinted=1;G.hint()}say(G.wrong?G.wrong(o):he('נַסּוּ שׁוּב'))}
+  else{b.classList.add('no');if(G.first){G.first=false;learn(false,G.key,G.cf?o.v:null)}if(G.hint&&!G.hinted){G.hinted=1;G.hint()}say(G.wrong?G.wrong(o):PB.again())}
 });
 $('gSay').addEventListener('click',()=>say(G.ask));
 $('gNext').addEventListener('click',nextQ);
@@ -501,12 +593,12 @@ $('pAlb').addEventListener('click',()=>{$('prize').classList.add('hide');go('alb
 function paintAlbum(){const k=K(),n=nStk(k);
   $('albT').textContent=n<STK.length?`${n} מתוך ${STK.length} מדבקות · עוד ${10-k.stars%10} ★ למדבקה הבאה`:`אספת את כל ${STK.length} המדבקות! 🏆`;
   $('stks').innerHTML=STK.map((s,i)=>i<n?`<button class="stk" data-s="${i}"><span>${s[0]}</span><small>${s[2]}</small></button>`:`<div class="stk lock"><span>${i===n?'🎁':'🔒'}</span><small>${i===n?`עוד ${10*(i+1)-k.stars} ★`:''}</small></div>`).join('')}
-$('stks').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;say(he(STK[+b.dataset.s][1]));b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});
+$('stks').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;say(PB.stkName(STK[+b.dataset.s]));b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});
 
 /* ---- letters: learn grid ---- */
 const isHe=()=>mode==='he';
 const L=()=>isHe()?HE:EN;
-const letterSpeech=i=>{if(isHe()){const[,n,w]=HE[i];return he(`${n}. ${n} כְּמוֹ ${w}`)}const[c,w]=EN[i];return en(`${c}. ${c} says ${PHON[c]}. ${c} is for ${w}`)};
+const letterSpeech=i=>isHe()?[...PB.heName(HE[i]),...PB.heLike(HE[i])]:[...PB.enLetter(EN[i][0]),...PB.enSays(EN[i])];
 function showFocus(i){const d=L()[i];$('focus').innerHTML=isHe()?`<div class="bigL">${d[0]}</div><div class="w">${d[3]} ${d[2]}</div>`:`<div class="bigL en">${d[0]}${d[0].toLowerCase()}</div><div class="w en">${d[2]} ${d[1]}</div>`}
 function buildGrid(){
   $('lgrid').innerHTML=L().map((d,i)=>isHe()?`<button class="lt" data-i="${i}"><b>${d[0]}</b><i>${d[3]} ${strip(d[1])}</i></button>`:`<button class="lt en" data-i="${i}"><b>${d[0]}${d[0].toLowerCase()}</b><i>${d[2]} ${d[1]}</i></button>`).join('');
@@ -583,7 +675,7 @@ const cv=$('cv'),ctx=cv.getContext('2d');
 let T={set:'he',i:0,done:false},Wc=0,Hc=0,ucv=document.createElement('canvas'),last=null,down=false,GEO=null,demo=null;
 const glyph=()=>TS[T.set][T.i];
 const tName=()=>T.set==='he'?HEN[glyph()]:T.set==='num'?NUM[+glyph()]:glyph();
-function tSpeak(){say(T.set==='en'?en(`Let's write the letter ${glyph()}`):he(T.set==='num'?`כּוֹתְבִים אֶת הַמִּסְפָּר ${tName()}`:`כּוֹתְבִים אֶת הָאוֹת ${tName()}`))}
+function tSpeak(){say(PB.trAsk(T.set,T.i))}
 /* stroke string -> dense list of canvas points */
 function dense(str,map){
   const raw=str.split(' ').map(s=>({p:s.replace('!','').split(',').map(Number),c:s.endsWith('!')}));
@@ -655,7 +747,7 @@ function checkTrace(){
   const c=cov/g,o=out/u;
   if(c>.55&&o<.3){T.done=true;paintTrace();const extra=addStar();const E=T.set==='en',[p,pd]=praise(E);$('tCheer').textContent=pd+' ⭐';
     const at0=T.i,st=T.set;
-    say([[p,E?'en':'he'],...(E?en(`${glyph()} is for ${EN[T.i][1]}`):he(T.set==='num'?`כָּתַבְתָּ ${tName()}`:`כָּתַבְתָּ אֶת הָאוֹת ${tName()}`)),...extra],
+    say([[p,E?'en':'he'],...PB.trDone(T.set,T.i),...extra],
       {onDone:()=>{if(mode==='trace'&&T.done&&T.i===at0&&T.set===st){clearTimeout(timer);timer=setTimeout(()=>stepT(1),1200)}}});
     clearTimeout(timer);timer=setTimeout(()=>{if(mode==='trace'&&T.done&&T.i===at0&&T.set===st)stepT(1)},20000)}
   else if(o>.4&&u>40){$('tCheer').textContent='נסו ללכת על הקו ולפי החצים ✏️'}
@@ -666,6 +758,7 @@ const stepT=d=>{clearTimeout(timer);const n=TS[T.set].length;T.i=(T.i+d+n)%n;sta
 $('tNext').addEventListener('click',()=>stepT(1));$('tPrev').addEventListener('click',()=>stepT(-1));
 $('tClear').addEventListener('click',clearTrace);$('tSay').addEventListener('click',tSpeak);
 $('tDemo').addEventListener('click',()=>{clearTrace();runDemo()});
+window.__rec={allPhrases,clipId};
 window.__t={G0,stop:()=>clearTimeout(timer)};
 
 /* ---- kids / profiles ---- */
@@ -678,10 +771,10 @@ function paintKids(){
 }
 $('kids').addEventListener('click',e=>{const b=e.target.closest('.kid');if(!b)return;
   if(b.id==='kAdd'){$('kForm').classList.remove('hide');$('kName').focus();return}
-  S.cur=+b.dataset.k;save();paintKid();const k=K();say(he(`שָׁלוֹם ${k.name||''}! בּוֹחֲרִים מִשְׂחָק`));go('home')});
+  S.cur=+b.dataset.k;save();paintKid();const k=K();say(S.voice==='device'?he(`שָׁלוֹם ${k.name||''}! בּוֹחֲרִים מִשְׂחָק`):PB.hello());go('home')});
 $('avs').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;newAv=b.dataset.av;paintKids();$('kForm').classList.remove('hide')});
 $('kSave').addEventListener('click',()=>{const name=$('kName').value.trim().slice(0,14);if(!name){$('kName').focus();return}
-  const id=Math.max(0,...S.kids.map(k=>k.id))+1;S.kids.push({id,name,av:newAv,stars:0,max:10});S.cur=id;save();$('kName').value='';paintKid();say(he(`שָׁלוֹם ${name}!`));go('home')});
+  const id=Math.max(0,...S.kids.map(k=>k.id))+1;S.kids.push({id,name,av:newAv,stars:0,max:10});S.cur=id;save();$('kName').value='';paintKid();say(S.voice==='device'?he(`שָׁלוֹם ${name}!`):PB.hi());go('home')});
 $('kCancel').addEventListener('click',()=>{if(S.kids.length)$('kForm').classList.add('hide')});
 
 /* ---- settings ---- */
@@ -701,6 +794,7 @@ function paintReport(){const k=K();if(!k){$('rep').innerHTML='';return}prep(k);
 function paintSet(){
   const k=K();$('sKid').textContent=k?`${k.av} ${k.name||'ילד'}`:'אין ילד נבחר';paintReport();
   document.querySelectorAll('[data-max]').forEach(b=>b.classList.toggle('on',+b.dataset.max===maxN()));
+  document.querySelectorAll('[data-voice]').forEach(b=>b.classList.toggle('on',b.dataset.voice===S.voice));
   document.querySelectorAll('[data-rate]').forEach(b=>b.classList.toggle('on',+b.dataset.rate===S.rate));
   $('resetStars').textContent=armed==='reset'?'בטוח? לחצו שוב':'איפוס כוכבים';$('resetStars').classList.toggle('warn',armed==='reset');
   $('kList').innerHTML=S.kids.map(k=>`<div class="row"><span style="flex:1">${k.av} ${esc(k.name||'ילד')} · ★ ${k.stars}</span><button class="opt ${armed==='del'+k.id?'warn':''}" data-del="${k.id}">${armed==='del'+k.id?'בטוח? לחצו שוב':'מחיקה'}</button></div>`).join('')||'<p class="note">עדיין אין ילדים.</p>';
@@ -724,15 +818,16 @@ $('dlg').addEventListener('click',e=>{
   if(e.target.id==='dlg'){$('dlg').classList.add('hide');return}
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.max&&K()){K().max=+b.dataset.max;save()}
-  if(b.dataset.rate){S.rate=+b.dataset.rate;save();say(he('כָּכָה אֲנִי מְדַבֶּרֶת'))}
+  if(b.dataset.voice){S.voice=b.dataset.voice;save();say(PB.testHe())}
+  if(b.dataset.rate){S.rate=+b.dataset.rate;save();say(PB.rateHe())}
   if(b.id==='resetStars'){if(armed==='reset'&&K()){K().stars=0;save();paintKid();armed=null}else{armed='reset';paintSet();return}}
   if(b.dataset.del){const id=+b.dataset.del;if(armed==='del'+id){S.kids=S.kids.filter(k=>k.id!==id);if(S.cur===id)S.cur=S.kids[0]?S.kids[0].id:0;save();paintKid();armed=null}else{armed='del'+id;paintSet();return}}
   if(b.id!=='closeDlg')paintSet();
 });
-$('vHe').addEventListener('change',e=>{S.vHe=e.target.value;save();say(he('שָׁלוֹם! בּוֹאוּ נִלְמַד יַחַד'))});
-$('vEn').addEventListener('change',e=>{S.vEn=e.target.value;save();say(en('Hello! Let us learn together'))});
-$('testHe').addEventListener('click',()=>say(he('שָׁלוֹם! בּוֹאוּ נִלְמַד יַחַד')));
-$('testEn').addEventListener('click',()=>say(en('Hello! Let us learn together')));
+$('vHe').addEventListener('change',e=>{S.vHe=e.target.value;save();say(PB.testHe())});
+$('vEn').addEventListener('change',e=>{S.vEn=e.target.value;save();say(PB.testEn())});
+$('testHe').addEventListener('click',()=>say(PB.testHe()));
+$('testEn').addEventListener('click',()=>say(PB.testEn()));
 
 /* ---- start ---- */
 paintKid();

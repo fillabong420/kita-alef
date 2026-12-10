@@ -1,6 +1,8 @@
 // Offline support. The app page is fetched fresh when online (so updates arrive),
 // and served from the cache when offline. Bump VERSION on every release.
-const VERSION = 'kita-alef-v14';
+// Voice clips live in their own cache that survives releases, so they are downloaded once.
+const VERSION = 'kita-alef-v15';
+const AUDIO = 'kita-audio-v1';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {
@@ -9,20 +11,29 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== AUDIO).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
-  // Page itself: network first, cache as fallback.
-  if (req.mode === 'navigate') {
+  const url = new URL(req.url);
+  // Page itself and the clip list: network first, cache as fallback.
+  if (req.mode === 'navigate' || url.pathname.endsWith('/audio/index.json')) {
+    const key = req.mode === 'navigate' ? 'index.html' : req;
     e.respondWith(fetch(req).then(r => {
-      const copy = r.clone();
-      caches.open(VERSION).then(c => c.put('index.html', copy));
+      if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(key, copy)); }
       return r;
-    }).catch(() => caches.match('index.html')));
+    }).catch(() => caches.match(key)));
+    return;
+  }
+  // Voice clips: kept forever in their own cache (file names change when the text changes).
+  if (url.pathname.includes('/audio/') && url.pathname.endsWith('.mp3')) {
+    e.respondWith(caches.open(AUDIO).then(c => c.match(req).then(hit => hit || fetch(req).then(r => {
+      if (r.ok) c.put(req, r.clone());
+      return r;
+    }))));
     return;
   }
   // Everything else (icons, Google Fonts): cache first, then network, and keep a copy.
