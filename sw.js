@@ -1,7 +1,7 @@
 // Offline support. The app page is fetched fresh when online (so updates arrive),
 // and served from the cache when offline. Bump VERSION on every release.
 // Voice clips live in their own cache that survives releases, so they are downloaded once.
-const VERSION = 'kita-alef-v17';
+const VERSION = 'kita-alef-v18';
 const AUDIO = 'kita-audio-v1';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
@@ -22,7 +22,8 @@ self.addEventListener('fetch', e => {
   // Page itself and the clip list: network first, cache as fallback.
   if (req.mode === 'navigate' || url.pathname.endsWith('/audio/index.json')) {
     const key = req.mode === 'navigate' ? 'index.html' : req;
-    e.respondWith(fetch(req).then(r => {
+    // no-cache: always ask the server for a fresh copy (GitHub Pages lets browsers keep pages up to 10 minutes)
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => {
       if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(key, copy)); }
       return r;
     }).catch(() => caches.match(key)));
