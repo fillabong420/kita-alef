@@ -90,6 +90,9 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 .objs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin:10px 0 4px;direction:ltr;min-height:50px}
 .grp{display:flex;flex-wrap:wrap;gap:4px;max-width:46%;justify-content:center;font-size:clamp(28px,5vw,42px)}
 .grp.full{max-width:100%;font-size:clamp(40px,8vw,64px);gap:10px 16px}
+.grp.rtl{direction:rtl}
+.grp.gray span{display:inline-block;filter:grayscale(1);opacity:.6;transition:filter .35s,opacity .35s,transform .35s}
+.grp.gray span.lit{filter:none;opacity:1;transform:scale(1.2)}
 .grp span.gone{opacity:.25;text-decoration:line-through;filter:grayscale(1)}
 .bigL{font-size:clamp(100px,20vw,170px);font-weight:900;line-height:1;text-align:center}
 .pat{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;direction:ltr}
@@ -206,7 +209,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 5</p>
+    <p class="note">גרסה 6</p>
   </div>
 </div>
 
@@ -254,10 +257,16 @@ if('speechSynthesis'in window){loadV();speechSynthesis.onvoiceschanged=loadV}
 const voicesOf=l=>{const ids=l==='he'?['he','iw']:['en'];return voices.filter(v=>ids.some(i=>v.lang.toLowerCase().replace('_','-').startsWith(i)))};
 const GOOD=/natural|neural|premium|enhanced|network|online|siri|wavenet|google/i;
 const voiceFor=l=>{const m=voicesOf(l),want=l==='he'?S.vHe:S.vEn;return m.find(v=>v.name===want)||m.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||m.find(v=>GOOD.test(v.name))||(l==='en'&&m.find(v=>/en-us/i.test(v.lang)))||m[0]};
-function say(parts){
-  if(!('speechSynthesis'in window))return;
+let sayId=0;
+/* say(parts,{onEach(i),onDone()}): onEach fires as part i starts; onDone once, after the last part ends */
+function say(parts,o={}){
+  const id=++sayId;let fin=false;const done=()=>{if(fin||id!==sayId)return;fin=true;o.onDone&&o.onDone()};
+  if(!('speechSynthesis'in window)||!parts.length){parts.forEach((_,i)=>o.onEach&&o.onEach(i));setTimeout(done,1500);return}
   try{speechSynthesis.cancel();
-  for(const[t,l]of parts){const u=new SpeechSynthesisUtterance(t);u.lang=l==='he'?'he-IL':'en-US';const v=voiceFor(l);if(v)u.voice=v;u.rate=S.rate;speechSynthesis.speak(u)}}catch(e){}
+  parts.forEach(([t,l],i)=>{const u=new SpeechSynthesisUtterance(t);u.lang=l==='he'?'he-IL':'en-US';const v=voiceFor(l);if(v)u.voice=v;u.rate=S.rate;
+    u.onstart=()=>{if(id===sayId&&o.onEach)o.onEach(i)};
+    if(i===parts.length-1){u.onend=done;u.onerror=done}
+    speechSynthesis.speak(u)})}catch(e){parts.forEach((_,i)=>o.onEach&&o.onEach(i));setTimeout(done,1500)}
 }
 const he=t=>[[t,'he']],en=t=>[[t,'en']];
 
@@ -304,9 +313,9 @@ const GAMES={
       v:big?hi:lo,ask:he(big?'אֵיזֶה מִסְפָּר גָּדוֹל יוֹתֵר?':'אֵיזֶה מִסְפָּר קָטָן יוֹתֵר?'),
       right:he(`${NUM[hi]} גָּדוֹל יוֹתֵר, ${NUM[lo]} קָטָן יוֹתֵר`),wrong:o=>he(`${NUM[o.v]} ${big?'קָטָן':'גָּדוֹל'} יוֹתֵר. נַסּוּ שׁוּב`)}}},
   count:{t:'כמה יש?',make(){const m=Math.min(maxN(),15);const n=1+rnd(m),o=pick(OBJ);
-    return{top:`<p class="prompt">כמה יש? 👆 סופרים</p><div class="objs">${grp(n,o,0,'full')}</div>`,
-      opts:numOpts(near(n,1,Math.max(m,4))),v:n,ask:he('כַּמָּה יֵשׁ? בּוֹאוּ נִסְפֹּר'),
-      right:he(NUM.slice(1,n+1).join(', ')+`. יֵשׁ ${NUM[n]}`),wrong:o=>he(`${NUM[o.v]}? בּוֹאוּ נִסְפֹּר שׁוּב`)}}},
+    return{top:`<p class="prompt">כמה יש? 👆 סופרים</p><div class="objs">${grp(n,o,0,'full gray rtl')}</div>`,
+      opts:numOpts(near(n,1,Math.max(m,4))),v:n,ask:he('כַּמָּה יֵשׁ? בּוֹאוּ נִסְפֹּר'),count:n,
+      right:[...NUM.slice(1,n+1).map(w=>[w,'he']),[`יֵשׁ ${NUM[n]}!`,'he']],wrong:o=>he(`${NUM[o.v]}? בּוֹאוּ נִסְפֹּר שׁוּב`)}}},
   num:{t:'איפה המספר?',make(){const m=maxN();const t=rnd(m+1);
     return{top:`<p class="prompt">איפה המספר? 🔊</p>`,opts:numOpts(near(t,0,m)),v:t,
       ask:he(`אֵיפֹה הַמִּסְפָּר ${NUM[t]}?`),right:he(`זֶה ${NUM[t]}`),wrong:o=>he(`זֶה ${NUM[o.v]}. נַסּוּ שׁוּב`)}}},
@@ -329,8 +338,8 @@ const GAMES={
       right:he(`${w[0]} מַתְחִילָה בָּאוֹת ${HEN[L]}`),wrong:o=>he(`${o.w} מַתְחִילָה בָּאוֹת ${HEN[o.v]}. נַסּוּ שׁוּב`)}}},
   enn:{t:'Numbers',en:true,make(){const m=Math.min(maxN(),20);
     if(Math.random()<.5){const n=1+rnd(Math.min(m,12)),o=pick(OBJ);
-      return{top:`<p class="prompt en">How many?</p><div class="objs">${grp(n,o,0,'full')}</div>`,opts:numOpts(near(n,1,Math.max(m,4))),v:n,
-        ask:en("How many? Let's count!"),right:en(ENN.slice(1,n+1).join(', ')+`. ${ENN[n]}!`),wrong:o=>en(`${ENN[o.v]}? Let's count again`)}}
+      return{top:`<p class="prompt en">How many?</p><div class="objs">${grp(n,o,0,'full gray')}</div>`,opts:numOpts(near(n,1,Math.max(m,4))),v:n,count:n,
+        ask:en("How many? Let's count!"),right:[...ENN.slice(1,n+1).map(w=>[w,'en']),[`${ENN[n]}!`,'en']],wrong:o=>en(`${ENN[o.v]}? Let's count again`)}}
     const t=rnd(m+1);
     return{top:`<p class="prompt en">Where is the number? 🔊</p>`,opts:numOpts(near(t,0,m)),v:t,
       ask:en(`Where is the number ${ENN[t]}?`),right:en(`This is ${ENN[t]}`),wrong:o=>en(`That is ${ENN[o.v]}. Try again`)}}},
@@ -364,7 +373,11 @@ function nextQ(){
 $('gAns').addEventListener('click',e=>{
   const b=e.target.closest('.a');if(!b||G.done)return;const i=+b.dataset.i,o=G.opts[i];
   if(i===G.ok){G.done=true;b.classList.add('ok');const extra=addStar();const E=G.en||gen.en;const[p,pd]=praise(E);
-    $('gCheer').textContent=pd+' ⭐';say([[p,E?'en':'he'],...G.right,...extra]);timer=setTimeout(nextQ,4500)}
+    $('gCheer').textContent=pd+' ⭐';const q=G;
+    say([[p,E?'en':'he'],...G.right,...extra],{
+      onEach:k=>{if(q.count&&k>=1&&k<=q.count){const it=document.querySelectorAll('#gTop .grp.gray span')[k-1];if(it)it.classList.add('lit')}},
+      onDone:()=>{if(G===q){clearTimeout(timer);timer=setTimeout(nextQ,1200)}}});
+    timer=setTimeout(nextQ,30000)}
   else{b.classList.add('no');say(G.wrong?G.wrong(o):he('נַסּוּ שׁוּב'))}
 });
 $('gSay').addEventListener('click',()=>say(G.ask));
