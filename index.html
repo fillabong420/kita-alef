@@ -236,6 +236,8 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 .sec{background:var(--card2);border-radius:20px;padding:4px 16px 8px;margin:12px 0}
 .sec h3{margin:12px 0 4px}
 .lbl{min-width:5.5em;font-weight:700}
+.field{margin:10px 0}.field>.lbl{display:block;margin-bottom:6px}
+.og{display:grid;gap:10px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.og .opt{width:100%;padding:10px 8px}
 .more{margin:8px 0}.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary::before{content:'◂';opacity:.6}.more[open] summary::before{content:'▾'}
 .opt:disabled{cursor:not-allowed}
 .sel{flex:1;min-height:48px;font:inherit;font-size:16px;padding:8px 12px;border-radius:14px;border:0;background:var(--bg);color:var(--ink)}
@@ -268,15 +270,15 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>🎯 רמת קושי</h3>
-      <div class="row"><span class="lbl">מספרים עד:</span><button class="opt" data-max="5">5</button><button class="opt" data-max="10">10</button><button class="opt" data-max="20" title="בקרוב">20 · בקרוב</button></div>
-      <p class="note">האפליקציה מעלה ומורידה את הרמה לבד לפי ההצלחה, עד התקרה שבחרתם.</p>
+      <div class="field"><span class="lbl">מספרים עד:</span><div class="og g3"><button class="opt" data-max="5">5</button><button class="opt" data-max="10">10</button><button class="opt" data-max="20" title="בקרוב">20</button></div></div>
+      <p class="note">האפליקציה מעלה ומורידה את הרמה לבד לפי ההצלחה, עד התקרה שבחרתם. (עד 20 – בקרוב)</p>
     </section>
 
     <section class="sec">
       <h3>🔊 קול</h3>
-      <div class="row"><span class="lbl">מי מקריא:</span><button class="opt" data-voice="leda">רונה</button><button class="opt" data-voice="puck">רוני</button><button class="opt" data-voice="device">קול הטאבלט</button></div>
-      <div class="row"><span class="lbl">מהירות:</span><button class="opt" data-rate="0.7">איטי</button><button class="opt" data-rate="0.85">רגיל</button><button class="opt" data-rate="1">מהיר</button></div>
-      <div class="row"><button class="opt" id="testHe">🔊 בדיקה</button><button class="opt en" id="testEn">🔊 English</button></div>
+      <div class="field"><span class="lbl">מי מקריא:</span><div class="og g2"><button class="opt" data-voice="leda">רונה</button><button class="opt" data-voice="puck">רוני</button><button class="opt" data-voice="device">קול הטאבלט</button></div></div>
+      <div class="field"><span class="lbl">מהירות:</span><div class="og g3"><button class="opt" data-rate="0.7">איטי</button><button class="opt" data-rate="0.85">רגיל</button><button class="opt" data-rate="1">מהיר</button></div></div>
+      <div class="og g2" style="margin:10px 0"><button class="opt" id="testHe">🔊 בדיקה</button><button class="opt en" id="testEn">🔊 English</button></div>
       <p class="note" id="vInfo"></p>
       <details class="more"><summary>הגדרות קול הטאבלט</summary>
         <div class="row"><label for="vHe" class="lbl">עברית:</label><select id="vHe" class="sel"></select></div>
@@ -293,7 +295,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 30</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 31</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -933,7 +935,7 @@ $('updBtn').addEventListener('click',async()=>{
       st.textContent=`נמצאה גרסה ${nv} – טוען…`;
       try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(_){}
       setTimeout(()=>location.reload(),700);
-    }else st.textContent='יש לכם כבר את הגרסה האחרונה ✓';
+    }else st.textContent=`אין גרסה חדשה כרגע (יש לכם את גרסה ${cur}). עדכון שפורסם עכשיו מגיע אחרי כמה דקות.`;
   }catch(_){st.textContent='אין חיבור לאינטרנט כרגע – נסו שוב כשיש רשת'}
 });
 /* ---- start ---- */
