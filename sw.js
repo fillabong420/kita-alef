@@ -1,9 +1,10 @@
 // Offline support. The app page is fetched fresh when online (so updates arrive),
 // and served from the cache when offline. Bump VERSION on every release.
 // Voice clips live in their own cache that survives releases, so they are downloaded once.
-const VERSION = 'kita-alef-v26';
+const VERSION = 'kita-alef-v27';
 const AUDIO = 'kita-audio-v5';  // bump when existing clip files are replaced
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png',
+  'fonts/fredoka-hebrew-600-normal.woff2', 'fonts/fredoka-latin-600-normal.woff2', 'fonts/rubik-hebrew-500-normal.woff2', 'fonts/rubik-hebrew-700-normal.woff2', 'fonts/rubik-hebrew-900-normal.woff2', 'fonts/rubik-latin-500-normal.woff2', 'fonts/rubik-latin-700-normal.woff2', 'fonts/rubik-latin-900-normal.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -37,7 +38,7 @@ self.addEventListener('fetch', e => {
     }))));
     return;
   }
-  // Everything else (icons, Google Fonts): cache first, then network, and keep a copy.
+  // Everything else (icons, fonts): cache first, then network, and keep a copy.
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
     if (r.ok || r.type === 'opaque') {
       const copy = r.clone();
