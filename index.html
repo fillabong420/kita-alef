@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--c3);outline-off
 @keyframes bigIn{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{transform:translate(-50%,-50%) scale(1.12);opacity:1}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
 .owl{width:clamp(74px,15vw,104px);flex:none;transform-origin:50% 100%}
 .owl svg{display:block;width:100%;height:auto}
-.owl .m-joy{display:none}
+svg .m-joy{display:none}
 .owl:not(.m-happy):not(.m-oops) svg{animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px) scale(1.02,.98)}}
 .owl{position:relative;cursor:pointer}
@@ -99,8 +99,8 @@ body.inq #tSets,body.inq #tPrev,body.inq #tNext,body.inq #gNext,body.inq #memNex
 #map .albumBar{margin:2px 0 8px}
 .mapTop{display:grid;grid-template-columns:2fr 1fr;gap:10px}
 .petBar{background:var(--c4)!important;color:#fff}
-.petPick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media(max-width:480px){.petPick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.petPick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.petPick .pp{width:calc(33.3% - 7px)}
+@media(max-width:480px){.petPick .pp{width:calc(50% - 5px)}}
 .pp{background:var(--card2);border-radius:20px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;box-shadow:0 5px 0 var(--sh)}
 .pp.on{outline:4px solid var(--c2);outline-offset:2px}
 .pp b{font-size:20px}.pp small{opacity:.75;font-weight:700}
@@ -445,7 +445,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 39</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 40</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -1164,44 +1164,82 @@ function celebrate(el,first){ding();const r=el?el.getBoundingClientRect():{left:
   if(first){streak++;if(streak%5===0){setTimeout(()=>{fanfare();rain();cheerBig(`🔥 ${streak} ברצף!`)},350)}}else streak=0}
 function oops(){boop();streak=0;mascot('oops');bubble(pick(BUB.no),1600)}
 
-/* ---- companions: five original characters sharing one face layout, so the prizes fit all of them ---- */
+/* ---- companions: five original characters, each drawn on its own; eyes and neck sit in the same places so the prizes fit all ---- */
+const joy=(y,c='#1d2a6b')=>`<g class="m-joy"><path d="M36 ${y} q8 -9 16 0 M68 ${y} q8 -9 16 0" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+const eyesDot=(y,r=7,c='#24183a')=>`<g class="m-eyes"><circle cx="45" cy="${y}" r="${r}" fill="${c}"/><circle cx="75" cy="${y}" r="${r}" fill="${c}"/><circle cx="48" cy="${y-3}" r="2.6" fill="#fff"/><circle cx="78" cy="${y-3}" r="2.6" fill="#fff"/><circle cx="43" cy="${y+3}" r="1.2" fill="#fff"/><circle cx="73" cy="${y+3}" r="1.2" fill="#fff"/></g>`;
 const PETS={
-  owl:{n:'פִּיפִּי',nd:'פיפי',a:'ינשוף',c:'#8a5cf6',b:'#c9b5ff',d:'#6d42d9',
-    top:'<path d="M22 50 L30 22 L44 42 Z M98 50 L90 22 L76 42 Z" fill="#8a5cf6"/>',
-    side:'<path d="M20 86 q-14 10 -6 26 q10 -4 14 -16 Z M100 86 q14 10 6 26 q-10 -4 -14 -16 Z" fill="#6d42d9" class="m-wing"/>',
-    face:'<path d="M54 72 L66 72 L60 82 Z" fill="#f28c28"/>',feet:'#f28c28'},
-  fox:{n:'שׁוּעִי',nd:'שועי',a:'שועל',c:'#f28c28',b:'#fff1e0',d:'#c96410',
-    top:'<path d="M24 52 L28 14 L52 38 Z M96 52 L92 14 L68 38 Z" fill="#f28c28"/><path d="M30 44 L31 24 L44 38 Z M90 44 L89 24 L76 38 Z" fill="#3a2a2a"/>',
-    side:'<path class="m-tail" d="M98 104 q34 -10 26 -42 q-10 20 -30 26 Z" fill="#f28c28"/><path class="m-tail" d="M122 66 q2 -6 0 -10 q-6 6 -8 12 Z" fill="#fff"/>',
-    face:'<ellipse cx="60" cy="80" rx="16" ry="11" fill="#fff"/><ellipse cx="60" cy="74" rx="6" ry="4.5" fill="#2b1d1d"/><path d="M56 83 q4 4 8 0" stroke="#2b1d1d" stroke-width="2.5" fill="none" stroke-linecap="round"/>',feet:'#3a2a2a'},
-  bunny:{n:'בּוּנִי',nd:'בוני',a:'ארנב',c:'#f2d7ea',b:'#ffffff',d:'#e2b6d2',
-    top:'<g class="m-ears"><ellipse cx="42" cy="16" rx="10" ry="28" fill="#f2d7ea"/><ellipse cx="78" cy="16" rx="10" ry="28" fill="#f2d7ea"/><ellipse cx="42" cy="18" rx="5" ry="20" fill="#ff9fc8"/><ellipse cx="78" cy="18" rx="5" ry="20" fill="#ff9fc8"/></g>',
-    side:'<circle cx="100" cy="112" r="10" fill="#fff"/>',
-    face:'<path d="M55 74 L65 74 L60 80 Z" fill="#ff6fa8"/><path d="M60 80 v4 M53 86 q7 5 14 0" stroke="#7a4a63" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="56" y="86" width="8" height="7" rx="2" fill="#fff" stroke="#e2b6d2"/>',feet:'#e2b6d2'},
-  dino:{n:'דִּינִי',nd:'דיני',a:'דינוזאור',c:'#3fbf6f',b:'#c8f2b0',d:'#2a9452',
-    top:'<path d="M40 34 L46 18 L52 32 Z M54 30 L60 12 L66 30 Z M68 32 L74 18 L80 34 Z" fill="#ffb020"/>',
-    side:'<path class="m-tail" d="M100 100 q30 4 24 26 q-12 -12 -28 -12 Z" fill="#3fbf6f"/>',
-    face:'<circle cx="55" cy="76" r="2.5" fill="#1d5a33"/><circle cx="65" cy="76" r="2.5" fill="#1d5a33"/><path d="M48 84 q12 10 24 0" stroke="#1d5a33" stroke-width="3" fill="none" stroke-linecap="round"/>',feet:'#2a9452'},
-  bear:{n:'דּוּבִּי',nd:'דובי',a:'דוב',c:'#a0693a',b:'#e8c39e',d:'#7a4d26',
-    top:'<circle cx="28" cy="38" r="13" fill="#a0693a"/><circle cx="92" cy="38" r="13" fill="#a0693a"/><circle cx="28" cy="38" r="6" fill="#e8c39e"/><circle cx="92" cy="38" r="6" fill="#e8c39e"/>',
-    side:'',
-    face:'<ellipse cx="60" cy="80" rx="15" ry="11" fill="#e8c39e"/><ellipse cx="60" cy="75" rx="6" ry="4.5" fill="#3a2414"/><path d="M60 79 v4 M54 85 q6 4 12 0" stroke="#3a2414" stroke-width="2.5" fill="none" stroke-linecap="round"/>',feet:'#7a4d26'}};
+  owl:{n:'פִּיפִּי',nd:'פיפי',a:'ינשוף',art:`
+    <g class="m-arm m-armL"><path d="M20 80 q-18 14 -8 38 q12 -6 18 -22 Z" fill="#6d42d9"/></g><g class="m-arm m-armR"><path d="M100 80 q18 14 8 38 q-12 -6 -18 -22 Z" fill="#6d42d9"/></g>
+    <g class="m-ears"><path d="M22 46 L26 14 L46 36 Z M98 46 L94 14 L74 36 Z" fill="#7b4ce8"/></g>
+    <ellipse cx="60" cy="78" rx="42" ry="48" fill="#8a5cf6"/>
+    <ellipse cx="60" cy="94" rx="27" ry="29" fill="#d9cbff"/>
+    <path d="M48 88 q4 4 8 0 M64 88 q4 4 8 0 M56 100 q4 4 8 0 M48 108 q4 4 8 0 M64 108 q4 4 8 0" stroke="#a98bf0" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="43" cy="57" r="17" fill="#f7a23b"/><circle cx="77" cy="57" r="17" fill="#f7a23b"/><circle cx="43" cy="57" r="13.5" fill="#fff"/><circle cx="77" cy="57" r="13.5" fill="#fff"/>
+    <path d="M28 40 q14 -8 26 2 M92 40 q-14 -8 -26 2" stroke="#5b34c4" stroke-width="4" fill="none" stroke-linecap="round"/>
+    ${eyesDot(58,8,'#1d2a6b')}${joy(58)}
+    <path d="M54 70 L66 70 L60 81 Z" fill="#f28c28"/>
+    <path d="M40 124 l-5 6 M45 125 v7 M50 124 l5 6 M70 124 l-5 6 M75 125 v7 M80 124 l5 6" stroke="#f28c28" stroke-width="4" stroke-linecap="round"/>`},
+  fox:{n:'שׁוּעִי',nd:'שועי',a:'שועל',art:`
+    <path class="m-tail" d="M84 116 C128 118 138 70 112 52 C118 80 106 98 80 102 Z" fill="#f07c1e"/>
+    <path class="m-tail" d="M112 52 C120 56 124 64 122 72 C118 64 114 60 108 58 Z" fill="#fff"/>
+    <ellipse cx="60" cy="106" rx="25" ry="22" fill="#f07c1e"/><ellipse cx="60" cy="110" rx="14" ry="15" fill="#fff4e6"/>
+    <ellipse cx="48" cy="127" rx="9" ry="6" fill="#3a2424"/><ellipse cx="72" cy="127" rx="9" ry="6" fill="#3a2424"/>
+    <g class="m-arm m-armL"><ellipse cx="40" cy="106" rx="7" ry="11" fill="#3a2424"/></g><g class="m-arm m-armR"><ellipse cx="80" cy="106" rx="7" ry="11" fill="#3a2424"/></g>
+    <g class="m-ears"><path d="M24 46 L18 2 L54 30 Z M96 46 L102 2 L66 30 Z" fill="#f07c1e"/><path d="M28 38 L24 12 L46 30 Z M92 38 L96 12 L74 30 Z" fill="#3a2424"/></g>
+    <path d="M16 62 Q22 28 60 26 Q98 28 104 62 Q108 74 96 82 Q80 94 60 94 Q40 94 24 82 Q12 74 16 62 Z" fill="#f07c1e"/>
+    <path d="M16 66 L4 80 L26 80 Z M104 66 L116 80 L94 80 Z" fill="#f07c1e"/>
+    <path d="M26 70 Q42 62 60 74 Q78 62 94 70 Q86 92 60 94 Q34 92 26 70 Z" fill="#fff4e6"/>
+    <g class="m-eyes"><ellipse cx="45" cy="57" rx="6.5" ry="8" fill="#24183a"/><ellipse cx="75" cy="57" rx="6.5" ry="8" fill="#24183a"/><circle cx="47" cy="54" r="2.4" fill="#fff"/><circle cx="77" cy="54" r="2.4" fill="#fff"/></g>${joy(57,'#24183a')}
+    <path d="M37 45 q7 -5 14 -1 M83 45 q-7 -5 -14 -1" stroke="#b85510" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="60" cy="78" rx="7" ry="5" fill="#24183a"/><path d="M60 83 v4 M54 89 q6 4 12 0" stroke="#24183a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`},
+  bunny:{n:'בּוּנִי',nd:'בוני',a:'ארנב',art:`
+    <circle class="m-tail" cx="92" cy="116" r="10" fill="#fff"/>
+    <g class="m-ears"><ellipse cx="44" cy="0" rx="11" ry="30" fill="#f4dceb"/><ellipse cx="44" cy="2" rx="5.5" ry="22" fill="#ff9fc8"/>
+      <g transform="rotate(28 76 26)"><ellipse cx="76" cy="0" rx="11" ry="30" fill="#f4dceb"/><ellipse cx="76" cy="2" rx="5.5" ry="22" fill="#ff9fc8"/></g></g>
+    <path d="M30 106 Q30 84 60 84 Q90 84 90 106 Q90 128 60 128 Q30 128 30 106 Z" fill="#f4dceb"/><ellipse cx="60" cy="110" rx="17" ry="15" fill="#fff"/>
+    <ellipse cx="44" cy="128" rx="14" ry="6" fill="#f0c6dd"/><ellipse cx="76" cy="128" rx="14" ry="6" fill="#f0c6dd"/>
+    <path d="M58 98 L52 120 L56 121 Z" fill="#ff8a1c"/><path d="M52 96 q4 -6 6 2 M56 94 q6 -4 4 4" stroke="#3fbf6f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g class="m-arm m-armL"><ellipse cx="44" cy="104" rx="8" ry="10" fill="#f0c6dd"/></g><g class="m-arm m-armR"><ellipse cx="82" cy="100" rx="8" ry="11" fill="#f0c6dd"/></g>
+    <circle cx="60" cy="58" r="34" fill="#f4dceb"/>
+    <ellipse cx="34" cy="70" rx="7" ry="4.5" fill="#ff8fb5" opacity=".7"/><ellipse cx="86" cy="70" rx="7" ry="4.5" fill="#ff8fb5" opacity=".7"/>
+    ${eyesDot(58,7.5)}${joy(58,'#24183a')}
+    <path d="M56 68 h8 l-4 5 Z" fill="#ff5f9e"/><path d="M60 73 v3 M53 77 q3.5 4 7 0 q3.5 4 7 0" stroke="#7a4a63" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+    <rect x="56.5" y="79" width="7" height="7" rx="1.5" fill="#fff" stroke="#e6b8d3"/><path d="M60 79 v7" stroke="#e6b8d3"/>
+    <path d="M24 64 h-10 M24 69 l-10 3 M96 64 h10 M96 69 l10 3" stroke="#c9a3b9" stroke-width="1.8" stroke-linecap="round"/>`},
+  dino:{n:'דִּינִי',nd:'דיני',a:'דינוזאור',art:`
+    <path class="m-tail" d="M84 102 Q126 108 130 80 Q120 96 82 90 Z" fill="#35b065"/>
+    <path d="M100 92 l6 -10 l4 10 Z M114 88 l6 -9 l3 9 Z" fill="#ffb020"/>
+    <ellipse cx="58" cy="106" rx="30" ry="23" fill="#35b065"/>
+    <ellipse cx="56" cy="110" rx="17" ry="15" fill="#c9f2a8"/><path d="M44 104 h24 M42 111 h28 M44 118 h24" stroke="#9fd67c" stroke-width="2.4"/>
+    <path d="M38 126 q0 -8 10 -8 q10 0 10 8 Z M62 126 q0 -8 10 -8 q10 0 10 8 Z" fill="#2a9452"/><path d="M41 126 v3 M47 126 v3 M53 126 v3 M65 126 v3 M71 126 v3 M77 126 v3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    <g class="m-arm m-armL"><ellipse cx="34" cy="100" rx="6" ry="9" fill="#2a9452"/></g><g class="m-arm m-armR"><ellipse cx="84" cy="100" rx="6" ry="9" fill="#2a9452"/></g>
+    <path d="M32 34 L40 16 L48 30 Z M46 28 L56 8 L64 26 Z M62 26 L72 8 L80 28 Z M76 30 L86 16 L90 36 Z" fill="#ffb020"/>
+    <path d="M20 58 Q20 26 60 26 Q100 26 100 58 Q104 90 60 92 Q16 90 20 58 Z" fill="#3fbf6f"/>
+    <circle cx="30" cy="44" r="4" fill="#2a9452"/><circle cx="92" cy="48" r="5" fill="#2a9452"/><circle cx="84" cy="36" r="3" fill="#2a9452"/>
+    <ellipse cx="60" cy="76" rx="24" ry="13" fill="#7fd99a"/>
+    <circle cx="45" cy="54" r="12" fill="#fff"/><circle cx="75" cy="54" r="12" fill="#fff"/>
+    <g class="m-eyes"><circle cx="46" cy="56" r="7" fill="#1d3a2a"/><circle cx="74" cy="56" r="7" fill="#1d3a2a"/><circle cx="48" cy="53" r="2.4" fill="#fff"/><circle cx="76" cy="53" r="2.4" fill="#fff"/></g>${joy(55,'#1d3a2a')}
+    <circle cx="53" cy="72" r="2.4" fill="#1d5a33"/><circle cx="67" cy="72" r="2.4" fill="#1d5a33"/>
+    <path d="M44 80 q16 12 32 0" stroke="#1d5a33" stroke-width="3" fill="#fff" stroke-linecap="round"/><path d="M50 82 l2 4 l2 -3 M66 82 l2 4 l2 -3" fill="#fff" stroke="#1d5a33" stroke-width="1.5"/>`},
+  bear:{n:'דּוּבִּי',nd:'דובי',a:'דוב',art:`
+    <ellipse cx="60" cy="108" rx="33" ry="22" fill="#9a6334"/><ellipse cx="60" cy="110" rx="19" ry="15" fill="#e3bd92"/>
+    <ellipse cx="42" cy="127" rx="13" ry="7" fill="#7a4a23"/><ellipse cx="78" cy="127" rx="13" ry="7" fill="#7a4a23"/><ellipse cx="42" cy="127" rx="6" ry="3.5" fill="#e3bd92"/><ellipse cx="78" cy="127" rx="6" ry="3.5" fill="#e3bd92"/>
+    <g class="m-arm m-armL"><ellipse cx="26" cy="102" rx="10" ry="15" fill="#7a4a23"/></g><g class="m-arm m-armR"><ellipse cx="94" cy="102" rx="10" ry="15" fill="#7a4a23"/></g>
+    <g class="m-ears"><circle cx="28" cy="30" r="14" fill="#9a6334"/><circle cx="92" cy="30" r="14" fill="#9a6334"/><circle cx="28" cy="30" r="7" fill="#e3bd92"/><circle cx="92" cy="30" r="7" fill="#e3bd92"/></g>
+    <circle cx="60" cy="58" r="37" fill="#9a6334"/>
+    <ellipse cx="60" cy="74" rx="18" ry="14" fill="#e3bd92"/>
+    <ellipse cx="34" cy="68" rx="6" ry="4" fill="#ff8fa3" opacity=".5"/><ellipse cx="86" cy="68" rx="6" ry="4" fill="#ff8fa3" opacity=".5"/>
+    <path d="M38 44 q7 -5 14 0 M68 44 q7 -5 14 0" stroke="#5a3516" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    ${eyesDot(56,6.5,'#2a1a0e')}${joy(56,'#2a1a0e')}
+    <path d="M53 68 q7 -5 14 0 q-2 6 -7 7 q-5 -1 -7 -7 Z" fill="#2a1a0e"/><path d="M60 75 v4 M53 81 q7 5 14 0" stroke="#2a1a0e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`}};
 const PETORD=['owl','fox','bunny','dino','bear'];
 const petOf=()=>{const k=K();return PETS[(k&&k.pet)||'owl']?(k&&k.pet)||'owl':'owl'};
-function petSVG(t){const P=PETS[t]||PETS.owl;return `<svg viewBox="-6 -14 136 146" aria-hidden="true">
- <g class="m-body">${P.side}${P.top}<ellipse cx="60" cy="78" rx="44" ry="48" fill="${P.c}"/><ellipse cx="60" cy="92" rx="28" ry="30" fill="${P.b}"/>
- <circle cx="42" cy="58" r="15" fill="#fff"/><circle cx="78" cy="58" r="15" fill="#fff"/>
- <g class="m-eyes"><circle cx="44" cy="60" r="8" fill="#1d2a6b"/><circle cx="76" cy="60" r="8" fill="#1d2a6b"/><circle cx="47" cy="57" r="2.6" fill="#fff"/><circle cx="79" cy="57" r="2.6" fill="#fff"/></g>
- <g class="m-joy"><path d="M33 60 q9 -10 18 0 M69 60 q9 -10 18 0" stroke="#1d2a6b" stroke-width="5" fill="none" stroke-linecap="round"/></g>
- <ellipse cx="30" cy="74" rx="6" ry="4" fill="#ff8fa3" opacity=".55"/><ellipse cx="90" cy="74" rx="6" ry="4" fill="#ff8fa3" opacity=".55"/>
- ${P.face}
- <g class="m-arm m-armL"><ellipse cx="18" cy="92" rx="9" ry="15" fill="${P.d}"/></g><g class="m-arm m-armR"><ellipse cx="102" cy="92" rx="9" ry="15" fill="${P.d}"/></g>
- <ellipse cx="44" cy="124" rx="12" ry="6" fill="${P.feet}"/><ellipse cx="76" cy="124" rx="12" ry="6" fill="${P.feet}"/></g>
- <g class="w w-glasses" style="display:none"><circle cx="42" cy="58" r="18" fill="none" stroke="#1d2a6b" stroke-width="4"/><circle cx="78" cy="58" r="18" fill="none" stroke="#1d2a6b" stroke-width="4"/><path d="M61 58 h-2" stroke="#1d2a6b" stroke-width="4"/></g>
- <g class="w w-bow" style="display:none"><path d="M60 106 l-16 -9 v18 Z M60 106 l16 -9 v18 Z" fill="#ff6b5b"/><circle cx="60" cy="106" r="5" fill="#d94a3a"/></g>
- <g class="w w-scarf" style="display:none"><path d="M22 98 q38 18 76 0 l2 10 q-40 18 -80 0 Z" fill="#2bbf9a"/><path d="M78 106 l6 22 l10 -4 l-6 -20 Z" fill="#2bbf9a"/></g>
- <g class="w w-party" style="display:none"><path d="M60 -10 L44 30 L76 30 Z" fill="#4f7cff"/><circle cx="60" cy="-10" r="6" fill="#ffd31a"/><path d="M50 16 h20 M47 24 h26" stroke="#ffd31a" stroke-width="3"/></g>
- <g class="w w-crown" style="display:none"><path d="M36 30 L40 4 L52 20 L60 0 L68 20 L80 4 L84 30 Z" fill="#ffd31a" stroke="#e0a800" stroke-width="2"/><circle cx="60" cy="18" r="4" fill="#ff6b5b"/></g>
+function petSVG(t){const P=PETS[t]||PETS.owl;return `<svg viewBox="-8 -32 140 168" aria-hidden="true"><g class="m-body">${P.art}</g>
+ <g class="w w-glasses" style="display:none"><circle cx="44" cy="57" r="16" fill="none" stroke="#1d2a6b" stroke-width="4"/><circle cx="76" cy="57" r="16" fill="none" stroke="#1d2a6b" stroke-width="4"/><path d="M60 57 h0" stroke="#1d2a6b" stroke-width="4"/></g>
+ <g class="w w-bow" style="display:none"><path d="M60 96 l-16 -9 v18 Z M60 96 l16 -9 v18 Z" fill="#ff6b5b"/><circle cx="60" cy="96" r="5" fill="#d94a3a"/></g>
+ <g class="w w-scarf" style="display:none"><path d="M26 90 q34 16 68 0 l2 10 q-36 18 -72 0 Z" fill="#2bbf9a"/><path d="M76 98 l6 22 l10 -4 l-6 -20 Z" fill="#2bbf9a"/></g>
+ <g class="w w-party" style="display:none"><path d="M60 -14 L44 28 L76 28 Z" fill="#4f7cff"/><circle cx="60" cy="-14" r="6" fill="#ffd31a"/><path d="M50 14 h20 M47 22 h26" stroke="#ffd31a" stroke-width="3"/></g>
+ <g class="w w-crown" style="display:none"><path d="M38 28 L42 4 L52 18 L60 0 L68 18 L78 4 L82 28 Z" fill="#ffd31a" stroke="#e0a800" stroke-width="2"/><circle cx="60" cy="16" r="4" fill="#ff6b5b"/></g>
 </svg>`}
 const WEAR=[['glasses','משקפיים','👓',20],['bow','פפיון','🎀',40],['party','כובע מסיבה','🎉',60],['scarf','צעיף','🧣',90],['crown','כתר','👑',150]];
 const BGS=[['sun','צהוב','#ffc93c',0],['mint','מנטה','#8fe0c4',30],['sky','שמיים','#9cc8ff',50],['pink','ורוד','#ffb3d1',80],['lav','סגול','#cdb8ff',120],['peach','אפרסק','#ffc2a1',180]];
