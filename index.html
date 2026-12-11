@@ -445,7 +445,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 40</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 41</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -551,7 +551,7 @@ function say(parts,o={}){
   };
   next();
 }
-const hush=()=>{sayId++;try{speechSynthesis.cancel()}catch(e){}try{AU.pause()}catch(e){}spin(false)};
+const hush=()=>{sayId++;try{speechSynthesis.cancel()}catch(e){}try{AU.pause()}catch(e){}try{if(PETA){PETA.onended=PETA.onerror=null;PETA.pause();PETA=null}}catch(e){}spin(false)};
 function paintMute(){$('muteBtn').textContent=S.muted?'🔇':'🔊';$('muteBtn').setAttribute('aria-label',S.muted?'הפעלת הקראה':'השתקת הקראה')}
 $('muteBtn').addEventListener('click',()=>{S.muted=!S.muted;save();paintMute();if(S.muted)hush();else say(PB.voiceOn())});
 paintMute();
@@ -854,10 +854,11 @@ $('gAns').addEventListener('click',e=>{
     say(G.right,{onDone:()=>{if(G===q){G.si++;applyStep();renderOpts()}}});return}
   if(i===G.ok&&G.steps){G.right=G.final?[...G.right,...G.final]:G.right}
   if(i===G.ok){G.done=true;if(G.first)learn(true,G.key);b.classList.add('ok');celebrate(b,G.first);questStep();if(G.reveal&&!G.hinted)G.reveal();const extra=addStar();const E=G.en||gen.en;const[p,pd]=praise(E);
-    $('gCheer').textContent=pd+' ⭐';$('gCheer').dir=E?'ltr':'rtl';const q=G;
-    say([[p,E?'en':'he'],...G.right,...extra],{
-      onEach:k=>{if(q.count&&k>=1&&k<=q.count){const it=document.querySelectorAll('#gTop .grp.gray span')[k-1];if(it)it.classList.add('lit')}},
-      onDone:()=>{if(G===q){clearTimeout(timer);timer=setTimeout(afterRight,1200)}}});
+    const q=G,ch=petSay(()=>{if(G!==q)return;
+    say([...G.right,...extra],{
+      onEach:k0=>{const k=k0+1;if(q.count&&k>=1&&k<=q.count){const it=document.querySelectorAll('#gTop .grp.gray span')[k-1];if(it)it.classList.add('lit')}},
+      onDone:()=>{if(G===q){clearTimeout(timer);timer=setTimeout(afterRight,1200)}}})});
+    $('gCheer').textContent=ch+' ⭐';$('gCheer').dir='ltr';
     timer=setTimeout(afterRight,30000)}
   else{b.classList.add('no');oops();if(G.first){G.first=false;learn(false,G.key,G.cf?o.v:null)}if(G.hint&&!G.hinted){G.hinted=1;G.hint()}say(G.wrong?G.wrong(o):PB.again())}
 });
@@ -1029,10 +1030,10 @@ function checkTrace(){
   for(let i=3;i<A.length;i+=16){const ui=U[i]>0;if(A[i]>128){g++;if(ui)cov++}if(ui){u++;if(B[i]<10)out++}}
   if(!g||!u)return;
   const c=cov/g,o=out/u;
-  if(c>.55&&o<.3){T.done=true;paintTrace();const extra=addStar();celebrate($('tCheer'),true);const E=T.set==='en',[p,pd]=praise(E);$('tCheer').textContent=pd+' ⭐';$('tCheer').dir=E?'ltr':'rtl';
-    const at0=T.i,st=T.set;
-    say([[p,E?'en':'he'],...PB.trDone(T.set,T.i),...extra],
-      {onDone:()=>{if(mode==='trace'&&T.done&&T.i===at0&&T.set===st){clearTimeout(timer);timer=setTimeout(()=>{if(quest){questStep();questNext()}else stepT(1)},1200)}}});
+  if(c>.55&&o<.3){T.done=true;paintTrace();const extra=addStar();celebrate($('tCheer'),true);
+    const at0=T.i,st=T.set;const ch=petSay(()=>{if(mode!=='trace'||T.i!==at0||T.set!==st)return;
+    say([...PB.trDone(T.set,T.i),...extra],
+      {onDone:()=>{if(mode==='trace'&&T.done&&T.i===at0&&T.set===st){clearTimeout(timer);timer=setTimeout(()=>{if(quest){questStep();questNext()}else stepT(1)},1200)}}})});$('tCheer').textContent=ch+' ⭐';$('tCheer').dir='ltr';
     clearTimeout(timer);timer=setTimeout(()=>{if(mode==='trace'&&T.done&&T.i===at0&&T.set===st){if(quest){questStep();questNext()}else stepT(1)}},20000)}
   else if(o>.4&&u>40){$('tCheer').textContent='נסו ללכת על הקו ולפי החצים ✏️';$('tCheer').dir='rtl'}
 }
@@ -1296,6 +1297,16 @@ function questDone(){const k=K(),q=quest;quest=null;document.body.classList.remo
   justDone=q?q.i:-1;fanfare();rain(90);const extra=[addStar(),addStar(),addStar()].flat();const[p]=praise(false);
   go('map');say([[p,'he'],...extra])}
 const afterRight=()=>{if(quest)questNext();else nextQ()};
+
+/* ---- the friend cheers in its own voice (recorded once, raised pitch so it sounds like a cartoon) ---- */
+const CHEERS=["Let's go!","Woohoo!","Yes!","High five!","You rock!","Awesome!","Boom!","Nailed it!","Yay!","Super star!","Way to go!","Amazing!","Hooray!","Great job!","You did it!","So cool!","Wow!","Fantastic!"];
+var PETA=null;
+function petSay(cb){const i=rnd(CHEERS.length),t=petOf();bubble(CHEERS[i],1800);let done=false;
+  const fin=()=>{if(done)return;done=true;PETA=null;cb&&cb()};
+  if(S.muted){setTimeout(fin,500);return CHEERS[i]}
+  try{const a=new Audio(`audio/pet/${t}/${i}.mp3`);PETA=a;a.onended=fin;a.onerror=fin;a.play().catch(fin);setTimeout(fin,3500)}catch(_){fin()}
+  return CHEERS[i]}
+
 
 /* ---- choosing a friend: asked once for every kid (also kids from before), and from the map button ---- */
 function openPets(){const pt=K()&&K().pet;$('petPick').innerHTML=PETORD.map(t=>`<button class="pp${t===pt?' on':''}" data-pp="${t}"><span class="pbig">${petSVG(t)}</span><b>${PETS[t].nd}</b><small>${PETS[t].a}</small></button>`).join('');$('petDlg').classList.remove('hide')}
