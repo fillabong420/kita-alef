@@ -16,13 +16,15 @@
  },
  "Leda/1d8103cff8cb70bd": {
   "number": 10,
-  "take": 1,
-  "text": "eser"
+  "take": 3,
+  "text": "עֵשֶׂר",
+  "round": "ten-nm"
  },
  "Puck/4a89c0565c04ac6a": {
   "number": 10,
-  "take": 5,
-  "text": "עשר"
+  "take": 2,
+  "text": "עֵשֶׂר",
+  "round": "ten-nm"
  },
  "Leda/7d75acb04d7a6478": {
   "number": 0,
@@ -125,7 +127,8 @@
  "Leda/b58171c47a4e3a74": {
   "letter": "מ",
   "kind": "name",
-  "approved": "round7"
+  "approved": "round7",
+  "fix": "cut t-remnant"
  },
  "Leda/8ec9b5470acb9e35": {
   "letter": "פ",
@@ -135,7 +138,8 @@
  "Leda/e026c0d39c096095": {
   "letter": "צ",
   "kind": "name",
-  "approved": "round7"
+  "approved": "round7",
+  "fix": "cut t-remnant"
  },
  "Leda/952c745d0d16ddeb": {
   "letter": "ק",
@@ -190,7 +194,8 @@
  "Puck/44f17e647c4b0624": {
   "letter": "כ",
   "kind": "name",
-  "approved": "round7"
+  "approved": "round7",
+  "fix": "cut t-remnant"
  },
  "Puck/2b31b3eda329f92b": {
   "letter": "מ",
@@ -220,7 +225,8 @@
  "Puck/06cabfcd39f73d4b": {
   "letter": "א",
   "kind": "name",
-  "approved": "round7"
+  "approved": "round7",
+  "fix": "cut t-remnant"
  },
  "Leda/a2f28d1c93951e14": {
   "letter": "א",
@@ -235,12 +241,14 @@
  "Leda/6e2f8d78b15ef394": {
   "letter": "ס",
   "kind": "name",
-  "take": 4
+  "take": 1,
+  "say": "Sámekh"
  },
  "Leda/2145ffc6037dfeee": {
   "letter": "ר",
   "kind": "name",
-  "take": 4
+  "take": 4,
+  "fix": "cut t-remnant"
  },
  "Puck/624e60f4c1825c38": {
   "letter": "ה",
@@ -266,13 +274,13 @@
   "letter": "ז",
   "kind": "name",
   "take": 3,
-  "say": "zayin"
+  "say": "זַיִן"
  },
  "Leda/c939b78130a0edf7": {
   "letter": "ת",
   "kind": "name",
-  "take": 2,
-  "say": "טאב"
+  "take": 1,
+  "say": "Tav"
  },
  "Leda/2de6af55f47fa2a3": {
   "letter": "ה",
@@ -283,8 +291,8 @@
  "Puck/7449c0bc62c55ccc": {
   "letter": "ת",
   "kind": "name",
-  "take": 2,
-  "say": "טאב"
+  "take": 1,
+  "say": "Tav"
  },
  "Puck/5e3ee4af70dac975": {
   "letter": "ע",
@@ -307,8 +315,8 @@
  "Puck/999f033557c112cb": {
   "letter": "ס",
   "kind": "name",
-  "take": 3,
-  "say": "samech"
+  "take": 1,
+  "say": "Sámekh"
  },
  "Puck/1541099f8670259d": {
   "letter": "ל",
@@ -458,11 +466,17 @@
  },
  "Leda/f4211e21f9cded37": {
   "letter": "ת",
-  "kind": "like"
+  "take": 1,
+  "text": "הָאוֹת תָּו, כְּמוֹ תַּפּוּחַ",
+  "round": "letter-splice",
+  "gap": 0.3
  },
  "Puck/62bffe6c453f110c": {
   "letter": "ת",
-  "kind": "like"
+  "take": 1,
+  "text": "הָאוֹת תָּו, כְּמוֹ תַּפּוּחַ",
+  "round": "letter-splice",
+  "gap": 0.3
  },
  "Leda/b677a1e82729b25e": {
   "letter": "ל",
@@ -473,5 +487,3514 @@
   "letter": "ל",
   "kind": "is",
   "take": 1
+ },
+ "Puck/0f48c8b0200b02e0": {
+  "letter": "ל",
+  "take": 5,
+  "text": "הָאוֹת לָמֶד, כְּמוֹ לִימוֹן",
+  "round": "lamed6"
+ },
+ "Puck/441eb8f14426405f": {
+  "letter": "ל",
+  "take": 5,
+  "text": "כּוֹתְבִים אֶת הָאוֹת לָמֶד",
+  "round": "lamed6"
+ },
+ "Leda/34e05753066d1ae1": {
+  "letter": "ל",
+  "take": 2,
+  "text": "יֹפִי! זֹאת הָאוֹת לָמֶד",
+  "round": "lamed6"
+ },
+ "Puck/30c39646d292b1ee": {
+  "letter": "ל",
+  "take": 2,
+  "text": "יֹפִי! זֹאת הָאוֹת לָמֶד",
+  "round": "lamed6"
+ },
+ "Puck/f78a677ab23d57ca": {
+  "letter": "ל",
+  "take": 5,
+  "text": "הַמִּלָּה לֵב מַתְחִילָה בָּאוֹת לָמֶד",
+  "round": "lamed6"
+ },
+ "Leda/ba88916836578f6e": {
+  "letter": "ל",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת לָמֶד?",
+  "round": "lamed13-splice"
+ },
+ "Puck/a9063b7f023cab95": {
+  "letter": "ל",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת לָמֶד?",
+  "round": "lamed13-splice"
+ },
+ "Leda/4a19727ad28287e8": {
+  "letter": "ל",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת לָמֶד",
+  "round": "lamed13-splice"
+ },
+ "Leda/5d42e8789573bed0": {
+  "letter": "ל",
+  "take": 1,
+  "text": "הַמִּלָּה לִימוֹן מַתְחִילָה בָּאוֹת לָמֶד",
+  "round": "lamed13-splice"
+ },
+ "Puck/da9e80a92d3622e7": {
+  "letter": "ל",
+  "take": 1,
+  "text": "הַמִּלָּה לִימוֹן מַתְחִילָה בָּאוֹת לָמֶד",
+  "round": "lamed13-splice"
+ },
+ "Leda/dbb0cf074f02891d": {
+  "letter": "ל",
+  "take": 1,
+  "text": "הַמִּלָּה לֵב מַתְחִילָה בָּאוֹת לָמֶד",
+  "round": "lamed13-splice"
+ },
+ "Leda/4a411bd04b7c7c12": {
+  "letter": "ר",
+  "take": 3,
+  "text": "אֵיפֹה הָאוֹת רֵישׁ?",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Leda/9009b168b7b09f66": {
+  "letter": "ר",
+  "take": 3,
+  "text": "זֹאת רֵישׁ",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Leda/49b7eb64f15aa5a6": {
+  "letter": "ר",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת רֵישׁ?",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Leda/193dcf9e4ad8d630": {
+  "letter": "ר",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת רֵישׁ",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Leda/11e274cfc5ec7119": {
+  "letter": "ר",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת רֵישׁ",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Leda/860bd74a3ef7b67e": {
+  "letter": "ר",
+  "take": 1,
+  "text": "הַמִּלָּה רַכֶּבֶת מַתְחִילָה בָּאוֹת רֵישׁ",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Leda/30b2abc59b5c889b": {
+  "letter": "ר",
+  "take": 1,
+  "text": "הַמִּלָּה רַמְזוֹר מַתְחִילָה בָּאוֹת רֵישׁ",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Puck/2ece692bcf631b15": {
+  "letter": "ר",
+  "kind": "name",
+  "take": 3,
+  "say": "reysh"
+ },
+ "Puck/9701a96e3dbc9b5e": {
+  "letter": "ר",
+  "take": 1,
+  "text": "הָאוֹת רֵישׁ, כְּמוֹ רַכֶּבֶת",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Puck/aaef82f3ec1a7c49": {
+  "letter": "ר",
+  "take": 3,
+  "text": "אֵיפֹה הָאוֹת רֵישׁ?",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Puck/c4921537628e36ed": {
+  "letter": "ר",
+  "take": 2,
+  "text": "זֹאת רֵישׁ",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Puck/2aa56a9382eb882d": {
+  "letter": "ר",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת רֵישׁ?",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Puck/f1a1e751629c03c7": {
+  "letter": "ר",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת רֵישׁ",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Puck/943326ca37bd9c26": {
+  "letter": "ר",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת רֵישׁ",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Puck/797a41abf041e625": {
+  "letter": "ר",
+  "take": 1,
+  "text": "הַמִּלָּה רַכֶּבֶת מַתְחִילָה בָּאוֹת רֵישׁ",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Puck/2f1623c8a64d2c70": {
+  "letter": "ר",
+  "take": 1,
+  "text": "הַמִּלָּה רַמְזוֹר מַתְחִילָה בָּאוֹת רֵישׁ",
+  "round": "resh-splice",
+  "gap": 0.3
+ },
+ "Leda/2b08a19ea6dc81ec": {
+  "letter": "ש",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת שִׁין?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/31b85f15c9e97943": {
+  "letter": "ש",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת שִׁין?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/1b4120ee7046707c": {
+  "letter": "ש",
+  "take": 1,
+  "text": "זֹאת שִׁין",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/c0b1ebdd78ba0e53": {
+  "letter": "ש",
+  "take": 1,
+  "text": "זֹאת שִׁין",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/485ea86a66e9a7e4": {
+  "letter": "ש",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת שִׁין?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/bba166750962649b": {
+  "letter": "ש",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת שִׁין?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/34eb42086c046a8e": {
+  "letter": "ש",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת שִׁין",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/e1252853b7e8bd35": {
+  "letter": "ש",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת שִׁין",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/59c33095274e55cb": {
+  "letter": "ש",
+  "take": 2,
+  "text": "יֹפִי! זֹאת הָאוֹת שִׁין",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/51ed696c17a40d20": {
+  "letter": "ש",
+  "take": 2,
+  "text": "יֹפִי! זֹאת הָאוֹת שִׁין",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/84cff1445e2faea8": {
+  "letter": "ש",
+  "take": 1,
+  "text": "הַמִּלָּה שֶׁמֶשׁ מַתְחִילָה בָּאוֹת שִׁין",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/e635faa9cfd4fa1f": {
+  "letter": "ש",
+  "take": 1,
+  "text": "הַמִּלָּה שֶׁמֶשׁ מַתְחִילָה בָּאוֹת שִׁין",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/8658537f23fdb245": {
+  "letter": "ש",
+  "take": 1,
+  "text": "הַמִּלָּה שָׁעוֹן מַתְחִילָה בָּאוֹת שִׁין",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/7be35022405fbf92": {
+  "letter": "ש",
+  "take": 1,
+  "text": "הַמִּלָּה שָׁעוֹן מַתְחִילָה בָּאוֹת שִׁין",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/ecfa667d494392db": {
+  "letter": "ת",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת תָּו?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/00994bab3eedd091": {
+  "letter": "ת",
+  "take": 1,
+  "text": "זֹאת תָּו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/4be135016a53527f": {
+  "letter": "ת",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת תָּו?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/261a233982989b9f": {
+  "letter": "ת",
+  "take": 3,
+  "text": "כּוֹתְבִים אֶת הָאוֹת תָּו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/5585ae1841d54e84": {
+  "letter": "ת",
+  "take": 2,
+  "text": "הַמִּלָּה תַּפּוּחַ מַתְחִילָה בָּאוֹת תָּו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/82467bce161e4452": {
+  "letter": "ת",
+  "take": 3,
+  "text": "הַמִּלָּה תּוּת מַתְחִילָה בָּאוֹת תָּו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/bf38002be15fbf21": {
+  "letter": "ת",
+  "take": 1,
+  "text": "הַמִּלָּה תַּרְנְגוֹל מַתְחִילָה בָּאוֹת תָּו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/a78382f26d80ebb0": {
+  "letter": "ת",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת תָּו?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/7e9d3cf8aac31e9e": {
+  "letter": "ת",
+  "take": 1,
+  "text": "זֹאת תָּו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/b995f1129b930b54": {
+  "letter": "ת",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת תָּו?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/121e48aa33d78af4": {
+  "letter": "ת",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת תָּו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/5621ef9086ef0674": {
+  "letter": "ת",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת תָּו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/0d66e795afcac52b": {
+  "letter": "ת",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת תָּו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/192eb54dc8855a3b": {
+  "letter": "ת",
+  "take": 3,
+  "text": "הַמִּלָּה תַּפּוּחַ מַתְחִילָה בָּאוֹת תָּו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/2ffa13b7d00a8c89": {
+  "letter": "ת",
+  "take": 1,
+  "text": "הַמִּלָּה תּוּת מַתְחִילָה בָּאוֹת תָּו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/cf6ed53691be382e": {
+  "letter": "ת",
+  "take": 1,
+  "text": "הַמִּלָּה תַּרְנְגוֹל מַתְחִילָה בָּאוֹת תָּו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/d370727fd7dcf02d": {
+  "word": "יופי!",
+  "take": 1,
+  "say": "יופי!"
+ },
+ "Puck/370fa6fc53d6131a": {
+  "word": "יופי!",
+  "take": 1,
+  "say": "יופי!"
+ },
+ "Leda/ba9fd115f7c99e93": {
+  "letter": "ע",
+  "take": 2,
+  "text": "הָאוֹת עַיִן, כְּמוֹ עוּגָה",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/ec3e4654247d3d68": {
+  "letter": "ע",
+  "take": 1,
+  "text": "הָאוֹת עַיִן, כְּמוֹ עוּגָה",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/e5c1bc54e49b067a": {
+  "letter": "ע",
+  "take": 2,
+  "text": "אֵיפֹה הָאוֹת עַיִן?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/42225c17e4a306b1": {
+  "letter": "ע",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת עַיִן?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/aa4a5b8849df4d46": {
+  "letter": "ע",
+  "take": 1,
+  "text": "זֹאת עַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/4382937b5b6f664d": {
+  "letter": "ע",
+  "take": 1,
+  "text": "זֹאת עַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/ceca75689c5a7eae": {
+  "letter": "ע",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת עַיִן?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/13439bb765c531d5": {
+  "letter": "ע",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת עַיִן?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/c36e5452c50f8a10": {
+  "letter": "ע",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת עַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/5a1b0119761ea327": {
+  "letter": "ע",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת עַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/87d6b4e37cfef5f9": {
+  "letter": "ע",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת עַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/7bae3d7e6ecf5786": {
+  "letter": "ע",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת עַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/eff2a1fc89f9c7c4": {
+  "letter": "ע",
+  "take": 1,
+  "text": "הַמִּלָּה עוּגָה מַתְחִילָה בָּאוֹת עַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/a6b2326d2c72847b": {
+  "letter": "ע",
+  "take": 1,
+  "text": "הַמִּלָּה עוּגָה מַתְחִילָה בָּאוֹת עַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/e519f5d473e4863c": {
+  "letter": "ע",
+  "take": 1,
+  "text": "הַמִּלָּה עֵץ מַתְחִילָה בָּאוֹת עַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/4c86e15a37c5bcfa": {
+  "letter": "ע",
+  "take": 1,
+  "text": "הַמִּלָּה עַכְבָּר מַתְחִילָה בָּאוֹת עַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/3d23fc6b37cdbd31": {
+  "letter": "ע",
+  "take": 1,
+  "text": "הַמִּלָּה עַכְבָּר מַתְחִילָה בָּאוֹת עַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/132894f199df6ca7": {
+  "letter": "ע",
+  "take": 1,
+  "text": "הַמִּלָּה עֵץ מַתְחִילָה בָּאוֹת עַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/5fd27d205ec0b71c": {
+  "letter": "ז",
+  "take": 3,
+  "text": "הָאוֹת זַיִן, כְּמוֹ זֶבְּרָה",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/9c52740b9e707655": {
+  "letter": "ז",
+  "take": 2,
+  "text": "אֵיפֹה הָאוֹת זַיִן?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/da899f779f2ae4d1": {
+  "letter": "ז",
+  "take": 1,
+  "text": "זֹאת זַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/1d87f86b03fbe359": {
+  "letter": "ז",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת זַיִן?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/4122d645a40f8d63": {
+  "letter": "ז",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת זַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/104da3dad68c79da": {
+  "letter": "ז",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת זַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/999816c16de95187": {
+  "letter": "ז",
+  "take": 2,
+  "text": "הָאוֹת זַיִן, כְּמוֹ זֶבְּרָה",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/fa7242e0d505c32e": {
+  "letter": "ז",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת זַיִן?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/adc7ad541f221b1a": {
+  "letter": "ז",
+  "take": 2,
+  "text": "זֹאת זַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/510e077c2a5f1aa2": {
+  "letter": "ז",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת זַיִן?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/feb8a9160101cc8c": {
+  "letter": "ז",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת זַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/ebc55b9f5a9356ed": {
+  "letter": "ז",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת זַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/851379f87c93d6e8": {
+  "letter": "ז",
+  "take": 2,
+  "text": "הַמִּלָּה זֶבְּרָה מַתְחִילָה בָּאוֹת זַיִן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/a53efe29ee378f5f": {
+  "letter": "ז",
+  "take": 2,
+  "text": "הַמִּלָּה זֶבְּרָה מַתְחִילָה בָּאוֹת זַיִן",
+  "round": "zebra-from-like",
+  "gap": 0.08
+ },
+ "Leda/228890327914aed0": {
+  "letter": "א",
+  "take": 3,
+  "text": "אֵיפֹה הָאוֹת אָלֶף?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/e3c2e0e110d712e7": {
+  "letter": "א",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת אָלֶף?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/114b51debbc324c0": {
+  "letter": "א",
+  "take": 1,
+  "text": "זֹאת אָלֶף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/54f9d1710d215897": {
+  "letter": "א",
+  "take": 1,
+  "text": "זֹאת אָלֶף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/d5cbdc4e95801498": {
+  "letter": "א",
+  "take": 3,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת אָלֶף?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/f0231f012c8ad84f": {
+  "letter": "א",
+  "take": 3,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת אָלֶף?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/e4064684ea842dca": {
+  "letter": "א",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת אָלֶף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/12ca7af305271a81": {
+  "letter": "א",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת אָלֶף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/35c7f4791b474caf": {
+  "letter": "א",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת אָלֶף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/d65e71b8a7c02784": {
+  "letter": "א",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת אָלֶף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/8502cc5749ec6e25": {
+  "letter": "א",
+  "take": 1,
+  "text": "הַמִּלָּה אֲנָנָס מַתְחִילָה בָּאוֹת אָלֶף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/f8ae4f0401cc4a0a": {
+  "letter": "ב",
+  "take": 3,
+  "text": "אֵיפֹה הָאוֹת בֵּית?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/b2bde19f19f660c1": {
+  "letter": "ב",
+  "take": 3,
+  "text": "אֵיפֹה הָאוֹת בֵּית?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/bed224009f4cc88e": {
+  "letter": "ב",
+  "take": 3,
+  "text": "זֹאת בֵּית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/85c3213beb311b35": {
+  "letter": "ב",
+  "take": 3,
+  "text": "זֹאת בֵּית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/2f6bbfb0ad1f357e": {
+  "letter": "ב",
+  "take": 3,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת בֵּית?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/4f29393f5e696525": {
+  "letter": "ב",
+  "take": 2,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת בֵּית?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/5ceb41fa97fd46d8": {
+  "letter": "ב",
+  "take": 2,
+  "text": "כּוֹתְבִים אֶת הָאוֹת בֵּית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/b9967de12f06778f": {
+  "letter": "ב",
+  "take": 3,
+  "text": "כּוֹתְבִים אֶת הָאוֹת בֵּית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/a74a4553916fa531": {
+  "letter": "ב",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת בֵּית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/f2932a8e7d45bcbe": {
+  "letter": "ב",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת בֵּית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/895a70c80bf209d0": {
+  "letter": "ב",
+  "take": 3,
+  "text": "הַמִּלָּה בָּנָנָה מַתְחִילָה בָּאוֹת בֵּית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/7de20841a3b46de7": {
+  "letter": "ב",
+  "take": 1,
+  "text": "הַמִּלָּה בָּנָנָה מַתְחִילָה בָּאוֹת בֵּית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/d1f439f42f3b7f8c": {
+  "letter": "ב",
+  "take": 2,
+  "text": "הַמִּלָּה בַּלּוֹן מַתְחִילָה בָּאוֹת בֵּית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/efd90595d2494063": {
+  "letter": "ב",
+  "take": 1,
+  "text": "הַמִּלָּה בַּלּוֹן מַתְחִילָה בָּאוֹת בֵּית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/9fa7ed87cd31e8c9": {
+  "letter": "ג",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת גִּימֶל?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/6e33f74457c2fb16": {
+  "letter": "ג",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת גִּימֶל?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/b43171c9b42d5347": {
+  "letter": "ג",
+  "take": 1,
+  "text": "זֹאת גִּימֶל",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/35f1ab1a8bb670dc": {
+  "letter": "ג",
+  "take": 1,
+  "text": "זֹאת גִּימֶל",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/08eb65cbec9f3f31": {
+  "letter": "ג",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת גִּימֶל?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/0ddfe5e4d87556be": {
+  "letter": "ג",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת גִּימֶל?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/dd9d7293c5d01ead": {
+  "letter": "ג",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת גִּימֶל",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/7a83db9841c9419a": {
+  "letter": "ג",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת גִּימֶל",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/56b3ea824d407cd6": {
+  "letter": "ג",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת גִּימֶל",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/6253347f7ca6111d": {
+  "letter": "ג",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת גִּימֶל",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/67dd03711b0cf62f": {
+  "letter": "ג",
+  "take": 1,
+  "text": "הַמִּלָּה גְּלִידָה מַתְחִילָה בָּאוֹת גִּימֶל",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/160ca828a785d104": {
+  "letter": "ג",
+  "take": 2,
+  "text": "הַמִּלָּה גְּלִידָה מַתְחִילָה בָּאוֹת גִּימֶל",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/53f39897155a42f1": {
+  "letter": "ג",
+  "take": 1,
+  "text": "הַמִּלָּה גֶּזֶר מַתְחִילָה בָּאוֹת גִּימֶל",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/f6217e6ae7e3a57e": {
+  "letter": "ג",
+  "take": 2,
+  "text": "הַמִּלָּה גֶּזֶר מַתְחִילָה בָּאוֹת גִּימֶל",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/f54a85d285b23a4c": {
+  "letter": "ד",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת דָּלֶת?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/57c60c9d28bffb23": {
+  "letter": "ד",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת דָּלֶת?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/c764954a007d34e0": {
+  "letter": "ד",
+  "take": 1,
+  "text": "זֹאת דָּלֶת",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/c21f2351b6151437": {
+  "letter": "ד",
+  "take": 1,
+  "text": "זֹאת דָּלֶת",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/90571a6ea69e1f44": {
+  "letter": "ד",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת דָּלֶת?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/d34284fd4916dbfb": {
+  "letter": "ד",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת דָּלֶת?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/7942afb0954a62ea": {
+  "letter": "ד",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת דָּלֶת",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/13c84e23c6c12ea1": {
+  "letter": "ד",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת דָּלֶת",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/6ca05c19805f51cf": {
+  "letter": "ד",
+  "take": 2,
+  "text": "יֹפִי! זֹאת הָאוֹת דָּלֶת",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/2cc45ed42624e1a4": {
+  "letter": "ד",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת דָּלֶת",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/daaa3f928e9d15c2": {
+  "letter": "ד",
+  "take": 1,
+  "text": "הַמִּלָּה דָּג מַתְחִילָה בָּאוֹת דָּלֶת",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/4cbe53d3e83914f9": {
+  "letter": "ד",
+  "take": 1,
+  "text": "הַמִּלָּה דָּג מַתְחִילָה בָּאוֹת דָּלֶת",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/77e8a8ee58cc55d2": {
+  "letter": "ד",
+  "take": 1,
+  "text": "הַמִּלָּה דֻּבִּי מַתְחִילָה בָּאוֹת דָּלֶת",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/ea91fa9712b89e09": {
+  "letter": "ד",
+  "take": 1,
+  "text": "הַמִּלָּה דֻּבִּי מַתְחִילָה בָּאוֹת דָּלֶת",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/d81d91c4ad5f5a74": {
+  "letter": "ד",
+  "take": 1,
+  "text": "הַמִּלָּה דְּבוֹרָה מַתְחִילָה בָּאוֹת דָּלֶת",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/76f1e8b5d63b192b": {
+  "letter": "ד",
+  "take": 1,
+  "text": "הַמִּלָּה דְּבוֹרָה מַתְחִילָה בָּאוֹת דָּלֶת",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/97e2703d560aa5e3": {
+  "letter": "ה",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת הֵא?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/e00893e60744ae78": {
+  "letter": "ה",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת הֵא?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/da17293f3ddd528d": {
+  "letter": "ה",
+  "take": 1,
+  "text": "זֹאת הֵא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/9997f248bc50de7a": {
+  "letter": "ה",
+  "take": 1,
+  "text": "זֹאת הֵא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/751a3cc99a7ee807": {
+  "letter": "ה",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת הֵא?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/909f98068b564d9c": {
+  "letter": "ה",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת הֵא?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/e9bc92fdc84f9553": {
+  "letter": "ה",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת הֵא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/aafbc422dbb4ec28": {
+  "letter": "ה",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת הֵא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/56cfa6d052e02570": {
+  "letter": "ה",
+  "take": 2,
+  "text": "יֹפִי! זֹאת הָאוֹת הֵא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/5fdc453183ee7507": {
+  "letter": "ה",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת הֵא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/28f4babf17101d85": {
+  "letter": "ה",
+  "take": 1,
+  "text": "הַמִּלָּה הַר מַתְחִילָה בָּאוֹת הֵא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/0edb5e564cbedfd2": {
+  "letter": "ה",
+  "take": 1,
+  "text": "הַמִּלָּה הַר מַתְחִילָה בָּאוֹת הֵא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/0aa0d8bf94720b7d": {
+  "letter": "ה",
+  "take": 2,
+  "text": "הַמִּלָּה הִיפּוֹפּוֹטָם מַתְחִילָה בָּאוֹת הֵא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/3bc80bc445c7b52e": {
+  "letter": "ח",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת חֵית?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/425e59db0f326855": {
+  "letter": "ח",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת חֵית?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/416fa85419af71fe": {
+  "letter": "ח",
+  "take": 1,
+  "text": "זֹאת חֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/0677630bcaf9a1a5": {
+  "letter": "ח",
+  "take": 1,
+  "text": "זֹאת חֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/899fd32816bf2ca2": {
+  "letter": "ח",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת חֵית?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/272fe1bbf05bf559": {
+  "letter": "ח",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת חֵית?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/c7a90c268a60b908": {
+  "letter": "ח",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת חֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/25fb61717c053aff": {
+  "letter": "ח",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת חֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/16cfdd932aa5ab81": {
+  "letter": "ח",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת חֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/4de99f625d7f570e": {
+  "letter": "ח",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת חֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/7dafed414c360537": {
+  "letter": "ח",
+  "take": 1,
+  "text": "הַמִּלָּה חָתוּל מַתְחִילָה בָּאוֹת חֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/e66a7dfc97a7290c": {
+  "letter": "ח",
+  "take": 3,
+  "text": "הַמִּלָּה חָתוּל מַתְחִילָה בָּאוֹת חֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/21c7a8b2326f3072": {
+  "letter": "ח",
+  "take": 1,
+  "text": "הַמִּלָּה חָלָב מַתְחִילָה בָּאוֹת חֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/032d5f27d30ec3a9": {
+  "letter": "ח",
+  "take": 1,
+  "text": "הַמִּלָּה חָלָב מַתְחִילָה בָּאוֹת חֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/c07e10032567b5b1": {
+  "letter": "ט",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת טֵית?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/d1e2cc6c113dcd3e": {
+  "letter": "ט",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת טֵית?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/c49fb43d9f5c10cb": {
+  "letter": "ט",
+  "take": 1,
+  "text": "זֹאת טֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/236a51168fb1c820": {
+  "letter": "ט",
+  "take": 1,
+  "text": "זֹאת טֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/4ee32b1ff5b006f9": {
+  "letter": "ט",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת טֵית?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/83ce154ce7806886": {
+  "letter": "ט",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת טֵית?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/d21eb7db43ba5f89": {
+  "letter": "ט",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת טֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/5079f030d0c447d6": {
+  "letter": "ט",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת טֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/6b892beeb5b32f1a": {
+  "letter": "ט",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת טֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/c8582e1f35bbf8d1": {
+  "letter": "ט",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת טֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/5fa9ca3c8287247c": {
+  "letter": "ט",
+  "take": 1,
+  "text": "הַמִּלָּה טֶלֶפוֹן מַתְחִילָה בָּאוֹת טֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/f96658d58afac253": {
+  "letter": "ט",
+  "take": 1,
+  "text": "הַמִּלָּה טֶלֶפוֹן מַתְחִילָה בָּאוֹת טֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/9165224287adb55a": {
+  "letter": "ט",
+  "take": 1,
+  "text": "הַמִּלָּה טִיל מַתְחִילָה בָּאוֹת טֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/002aed1b07b67f11": {
+  "letter": "ט",
+  "take": 1,
+  "text": "הַמִּלָּה טִיל מַתְחִילָה בָּאוֹת טֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/b758a34b6bcc8791": {
+  "letter": "י",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת יוֹד?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/3c0986b4d7a1d59e": {
+  "letter": "י",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת יוֹד?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/811ed8dd7767524b": {
+  "letter": "י",
+  "take": 1,
+  "text": "זֹאת יוֹד",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/744f67ee67bd09a0": {
+  "letter": "י",
+  "take": 1,
+  "text": "זֹאת יוֹד",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/38d869578c52d1d9": {
+  "letter": "י",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת יוֹד?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/c3d98c54fe23fce6": {
+  "letter": "י",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת יוֹד?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/feff4d43204a2109": {
+  "letter": "י",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת יוֹד",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/66f96790ad540956": {
+  "letter": "י",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת יוֹד",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/98df785607baa39a": {
+  "letter": "י",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת יוֹד",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/4d528a9787c36d51": {
+  "letter": "י",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת יוֹד",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/35637e474e7cc215": {
+  "letter": "י",
+  "take": 1,
+  "text": "הַמִּלָּה יָרֵחַ מַתְחִילָה בָּאוֹת יוֹד",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/eb7d77e6a8f32be2": {
+  "letter": "י",
+  "take": 1,
+  "text": "הַמִּלָּה יָרֵחַ מַתְחִילָה בָּאוֹת יוֹד",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/439862d7513eb9c5": {
+  "letter": "י",
+  "take": 1,
+  "text": "הַמִּלָּה יֶלֶד מַתְחִילָה בָּאוֹת יוֹד",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/489a12ea6da0c712": {
+  "letter": "י",
+  "take": 1,
+  "text": "הַמִּלָּה יֶלֶד מַתְחִילָה בָּאוֹת יוֹד",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/3f76dd156a454b13": {
+  "letter": "כ",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת כַּף?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/696ae2ea96f8e9e8": {
+  "letter": "כ",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת כַּף?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/f56ff7137c5e2499": {
+  "letter": "כ",
+  "take": 1,
+  "text": "זֹאת כַּף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/37bd6440ee2f4fa6": {
+  "letter": "כ",
+  "take": 1,
+  "text": "זֹאת כַּף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/195fb60a5e50814c": {
+  "letter": "כ",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת כַּף?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/77cd4e11ad9f0e67": {
+  "letter": "כ",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת כַּף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/efdd955285282bfc": {
+  "letter": "כ",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת כַּף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/139e1d88929168cc": {
+  "letter": "כ",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת כַּף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/a8917e0d359f29a3": {
+  "letter": "כ",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת כַּף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/d5b84b075d528d41": {
+  "letter": "כ",
+  "take": 1,
+  "text": "הַמִּלָּה כֶּלֶב מַתְחִילָה בָּאוֹת כַּף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/546bbb42a6fcf1ce": {
+  "letter": "כ",
+  "take": 1,
+  "text": "הַמִּלָּה כֶּלֶב מַתְחִילָה בָּאוֹת כַּף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/f1d8b63ccdb22d3c": {
+  "letter": "כ",
+  "take": 1,
+  "text": "הַמִּלָּה כַּדּוּר מַתְחִילָה בָּאוֹת כַּף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/4bc94bb5d6243813": {
+  "letter": "כ",
+  "take": 1,
+  "text": "הַמִּלָּה כַּדּוּר מַתְחִילָה בָּאוֹת כַּף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/bb0594d9094f8aef": {
+  "letter": "כ",
+  "take": 1,
+  "text": "הַמִּלָּה כּוֹכָב מַתְחִילָה בָּאוֹת כַּף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/840556dc934dfcc4": {
+  "letter": "כ",
+  "take": 1,
+  "text": "הַמִּלָּה כּוֹכָב מַתְחִילָה בָּאוֹת כַּף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/29c6a36966efb357": {
+  "letter": "מ",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת מֵם?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/4d2373f91a50d477": {
+  "letter": "מ",
+  "take": 1,
+  "text": "זֹאת מֵם",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/181ad789b8344f7f": {
+  "letter": "מ",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת מֵם?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/67ce2447fb1bbe61": {
+  "letter": "מ",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת מֵם",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/1eadc69814df3fe4": {
+  "letter": "מ",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת מֵם",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/8178a1412be2035f": {
+  "letter": "מ",
+  "take": 1,
+  "text": "הַמִּלָּה מָטוֹס מַתְחִילָה בָּאוֹת מֵם",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/2c48a62645589976": {
+  "letter": "מ",
+  "take": 1,
+  "text": "הַמִּלָּה מְכוֹנִית מַתְחִילָה בָּאוֹת מֵם",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/f654e7a636507206": {
+  "letter": "מ",
+  "take": 1,
+  "text": "הַמִּלָּה מַפְתֵּחַ מַתְחִילָה בָּאוֹת מֵם",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/8847a6a742b38af5": {
+  "letter": "נ",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת נוּן?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/e37c78c01d292b42": {
+  "letter": "נ",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת נוּן?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/a250ec0192cd4457": {
+  "letter": "נ",
+  "take": 1,
+  "text": "זֹאת נוּן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/b990ac5ade3e682c": {
+  "letter": "נ",
+  "take": 1,
+  "text": "זֹאת נוּן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/42dd2413feac00cd": {
+  "letter": "נ",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת נוּן?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/6db785a07aa523ba": {
+  "letter": "נ",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת נוּן?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/55360eff80eacafd": {
+  "letter": "נ",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת נוּן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/ae8af12288b23206": {
+  "letter": "נ",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת נוּן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/5e8b7473b390930d": {
+  "letter": "נ",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת נוּן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/75eed327f00d621d": {
+  "letter": "נ",
+  "take": 1,
+  "text": "הַמִּלָּה נָמֵר מַתְחִילָה בָּאוֹת נוּן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/96c9ed7f301e2559": {
+  "letter": "נ",
+  "take": 1,
+  "text": "הַמִּלָּה נָחָשׁ מַתְחִילָה בָּאוֹת נוּן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/ba2ab7aaa1ef5066": {
+  "letter": "נ",
+  "take": 1,
+  "text": "הַמִּלָּה נָחָשׁ מַתְחִילָה בָּאוֹת נוּן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/d4e3f83fe3bdc5d1": {
+  "letter": "נ",
+  "take": 1,
+  "text": "הַמִּלָּה נֵר מַתְחִילָה בָּאוֹת נוּן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/dc11cef633cd88de": {
+  "letter": "נ",
+  "take": 1,
+  "text": "הַמִּלָּה נֵר מַתְחִילָה בָּאוֹת נוּן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/450f969f99d315d1": {
+  "letter": "פ",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת פֵּא?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/22c72300e9e2d8de": {
+  "letter": "פ",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת פֵּא?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/68f7a3b576fc201b": {
+  "letter": "פ",
+  "take": 1,
+  "text": "זֹאת פֵּא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/33bd0e4281ecc3f0": {
+  "letter": "פ",
+  "take": 1,
+  "text": "זֹאת פֵּא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/ada8739b86f18b99": {
+  "letter": "פ",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת פֵּא?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/a652f7f45ccb5670": {
+  "letter": "פ",
+  "take": 3,
+  "text": "הַמִּלָּה פִּיל מַתְחִילָה בָּאוֹת פֵּא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/6c0224998dd9a607": {
+  "letter": "פ",
+  "take": 1,
+  "text": "הַמִּלָּה פִּיל מַתְחִילָה בָּאוֹת פֵּא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/c1368d09c05c9467": {
+  "letter": "פ",
+  "take": 1,
+  "text": "הַמִּלָּה פֶּרַח מַתְחִילָה בָּאוֹת פֵּא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/c8a8428097e5b1fc": {
+  "letter": "פ",
+  "take": 1,
+  "text": "הַמִּלָּה פֶּרַח מַתְחִילָה בָּאוֹת פֵּא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/e1a2d9ac9d3de4a8": {
+  "letter": "פ",
+  "take": 1,
+  "text": "הַמִּלָּה פִּיצָה מַתְחִילָה בָּאוֹת פֵּא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/7dc453cc5f1ccf92": {
+  "letter": "צ",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת צָדִי?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/de20210ade2c7d50": {
+  "letter": "צ",
+  "take": 2,
+  "text": "זֹאת צָדִי",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/4dbb696c07c9100a": {
+  "letter": "צ",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת צָדִי?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/f046b994132d3b06": {
+  "letter": "צ",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת צָדִי",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/8e3a32df65c3d6a1": {
+  "letter": "צ",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת צָדִי",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/3502e41c17e0c30c": {
+  "letter": "צ",
+  "take": 1,
+  "text": "הַמִּלָּה צָב מַתְחִילָה בָּאוֹת צָדִי",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/48cf6a31e3e4c60f": {
+  "letter": "צ",
+  "take": 1,
+  "text": "הַמִּלָּה צִפּוֹר מַתְחִילָה בָּאוֹת צָדִי",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/445b42fa4bfbc2b6": {
+  "letter": "צ",
+  "take": 1,
+  "text": "הַמִּלָּה צְפַרְדֵּעַ מַתְחִילָה בָּאוֹת צָדִי",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/f03550e111c7de0f": {
+  "letter": "ק",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת קוֹף?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/22ed5ebe9bc64fe4": {
+  "letter": "ק",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת קוֹף?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/30f3c1bbe4541b45": {
+  "letter": "ק",
+  "take": 1,
+  "text": "זֹאת קוֹף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/fa32424c00b62892": {
+  "letter": "ק",
+  "take": 1,
+  "text": "זֹאת קוֹף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/34e32da5b4c5e613": {
+  "letter": "ק",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת קוֹף?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/a886155ee17984e8": {
+  "letter": "ק",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת קוֹף?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/1ff5cbb587c74eeb": {
+  "letter": "ק",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת קוֹף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/1242765a7a976f40": {
+  "letter": "ק",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת קוֹף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/7a006a0426659138": {
+  "letter": "ק",
+  "take": 1,
+  "text": "יֹפִי! זֹאת הָאוֹת קוֹף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/25fce9a1bd6ec1ef": {
+  "letter": "ק",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת קוֹף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/b774bb70277664cc": {
+  "letter": "ק",
+  "take": 1,
+  "text": "הַמִּלָּה קִפּוֹד מַתְחִילָה בָּאוֹת קוֹף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/bc82bf45ca8425a3": {
+  "letter": "ק",
+  "take": 1,
+  "text": "הַמִּלָּה קִפּוֹד מַתְחִילָה בָּאוֹת קוֹף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/fe5ef54abfd91a5a": {
+  "letter": "ק",
+  "take": 1,
+  "text": "הַמִּלָּה קֶשֶׁת מַתְחִילָה בָּאוֹת קוֹף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/63e3bef698a23e7e": {
+  "letter": "א",
+  "take": 2,
+  "text": "הַמִּלָּה אֲנָנָס מַתְחִילָה בָּאוֹת אָלֶף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/ff78f20f8319a9c1": {
+  "letter": "ג",
+  "take": 1,
+  "text": "הַמִּלָּה גָּמָל מַתְחִילָה בָּאוֹת גִּימֶל",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/8c8eb90accc40e4e": {
+  "letter": "ג",
+  "take": 1,
+  "text": "הַמִּלָּה גָּמָל מַתְחִילָה בָּאוֹת גִּימֶל",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/b41dc93a49455936": {
+  "letter": "ה",
+  "take": 1,
+  "text": "הַמִּלָּה הִיפּוֹפּוֹטָם מַתְחִילָה בָּאוֹת הֵא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/f27f965804d4dcb8": {
+  "letter": "ט",
+  "take": 2,
+  "text": "הַמִּלָּה טַוָּס מַתְחִילָה בָּאוֹת טֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/88b6bbc99bde0d6f": {
+  "letter": "ט",
+  "take": 1,
+  "text": "הַמִּלָּה טַוָּס מַתְחִילָה בָּאוֹת טֵית",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/8218d0592c2c1277": {
+  "letter": "כ",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת כַּף?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/fde1e09a2ede3480": {
+  "letter": "מ",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת מֵם?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/a370033248f36a20": {
+  "letter": "מ",
+  "take": 1,
+  "text": "זֹאת מֵם",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/4769680ec68fcd88": {
+  "letter": "מ",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת מֵם?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/c4aaa12ce078d1aa": {
+  "letter": "מ",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת מֵם",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/abfd63018ae0ce0f": {
+  "letter": "מ",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת מֵם",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/61b5f2d4ba3e4ae8": {
+  "letter": "מ",
+  "take": 2,
+  "text": "הַמִּלָּה מָטוֹס מַתְחִילָה בָּאוֹת מֵם",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/0157a7cf3ac850a9": {
+  "letter": "מ",
+  "take": 2,
+  "text": "הַמִּלָּה מְכוֹנִית מַתְחִילָה בָּאוֹת מֵם",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/4c00b5ff44801079": {
+  "letter": "מ",
+  "take": 2,
+  "text": "הַמִּלָּה מַפְתֵּחַ מַתְחִילָה בָּאוֹת מֵם",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/4cbf96e4c85e7baa": {
+  "letter": "נ",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת נוּן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/6cdb62d2c0a7cdd6": {
+  "letter": "נ",
+  "take": 1,
+  "text": "הַמִּלָּה נָמֵר מַתְחִילָה בָּאוֹת נוּן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/f7c220a0f8c2b6a6": {
+  "letter": "פ",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת פֵּא?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/5a30a5bf0f931619": {
+  "letter": "פ",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת פֵּא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/c8e2c9c881644126": {
+  "letter": "פ",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת פֵּא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/aa771c7a436fbe0a": {
+  "letter": "פ",
+  "take": 2,
+  "text": "יֹפִי! זֹאת הָאוֹת פֵּא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/a884dde35b99d4c1": {
+  "letter": "פ",
+  "take": 2,
+  "text": "יֹפִי! זֹאת הָאוֹת פֵּא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/c539b1a589d88dd3": {
+  "letter": "פ",
+  "take": 1,
+  "text": "הַמִּלָּה פִּיצָה מַתְחִילָה בָּאוֹת פֵּא",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/dc411a3742bac245": {
+  "letter": "צ",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת צָדִי?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/7d552e6dd0c1707b": {
+  "letter": "צ",
+  "take": 1,
+  "text": "זֹאת צָדִי",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/dabbc593a48fd45d": {
+  "letter": "צ",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת צָדִי?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/a25eed3b215cd979": {
+  "letter": "צ",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת צָדִי",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/d138d972344d0aea": {
+  "letter": "צ",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת צָדִי",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/8ebf0d69cc6f9f37": {
+  "letter": "צ",
+  "take": 1,
+  "text": "הַמִּלָּה צָב מַתְחִילָה בָּאוֹת צָדִי",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/b3a16a044cdb9558": {
+  "letter": "צ",
+  "take": 1,
+  "text": "הַמִּלָּה צִפּוֹר מַתְחִילָה בָּאוֹת צָדִי",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/d49b791b3ef110e9": {
+  "letter": "צ",
+  "take": 1,
+  "text": "הַמִּלָּה צְפַרְדֵּעַ מַתְחִילָה בָּאוֹת צָדִי",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/acba7a3112ad8247": {
+  "letter": "ק",
+  "take": 4,
+  "text": "הַמִּלָּה קוֹף מַתְחִילָה בָּאוֹת קוֹף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/69ec5494ea369fdc": {
+  "letter": "ק",
+  "take": 1,
+  "text": "הַמִּלָּה קוֹף מַתְחִילָה בָּאוֹת קוֹף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/9f8951d343dff76d": {
+  "letter": "ק",
+  "take": 1,
+  "text": "הַמִּלָּה קֶשֶׁת מַתְחִילָה בָּאוֹת קוֹף",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/dbd9f7312b90b47f": {
+  "letter": "א",
+  "take": 1,
+  "text": "הַמִּלָּה אֲבַטִּיחַ מַתְחִילָה בָּאוֹת אָלֶף",
+  "round": "words3"
+ },
+ "Puck/7b65ca205cd06d54": {
+  "letter": "א",
+  "take": 1,
+  "text": "הַמִּלָּה אֲבַטִּיחַ מַתְחִילָה בָּאוֹת אָלֶף",
+  "round": "words3"
+ },
+ "Leda/fc7b21cb93ea49b5": {
+  "letter": "ב",
+  "take": 2,
+  "text": "הַמִּלָּה בַּיִת מַתְחִילָה בָּאוֹת בֵּית",
+  "round": "words3"
+ },
+ "Puck/0d73c92e578d9e02": {
+  "letter": "ב",
+  "take": 2,
+  "text": "הַמִּלָּה בַּיִת מַתְחִילָה בָּאוֹת בֵּית",
+  "round": "words3"
+ },
+ "Leda/a0a0601e9f4c704e": {
+  "letter": "א",
+  "take": 2,
+  "text": "הַמִּלָּה אַרְיֵה מַתְחִילָה בָּאוֹת אָלֶף",
+  "round": "arye4"
+ },
+ "Puck/130f528f0204a1f5": {
+  "letter": "א",
+  "take": 1,
+  "text": "הַמִּלָּה אַרְיֵה מַתְחִילָה בָּאוֹת אָלֶף",
+  "round": "arye4"
+ },
+ "Leda/d7b2ad40c1f17c92": {
+  "letter": "ו",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת וָו?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/909adf2b628f7cc9": {
+  "letter": "ו",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת וָו?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/509a7a90f06df9de": {
+  "letter": "ו",
+  "take": 1,
+  "text": "זֹאת וָו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/f271374721b76005": {
+  "letter": "ו",
+  "take": 2,
+  "text": "זֹאת וָו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/4a43a38c8e490426": {
+  "letter": "ו",
+  "take": 2,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת וָו?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/15de6ccb1fd9e6ad": {
+  "letter": "ו",
+  "take": 2,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת וָו?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/28e3c9b60eebcd68": {
+  "letter": "ו",
+  "take": 2,
+  "text": "כּוֹתְבִים אֶת הָאוֹת וָו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/1d9ba719808f85df": {
+  "letter": "ו",
+  "take": 2,
+  "text": "כּוֹתְבִים אֶת הָאוֹת וָו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/16ed63ffa0259561": {
+  "letter": "ו",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת וָו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/503e447a6c4b2c6e": {
+  "letter": "ו",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת וָו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/fd8d2b34af564364": {
+  "letter": "ו",
+  "take": 2,
+  "text": "הָאוֹת וָו, כְּמוֹ וִילוֹן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/babc776551cf001b": {
+  "letter": "ו",
+  "take": 3,
+  "text": "הָאוֹת וָו, כְּמוֹ וִילוֹן",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/aa05ab773722e015": {
+  "letter": "ו",
+  "take": 2,
+  "text": "הַמִּלָּה וִילוֹן מַתְחִילָה בָּאוֹת וָו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/f6a1c8b6919949e2": {
+  "letter": "ו",
+  "take": 2,
+  "text": "הַמִּלָּה וִילוֹן מַתְחִילָה בָּאוֹת וָו",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/dc8e6f5abc021b5e": {
+  "letter": "ס",
+  "take": 1,
+  "text": "הָאוֹת סָמֶךְ, כְּמוֹ סוּס",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/7be9b4b7ed4b8185": {
+  "letter": "ס",
+  "take": 2,
+  "text": "הָאוֹת סָמֶךְ, כְּמוֹ סוּס",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/4b0f9352abbed164": {
+  "letter": "ס",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת סָמֶךְ?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/f610e93d4e378e1b": {
+  "letter": "ס",
+  "take": 1,
+  "text": "אֵיפֹה הָאוֹת סָמֶךְ?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/e2c2333a4441a540": {
+  "letter": "ס",
+  "take": 1,
+  "text": "זֹאת סָמֶךְ",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/2e1bba21959fd917": {
+  "letter": "ס",
+  "take": 2,
+  "text": "זֹאת סָמֶךְ",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/453d382628e726fc": {
+  "letter": "ס",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת סָמֶךְ?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/b47b8b9d315ac4d3": {
+  "letter": "ס",
+  "take": 1,
+  "text": "אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת סָמֶךְ?",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/2ba2f050744ebc4a": {
+  "letter": "ס",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת סָמֶךְ",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/41261a1b8ef1a901": {
+  "letter": "ס",
+  "take": 1,
+  "text": "כּוֹתְבִים אֶת הָאוֹת סָמֶךְ",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/6c858899944fb82f": {
+  "letter": "ס",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת סָמֶךְ",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/29c1427c20c89304": {
+  "letter": "ס",
+  "take": 3,
+  "text": "יֹפִי! זֹאת הָאוֹת סָמֶךְ",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/e8ae124de35cf9ab": {
+  "letter": "ס",
+  "take": 3,
+  "text": "הַמִּלָּה סוּס מַתְחִילָה בָּאוֹת סָמֶךְ",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/16f10b00d62d1a00": {
+  "letter": "ס",
+  "take": 2,
+  "text": "הַמִּלָּה סוּס מַתְחִילָה בָּאוֹת סָמֶךְ",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/d8627a1082a2b018": {
+  "letter": "ס",
+  "take": 2,
+  "text": "הַמִּלָּה סֵפֶר מַתְחִילָה בָּאוֹת סָמֶךְ",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/fb520ec119ad73cf": {
+  "letter": "ס",
+  "take": 2,
+  "text": "הַמִּלָּה סֵפֶר מַתְחִילָה בָּאוֹת סָמֶךְ",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/816df94b99eb4595": {
+  "letter": "ס",
+  "take": 2,
+  "text": "הַמִּלָּה סַבָּא מַתְחִילָה בָּאוֹת סָמֶךְ",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Puck/8ac26fa6f461af62": {
+  "letter": "ס",
+  "take": 2,
+  "text": "הַמִּלָּה סַבָּא מַתְחִילָה בָּאוֹת סָמֶךְ",
+  "round": "letter-splice",
+  "gap": 0.3
+ },
+ "Leda/a04a60cdcd20a85b": {
+  "number": 10,
+  "text": "זֶה עֶשֶׂר",
+  "take": "full_2",
+  "round": "ten2"
+ },
+ "Puck/344e7156f15e0130": {
+  "number": 10,
+  "text": "זֶה עֶשֶׂר",
+  "take": "full_2",
+  "round": "ten2"
+ },
+ "Leda/888e2055c1806ba3": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד שָׁלוֹשׁ?",
+  "take": "full_2",
+  "round": "ten2"
+ },
+ "Puck/a2581ffa8e832538": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד שָׁלוֹשׁ?",
+  "take": "sp_1",
+  "round": "ten2"
+ },
+ "Leda/261195db671ff669": {
+  "number": 10,
+  "text": "שָׁלוֹשׁ וְעוֹד שֶׁבַע שָׁוֶה לְעֶשֶׂר",
+  "take": "sp_1",
+  "round": "ten2"
+ },
+ "Puck/e5dfdd46742aa836": {
+  "number": 10,
+  "text": "שָׁלוֹשׁ וְעוֹד שֶׁבַע שָׁוֶה לְעֶשֶׂר",
+  "take": "sp_1",
+  "round": "ten2"
+ },
+ "Leda/151772b21baeb0fa": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת אַרְבַּע שָׁוֶה לְשֵׁשׁ",
+  "take": "sp_1",
+  "round": "ten2"
+ },
+ "Puck/358e10331bb6b131": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת אַרְבַּע שָׁוֶה לְשֵׁשׁ",
+  "take": "sp_1",
+  "round": "ten2"
+ },
+ "Leda/21781a8264c1b534": {
+  "number": 10,
+  "text": "אַחֲרֵי תֵּשַׁע בָּא עֶשֶׂר",
+  "take": "sp_1",
+  "round": "ten2"
+ },
+ "Puck/a75bdccda6ea28eb": {
+  "number": 10,
+  "text": "אַחֲרֵי תֵּשַׁע בָּא עֶשֶׂר",
+  "take": "sp_1",
+  "round": "ten2"
+ },
+ "Leda/a934ea710b4b876f": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, שָׁלוֹשׁ קָטָן יוֹתֵר",
+  "take": "full_2",
+  "round": "ten2"
+ },
+ "Puck/093303749549f944": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, שָׁלוֹשׁ קָטָן יוֹתֵר",
+  "take": "full_2",
+  "round": "ten2"
+ },
+ "Leda/621932d08a07e962": {
+  "number": 10,
+  "text": "עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/bfd9e54b4a566a19": {
+  "number": 10,
+  "text": "עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/b6c789b950ecd64f": {
+  "number": 10,
+  "text": "כַּמָּה זֶה אֶפֶס וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/e5f0bae2f6b26624": {
+  "number": 10,
+  "text": "כַּמָּה זֶה אֶפֶס וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/426347c6f77ca616": {
+  "number": 10,
+  "text": "אֶפֶס וְעוֹד עֶשֶׂר שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/775f51bf42a9585d": {
+  "number": 10,
+  "text": "אֶפֶס וְעוֹד עֶשֶׂר שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/61dbab757c068153": {
+  "number": 10,
+  "text": "אַחַת וְעוֹד תֵּשַׁע שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/51bf50dc8f6bd828": {
+  "number": 10,
+  "text": "אַחַת וְעוֹד תֵּשַׁע שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/645c81453025abdb": {
+  "number": 10,
+  "text": "כַּמָּה זֶה אַחַת וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/375cf586546304b0": {
+  "number": 10,
+  "text": "כַּמָּה זֶה אַחַת וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/b083a6fff8946071": {
+  "number": 10,
+  "text": "שְׁתַּיִם וְעוֹד שְׁמוֹנֶה שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/844dff92cb1dc2fe": {
+  "number": 10,
+  "text": "שְׁתַּיִם וְעוֹד שְׁמוֹנֶה שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/bfbc5431a249b4d7": {
+  "number": 10,
+  "text": "כַּמָּה זֶה שְׁתַּיִם וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/30914a6aedbad8ac": {
+  "number": 10,
+  "text": "כַּמָּה זֶה שְׁתַּיִם וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/b2551aed43e2ba0b": {
+  "number": 10,
+  "text": "כַּמָּה זֶה שָׁלוֹשׁ וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/4c0dabf236b2da60": {
+  "number": 10,
+  "text": "כַּמָּה זֶה שָׁלוֹשׁ וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/63539ac9caf17c0f": {
+  "number": 10,
+  "text": "אַרְבַּע וְעוֹד שֵׁשׁ שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/1baa86bc54efede4": {
+  "number": 10,
+  "text": "אַרְבַּע וְעוֹד שֵׁשׁ שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/e4fd4cdecc6eff18": {
+  "number": 10,
+  "text": "כַּמָּה זֶה אַרְבַּע וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/a46bc8b96379c2cf": {
+  "number": 10,
+  "text": "כַּמָּה זֶה אַרְבַּע וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/628cec1913aee25f": {
+  "number": 10,
+  "text": "חָמֵשׁ וְעוֹד חָמֵשׁ שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/c7dca9c8c4ef64b4": {
+  "number": 10,
+  "text": "חָמֵשׁ וְעוֹד חָמֵשׁ שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/2a319a3dc315e2a3": {
+  "number": 10,
+  "text": "כַּמָּה זֶה חָמֵשׁ וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/9ae80bf290189c38": {
+  "number": 10,
+  "text": "כַּמָּה זֶה חָמֵשׁ וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/4cfbb46d40bb9e6b": {
+  "number": 10,
+  "text": "שֵׁשׁ וְעוֹד אַרְבַּע שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/67236e80338bbec0": {
+  "number": 10,
+  "text": "שֵׁשׁ וְעוֹד אַרְבַּע שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/ad2a1c3e47175a04": {
+  "number": 10,
+  "text": "כַּמָּה זֶה שֵׁשׁ וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/f276a7b5cdc765bb": {
+  "number": 10,
+  "text": "כַּמָּה זֶה שֵׁשׁ וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/550080439be31b51": {
+  "number": 10,
+  "text": "שֶׁבַע וְעוֹד שָׁלוֹשׁ שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/c1c7012eebf2de5e": {
+  "number": 10,
+  "text": "שֶׁבַע וְעוֹד שָׁלוֹשׁ שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/72f08a0b47933f41": {
+  "number": 10,
+  "text": "כַּמָּה זֶה שֶׁבַע וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/68e8d674913da3ce": {
+  "number": 10,
+  "text": "כַּמָּה זֶה שֶׁבַע וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/94acabf351b9acc5": {
+  "number": 10,
+  "text": "שְׁמוֹנֶה וְעוֹד שְׁתַּיִם שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/0c839ace6e1bba12": {
+  "number": 10,
+  "text": "שְׁמוֹנֶה וְעוֹד שְׁתַּיִם שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/7b23f8d71ea44afd": {
+  "number": 10,
+  "text": "כַּמָּה זֶה שְׁמוֹנֶה וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/884909746617fbaa": {
+  "number": 10,
+  "text": "כַּמָּה זֶה שְׁמוֹנֶה וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/362fe0a564e69543": {
+  "number": 10,
+  "text": "תֵּשַׁע וְעוֹד אַחַת שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/ebedf8ec2f6ee5d8": {
+  "number": 10,
+  "text": "תֵּשַׁע וְעוֹד אַחַת שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/9eddd18d766d690b": {
+  "number": 10,
+  "text": "כַּמָּה זֶה תֵּשַׁע וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/f3d5f176693d8960": {
+  "number": 10,
+  "text": "כַּמָּה זֶה תֵּשַׁע וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/4215c385889e448b": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד אַחַת?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/3cb060267b6e64e0": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד אַחַת?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/8c538b5103915267": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד שְׁתַּיִם?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/ac4449fadb1a6ffc": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד שְׁתַּיִם?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/b3e53a06633497b0": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד אַרְבַּע?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/a2c0e3317af7c547": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד אַרְבַּע?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/3dc63b95178d501b": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד חָמֵשׁ?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/3477088a227df3f0": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד חָמֵשׁ?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/390e87caf6fecb18": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד שֵׁשׁ?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/968c61f98e098ecf": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד שֵׁשׁ?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/eda78cbbc3ce8df1": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד שֶׁבַע?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/9ef954c49657f07e": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד שֶׁבַע?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/2c739bf31c589681": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד שְׁמוֹנֶה?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/0a76f9884f32420e": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד שְׁמוֹנֶה?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/2286bad9a2bd2657": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד תֵּשַׁע?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/2cefd8faee2e4a2c": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד תֵּשַׁע?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/97abb3dc0555d9ce": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/00965aab680e0b75": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר וְעוֹד עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/e7329d740893c002": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת אֶפֶס?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/2c51d8ff48e30a39": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת אֶפֶס?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/a2fe353d75e2645b": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת אֶפֶס שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/eaa0e6489a1fbd30": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת אֶפֶס שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/75ef067031f3f866": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת אַחַת?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/efc8a793dcd18fed": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת אַחַת?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/7bbf3cc4b45273b8": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת אַחַת שָׁוֶה לְתֵשַׁע",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/432b82614b5ba46f": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת אַחַת שָׁוֶה לְתֵשַׁע",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/07498dfc0c80165a": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת שְׁתַּיִם?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/34a015478c88e011": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת שְׁתַּיִם?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/20983180b0c101d0": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת שְׁתַּיִם שָׁוֶה לִשְׁמוֹנֶה",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/b3114f29488365e7": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת שְׁתַּיִם שָׁוֶה לִשְׁמוֹנֶה",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/2177faa8f2929eee": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת שָׁלוֹשׁ?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/82d9d75fbe77bb15": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת שָׁלוֹשׁ?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/c947467819908d48": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת שָׁלוֹשׁ שָׁוֶה לְשֶׁבַע",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/b773e1690b350f3f": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת שָׁלוֹשׁ שָׁוֶה לְשֶׁבַע",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/930d4a43f0b4e9ed": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת אַרְבַּע?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/95e6a0fc6cae0cda": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת אַרְבַּע?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/0a4ed2d8d4d93d16": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת חָמֵשׁ?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/b8f9e59f2005ef5d": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת חָמֵשׁ?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/9e7a55265f7f066a": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת חָמֵשׁ שָׁוֶה לְחָמֵשׁ",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/1fc7463390f5d221": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת חָמֵשׁ שָׁוֶה לְחָמֵשׁ",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/79157a63eaf69cc5": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת שֵׁשׁ?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/22b026880758aa12": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת שֵׁשׁ?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/fa26e98680981ac6": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת שֵׁשׁ שָׁוֶה לְאַרְבַּע",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/1cf8c06f922833cd": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת שֵׁשׁ שָׁוֶה לְאַרְבַּע",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/6bd234f6416831d8": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת שֶׁבַע?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/23e23cd1d871628f": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת שֶׁבַע?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/3abacc70fbe25e70": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת שֶׁבַע שָׁוֶה לְשָׁלוֹשׁ",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/67c32b412cf0ae07": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת שֶׁבַע שָׁוֶה לְשָׁלוֹשׁ",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/6fc0ad52117a6d08": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת שְׁמוֹנֶה?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/c4e2c9b1031eeeff": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת שְׁמוֹנֶה?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/093e03e8bf22ac38": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת שְׁמוֹנֶה שָׁוֶה לִשְׁתַּיִם",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/0a376881562bdcef": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת שְׁמוֹנֶה שָׁוֶה לִשְׁתַּיִם",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/e1fc8e489df6592a": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת תֵּשַׁע?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/40cd2e63b89945e1": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת תֵּשַׁע?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/91f9c8b60dc3a646": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת תֵּשַׁע שָׁוֶה לְאַחַת",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/72a3543b1f53bf4d": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת תֵּשַׁע שָׁוֶה לְאַחַת",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/62d8beb162dcbd87": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/d50ade3e53b4231c": {
+  "number": 10,
+  "text": "כַּמָּה זֶה עֶשֶׂר פָּחוֹת עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/098bad2ddba8cdbb": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת עֶשֶׂר שָׁוֶה לְאֶפֶס",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/8e4ed768e6997190": {
+  "number": 10,
+  "text": "עֶשֶׂר פָּחוֹת עֶשֶׂר שָׁוֶה לְאֶפֶס",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/9012c4185b0bf0b2": {
+  "number": 10,
+  "text": "בּוֹאוּ נוֹרִיד עֶשֶׂר וְנִסְפֹּר מָה נִשְׁאַר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/16521f1f14f6a5e9": {
+  "number": 10,
+  "text": "בּוֹאוּ נוֹרִיד עֶשֶׂר וְנִסְפֹּר מָה נִשְׁאַר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/6b567c7d91649e03": {
+  "number": 10,
+  "text": "אֶפֶס וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/c843b5aa45190f98": {
+  "number": 10,
+  "text": "אֶפֶס וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/30770f49bcea8f9f": {
+  "number": 10,
+  "text": "אַחַת וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/b34d6b1e6e297ef4": {
+  "number": 10,
+  "text": "אַחַת וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/b479113d23116d5b": {
+  "number": 10,
+  "text": "שְׁתַּיִם וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/2e359c52474ec630": {
+  "number": 10,
+  "text": "שְׁתַּיִם וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/c2317a495c6c46d7": {
+  "number": 10,
+  "text": "שָׁלוֹשׁ וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/1074a552a7dd6aac": {
+  "number": 10,
+  "text": "שָׁלוֹשׁ וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/ca8742eaf6e94e90": {
+  "number": 10,
+  "text": "אַרְבַּע וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/c063dc61a7f867a7": {
+  "number": 10,
+  "text": "אַרְבַּע וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/de7e601160737dcf": {
+  "number": 10,
+  "text": "חָמֵשׁ וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/6a28104206390da4": {
+  "number": 10,
+  "text": "חָמֵשׁ וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/f39b1a366d60c698": {
+  "number": 10,
+  "text": "שֵׁשׁ וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/551e94f9046b8a4f": {
+  "number": 10,
+  "text": "שֵׁשׁ וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/71a9217bc3e819f1": {
+  "number": 10,
+  "text": "שֶׁבַע וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/2c5d326096717c7e": {
+  "number": 10,
+  "text": "שֶׁבַע וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/e774f80b1cdd26a1": {
+  "number": 10,
+  "text": "שְׁמוֹנֶה וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/f9286924cd3b9fae": {
+  "number": 10,
+  "text": "שְׁמוֹנֶה וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/37e7eefd5473720b": {
+  "number": 10,
+  "text": "תֵּשַׁע וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/883455d247439260": {
+  "number": 10,
+  "text": "תֵּשַׁע וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/68244d1ca8a7287a": {
+  "number": 10,
+  "text": "עֶשֶׂר וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/47a78bd7a8af28b1": {
+  "number": 10,
+  "text": "עֶשֶׂר וְעוֹד כַּמָּה שָׁוֶה לְעֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/59dba8a676eb1be6": {
+  "number": 10,
+  "text": "עֶשֶׂר וְעוֹד אֶפֶס שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/cb4bbdcf21c8b36d": {
+  "number": 10,
+  "text": "עֶשֶׂר וְעוֹד אֶפֶס שָׁוֶה לְעֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/d4a544e1ca720fe7": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, אֶפֶס קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/d10e4d68a1fb2d7c": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, אֶפֶס קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/6cabce7d2c250973": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, אַחַת קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/0e9f51ccbd10c0c8": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, אַחַת קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/fe1bd95979c273cf": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, שְׁתַּיִם קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/f998e3c81f8803a4": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, שְׁתַּיִם קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/d767657c4f88cf18": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, אַרְבַּע קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/6f0b83a9e69392cf": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, אַרְבַּע קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/c4fd0db13f80e77f": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, חָמֵשׁ קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/2196213c70c0a054": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, חָמֵשׁ קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/b0a768302ae55a30": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, שֵׁשׁ קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/0397a2f142a887c7": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, שֵׁשׁ קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/4920013baa80d125": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, שֶׁבַע קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/2a8ce2ea602ec9f2": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, שֶׁבַע קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/17a71c3ba13fd4c5": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, שְׁמוֹנֶה קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/4b0ada46bda1e212": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, שְׁמוֹנֶה קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/3455348dbf67cbfb": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, תֵּשַׁע קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/35a05d24ccd2d8d0": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר, תֵּשַׁע קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/87623410affaa01c": {
+  "number": 10,
+  "text": "עֶשֶׂר קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/9f0c0a7db86caaf3": {
+  "number": 10,
+  "text": "עֶשֶׂר קָטָן יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/2b18601613d2ebee": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/8731499fdfb80815": {
+  "number": 10,
+  "text": "עֶשֶׂר גָּדוֹל יוֹתֵר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/c29edafe93832844": {
+  "number": 10,
+  "text": "אֵיפֹה הַמִּסְפָּר עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/79933ca535fbe4fb": {
+  "number": 10,
+  "text": "אֵיפֹה הַמִּסְפָּר עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/1483cc11883220b7": {
+  "number": 10,
+  "text": "שְׁמוֹנֶה, תֵּשַׁע, עֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/3966b6c4d3a3448c": {
+  "number": 10,
+  "text": "שְׁמוֹנֶה, תֵּשַׁע, עֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/2edf908bbfc73a81": {
+  "number": 10,
+  "text": "מָה בָּא לִפְנֵי עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/52657302f2a0e60e": {
+  "number": 10,
+  "text": "מָה בָּא לִפְנֵי עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/d7654c38c0788b3e": {
+  "number": 10,
+  "text": "לִפְנֵי עֶשֶׂר בָּא תֵּשַׁע",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/a602e2e76f4851e5": {
+  "number": 10,
+  "text": "לִפְנֵי עֶשֶׂר בָּא תֵּשַׁע",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/35a45fadcbb5700b": {
+  "number": 10,
+  "text": "מָה בָּא אַחֲרֵי עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/19186880be859060": {
+  "number": 10,
+  "text": "מָה בָּא אַחֲרֵי עֶשֶׂר?",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/c91c11ff9d5789cd": {
+  "number": 10,
+  "text": "שֶׁבַע, שְׁמוֹנֶה, תֵּשַׁע, עֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/896cb2ee1950acba": {
+  "number": 10,
+  "text": "שֶׁבַע, שְׁמוֹנֶה, תֵּשַׁע, עֶשֶׂר",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/5a2019d1a5fb205f": {
+  "number": 10,
+  "text": "וָואוּ! עוֹד עֶשֶׂר כּוֹכָבִים!",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Puck/42c2c73e573ba2b4": {
+  "number": 10,
+  "text": "וָואוּ! עוֹד עֶשֶׂר כּוֹכָבִים!",
+  "take": "A2",
+  "round": "tenall"
+ },
+ "Leda/10a9e66e9009bf3a": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר אֶפֶס",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Puck/be39be2b90135271": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר אֶפֶס",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Leda/49147472bd2be0c6": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר אַחַת",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Puck/94c8ef27cebbf9cd": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר אַחַת",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Leda/e9dc5f5e444ad582": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר שְׁתַּיִם",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Puck/a3291743849a1fb9": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר שְׁתַּיִם",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Leda/93b9955eacb00b5a": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר שָׁלוֹשׁ",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Puck/314ebbff2cb8d511": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר שָׁלוֹשׁ",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Leda/913b44377b0f5375": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר אַרְבַּע",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Puck/071b5f965584f3c2": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר אַרְבַּע",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Leda/5b9beb8678ef831a": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר חָמֵשׁ",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Puck/8d180a2ff8f84cd1": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר חָמֵשׁ",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Leda/80ce79bb34955ce9": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר שֵׁשׁ",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Puck/9f91653641a00eb6": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר שֵׁשׁ",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Leda/bda10fd85f3bb864": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר שֶׁבַע",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Puck/3fd2ccc501b4751b": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר שֶׁבַע",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Leda/aff066a02eba15a8": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר שְׁמוֹנֶה",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Puck/4e586631a05f611f": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר שְׁמוֹנֶה",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Leda/ab5ecb3240c792aa": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר תֵּשַׁע",
+  "take": "B1",
+  "round": "yofinum"
+ },
+ "Puck/b850a19f5b6a7f61": {
+  "text": "יֹפִי! זֶה הַמִּסְפָּר תֵּשַׁע",
+  "take": "B1",
+  "round": "yofinum"
  }
 }
