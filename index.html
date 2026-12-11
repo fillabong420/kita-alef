@@ -261,7 +261,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <div class="row"><span>מספרים עד:</span><button class="opt" data-max="5">5</button><button class="opt" data-max="10">10</button><button class="opt" data-max="20">20</button></div>
     <div class="row"><button class="opt" id="resetStars">איפוס כוכבים</button></div>
     <h3>דיבור</h3>
-    <div class="row"><span>קול:</span><button class="opt" data-voice="device">קול הטאבלט</button><button class="opt" data-voice="leda">רונה (אישה) · בקרוב</button><button class="opt" data-voice="puck">רוני (גבר) · בקרוב</button></div>
+    <div class="row"><span>קול:</span><button class="opt" data-voice="device">קול הטאבלט</button><button class="opt" data-voice="leda">רונה (אישה)</button><button class="opt" data-voice="puck">רוני (גבר)</button></div>
     <div class="row"><span>מהירות:</span><button class="opt" data-rate="0.7">איטי</button><button class="opt" data-rate="0.85">רגיל</button><button class="opt" data-rate="1">מהיר</button></div>
     <div class="row"><label for="vHe" style="min-width:5em">קול בעברית:</label><select id="vHe" class="sel"></select></div>
     <div class="row"><label for="vEn" style="min-width:5em">English:</label><select id="vEn" class="sel en"></select></div>
@@ -271,7 +271,8 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 27</p>
+    <div class="row"><span class="note" id="verNote">גרסה 28</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+    <p class="note" id="updNote" aria-live="polite"></p>
   </div>
 </div>
 
@@ -890,6 +891,22 @@ $('vEn').addEventListener('change',e=>{S.vEn=e.target.value;save();say(PB.testEn
 $('testHe').addEventListener('click',()=>say(PB.testHe()));
 $('testEn').addEventListener('click',()=>say(PB.testEn()));
 
+
+/* ---- update check: asks the site for the newest page and reloads if it is newer ---- */
+$('updBtn').addEventListener('click',async()=>{
+  const st=$('updNote'),cur=+(($('verNote').textContent.match(/\d+/)||[0])[0]);
+  st.textContent='בודק…';
+  try{
+    const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw 0;
+    const nv=+(((await r.text()).match(/id="verNote">גרסה (\d+)/)||[0,0])[1]);
+    if(nv>cur){
+      st.textContent=`נמצאה גרסה ${nv} – טוען…`;
+      try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(_){}
+      setTimeout(()=>location.reload(),700);
+    }else st.textContent='יש לכם כבר את הגרסה האחרונה ✓';
+  }catch(_){st.textContent='אין חיבור לאינטרנט כרגע – נסו שוב כשיש רשת'}
+});
 /* ---- start ---- */
 paintKid();
 go(S.kids.length===1&&K()?'home':'who');
