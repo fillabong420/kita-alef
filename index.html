@@ -261,7 +261,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 22</p>
+    <p class="note">גרסה 23</p>
   </div>
 </div>
 
@@ -385,7 +385,9 @@ $('ftiles').addEventListener('click',e=>{const b=e.target.closest('[data-go]');i
 document.querySelectorAll('[data-folder]').forEach(b=>b.addEventListener('click',()=>{clearTimeout(timer);hush();openFolder(b.dataset.folder)}));
 let mode='home',timer=0;
 function show(id,t){SCR.forEach(s=>$(s).classList.toggle('hide',s!==id));$('homeBtn').classList.toggle('hide',id==='home'||id==='who');$('title').textContent=t||'מוכנים לכיתה א';window.scrollTo(0,0)}
+let albumBack=null;
 function go(m){
+  if(m==='album'){const vis=SCR.find(x=>!$(x).classList.contains('hide'));albumBack=vis&&vis!=='album'&&vis!=='who'?{screen:vis,mode,folder:curFolder,title:$('title').textContent}:null}
   clearTimeout(timer);hush();if(mode==='home'||m==='home')curFolder=null;mode=m;
   if(!K()&&m!=='who')m='who';
   if(m==='home'){curFolder=null;show('home');return}
@@ -397,7 +399,14 @@ function go(m){
   startGame(m);
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-$('homeBtn').addEventListener('click',()=>{if(curFolder&&mode!=='folder'&&mode!=='album'){clearTimeout(timer);hush();openFolder(curFolder)}else go('home')});
+/* leaving the album returns to exactly where the child was (same game and question) */
+function backFromAlbum(){const r=albumBack;albumBack=null;hush();curFolder=r.folder;mode=r.mode;
+  if(r.screen==='folder'){openFolder(r.folder);return}
+  if(r.screen==='home'){go('home');return}
+  show(r.screen,r.title);
+  if(r.screen==='game'&&G){if(G.done)nextQ();else say(G.ask)}
+  else if(r.screen==='trace'){requestAnimationFrame(()=>{sizeTrace();paintTrace()});if(T.done)stepT(1);else tSpeak()}}
+$('homeBtn').addEventListener('click',()=>{if(mode==='album'&&albumBack){backFromAlbum();return}if(curFolder&&mode!=='folder'&&mode!=='album'){clearTimeout(timer);hush();openFolder(curFolder)}else go('home')});
 $('kidBtn').addEventListener('click',()=>go('who'));
 
 /* ---- learning memory: per-kid level per game, weak items, confusions, accuracy ---- */
