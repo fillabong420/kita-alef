@@ -263,7 +263,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 24</p>
+    <p class="note">גרסה 25</p>
   </div>
 </div>
 
@@ -424,12 +424,14 @@ function learn(okFirst,key,chose){
   let i=k.lv[gid]!=null?k.lv[gid]:startLv();
   if(s>=4){if(LV[i]<maxN()&&i<LV.length-1)i++;s=0}else if(s<=-2){if(i>0)i--;s=0}
   k.lv[gid]=i;k.sk[gid]=s;
-  if(key!=null){const w=gid+':'+key,v=k.wk[w]||0,nv=okFirst?Math.max(0,v-1):Math.min(6,v+2);if(nv)k.wk[w]=nv;else delete k.wk[w];
+  if(key!=null){const w=gid+':'+key,v=k.wk[w]||0,nv=okFirst?Math.max(0,v-2):Math.min(6,v+2);if(nv)k.wk[w]=nv;else delete k.wk[w];
     if(!okFirst&&chose!=null&&String(chose)!==String(key)){const c=k.cf[w]||(k.cf[w]={});c[chose]=(c[chose]||0)+1}}
   save();
 }
 /* 40% of the time, bring back something this kid got wrong in this game */
-const again=()=>{const k=K();if(!k)return null;prep(k);const p=gid+':',w=Object.keys(k.wk).filter(x=>x.startsWith(p)).map(x=>x.slice(p.length));return w.length&&Math.random()<.4?pick(w):null};
+/* recent questions per game, so the same one does not come back right away */
+const RECENT={};const recentOf=()=>RECENT[gid]||(RECENT[gid]=[]);
+const again=()=>{const k=K();if(!k)return null;prep(k);const p=gid+':',rc=recentOf(),w=Object.keys(k.wk).filter(x=>x.startsWith(p)).map(x=>x.slice(p.length)).filter(x=>!rc.includes(x));return w.length&&Math.random()<.25?pick(w):null};
 
 /* ---- shared game engine ---- */
 const near=(c,lo,hi,n=4)=>{const s=new Set([c]);let g=0;while(s.size<n&&g++<200){const d=c+pick([-3,-2,-1,1,2,3]);if(d>=lo&&d<=hi)s.add(d)}for(let d=lo;s.size<n&&d<=hi+n;d++)s.add(d);return shuffle([...s])};
@@ -520,7 +522,7 @@ const GAMES={
     return{key:String(a),top:`<p class="prompt">כמה חסר כדי להגיע ל־${T}?</p>`+qLine(String(a),'+','?','=',String(T))+frame,opts:numOpts(near(c,0,T)),v:c,
       reveal(){fillMiss(c);[...document.querySelectorAll('#gTop .tf span:not(.on)')].forEach((x,i)=>setTimeout(()=>x.classList.add('add'),i*220))},
       ask:PB.tenAsk(a,T),right:PB.tenRight(a,T),wrong:o=>[...PB.numQ(o.v),...PB.tenHint()]}}},
-  nb:{t:'שכנים',make(){const m=Math.max(lim(),3),f=again();const n=f&&+f>=1&&+f<m?+f:1+rnd(m-1);
+  nb:{t:'שכנים',make(){const m=Math.max(3,Math.min(maxN(),Math.max(lim(),10))),f=again();const n=f&&+f>=1&&+f<m?+f:1+rnd(m-1);
     const box=(id,v)=>`<span class="box nbx" id="${id}">${v}</span>`;
     const mark=id=>()=>{document.querySelectorAll('#gTop .nbx').forEach(x=>x.classList.toggle('act',x.id===id))};
     const fill=(id,v)=>()=>{const x=document.getElementById(id);if(x){x.textContent=v;x.classList.add('fill');x.classList.remove('miss','act')}};
@@ -601,8 +603,13 @@ function renderOpts(){G.done=false;G.ok=G.opts.findIndex(o=>o.v===G.v);
   say(G.ask);warm(G.right)}
 /* a question may have several steps (G.steps): each step brings its own options, answer and speech */
 function applyStep(){const st=G.steps[G.si];Object.assign(G,st);if(st.mark)st.mark()}
+const sigOf=q=>q.key!=null?String(q.key):q.top+'|'+(q.steps?q.steps.map(x=>x.v):q.opts.map(o=>o.v)).join(',');
 function nextQ(){
-  clearTimeout(timer);G=gen.make();G.first=true;
+  clearTimeout(timer);
+  const rc=recentOf();let tries=0;
+  do{G=gen.make()}while(rc.includes(sigOf(G))&&++tries<25);
+  rc.push(sigOf(G));if(rc.length>6)rc.shift();
+  G.first=true;
   if(G.steps){G.si=0;G.final=G.right;G.finalReveal=G.reveal}
   $('gTop').innerHTML=G.top;$('gCheer').textContent='';
   if(G.steps)applyStep();
