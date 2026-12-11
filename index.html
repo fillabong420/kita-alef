@@ -117,6 +117,8 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 .grp span{transition:opacity .35s,filter .35s}
 .grp span.gone{opacity:.25;text-decoration:line-through;filter:grayscale(1)}
 .bigL{font-size:clamp(100px,20vw,170px);font-weight:900;line-height:1;text-align:center}
+.sw{display:block;width:62%;aspect-ratio:1;max-width:110px;border-radius:50%;border:4px solid rgba(0,0,0,.15)}
+.blend{display:flex;justify-content:center;gap:clamp(10px,3vw,24px);font-size:clamp(56px,13vw,110px);font-weight:900;direction:ltr}.blend span{background:var(--card2);border-radius:18px;padding:0 .3em;box-shadow:inset 0 -5px 0 rgba(0,0,0,.08)}
 .pat{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;direction:ltr}
 .pat .sv{width:clamp(44px,10vw,80px);height:clamp(44px,10vw,80px)}
 .pat .qm{width:clamp(44px,10vw,80px);height:clamp(44px,10vw,80px);display:grid;place-items:center;font-size:44px;font-weight:900;color:var(--c1);border:4px dashed var(--c1);border-radius:16px}
@@ -295,7 +297,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 32</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 33</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -418,7 +420,7 @@ const SCR=['home','game','letters','trace','who','album','folder'];
 const FOLDERS={
   num:{t:'מספרים',items:[['add','2+3','חיבור','c1'],['sub','5−2','חיסור','c3'],['ten','7+?','חברים של 10','c2'],['cmp','3<7','גדול או קטן','c5'],['count','●●●','כמה יש?','c4'],['num','7','איפה המספר?','c1'],['seq','4 ? 6','מה חסר?','c3'],['nb','?5?','שכנים','c4'],['trace:num','✍️','כותבים מספרים','c5']]},
   he:{t:'אותיות',items:[['he','אב','לומדים אותיות','c2'],['snd','מ🚗','צליל פותח','c3'],['trace:he','✍️','כותבים אותיות','c5']]},
-  en:{t:'English',items:[['en','Aa','ABC · אותיות','c4'],['esnd','🐶D','First letter · אות ראשונה','c2'],['enn','1 2 3','Numbers · מספרים','c3'],['trace:en','✍️','Writing · כותבים','c5']]}
+  en:{t:'English',items:[['ewd','🐱🍎','Words · מילים','c1'],['en','Aa','ABC · אותיות','c4'],['ecase','B b','Big & small · גדולה וקטנה','c3'],['esnd','🐶D','First letter · אות ראשונה','c2'],['eblend','c·a·t','Sound it out · מחברים צלילים','c4'],['enn','1 2 3','Numbers · מספרים','c3'],['trace:en','✍️','Writing · כותבים','c5']]}
 };
 let curFolder=null;
 function openFolder(f){curFolder=f;mode='folder';const F=FOLDERS[f];show('folder',F.t);
@@ -480,6 +482,22 @@ const grp=(n,o,gone=0,cls='')=>`<div class="grp ${cls}">`+Array.from({length:n},
 const qLine=(...xs)=>'<div class="q">'+xs.map(x=>x==='?'?'<span class="box miss">?</span>':`<span${/^[+−=]$/.test(x)?' class="op"':''}>${x}</span>`).join('')+'</div>';
 const fillMiss=v=>{const b=document.querySelector('#gTop .box.miss');if(b){b.textContent=v;b.classList.add('fill')}};
 const lc=x=>x.toLowerCase();
+/* English words by theme (picture words for listening); colors are shown as swatches */
+const EW={
+  animals:[['cat','🐱'],['dog','🐶'],['cow','🐮'],['horse','🐴'],['duck','🦆'],['fish','🐟'],['bird','🐦'],['lion','🦁'],['monkey','🐒'],['rabbit','🐰'],['frog','🐸'],['bear','🐻']],
+  food:[['apple','🍎'],['banana','🍌'],['grapes','🍇'],['orange','🍊'],['strawberry','🍓'],['watermelon','🍉'],['bread','🍞'],['milk','🥛'],['egg','🥚'],['cake','🎂'],['pizza','🍕'],['ice cream','🍦']],
+  colors:[['red','#e53935'],['blue','#1e63e9'],['green','#2e9e44'],['yellow','#ffd31a'],['orange','#ff8a00'],['purple','#8e3fd6'],['pink','#ff6fb1'],['black','#1b1b1b'],['white','#ffffff'],['brown','#8a5a2b']],
+  body:[['nose','👃'],['eye','👁️'],['ear','👂'],['mouth','👄'],['hand','✋'],['foot','🦶'],['leg','🦵'],['tooth','🦷']],
+  family:[['mom','👩'],['dad','👨'],['baby','👶'],['grandma','👵'],['grandpa','👴'],['boy','👦'],['girl','👧']],
+  clothes:[['hat','👒'],['shirt','👕'],['pants','👖'],['shoes','👟'],['socks','🧦'],['dress','👗'],['coat','🧥'],['glasses','👓']],
+  things:[['ball','⚽'],['car','🚗'],['bus','🚌'],['book','📖'],['house','🏠'],['tree','🌳'],['sun','☀️'],['moon','🌙'],['star','⭐'],['flower','🌸']]};
+const EWT={animals:'Animals',food:'Food',colors:'Colors',body:'My body',family:'Family',clothes:'Clothes',things:'Things'};
+const EWALL=Object.entries(EW).flatMap(([t,a])=>a.map(w=>[t,...w]));
+const art=w=>/^[aeiou]/.test(w)?'an':'a';
+/* three-letter words to sound out (c-a-t → cat) */
+const CVC=[['cat','🐱'],['dog','🐶'],['sun','☀️'],['bus','🚌'],['pig','🐷'],['hat','👒'],['bed','🛏️'],['box','📦'],['fox','🦊'],['hen','🐔'],['bat','🦇'],['map','🗺️'],['pen','🖊️'],['web','🕸️'],['van','🚐'],['rat','🐀'],['cup','🥤'],['bug','🐛'],['jam','🍯'],['net','🥅']];
+const CVCS={a:'ah',e:'eh',i:'ih',o:'aw',u:'uh'};
+const snd1=ch=>CVCS[ch]||PHON[ch.toUpperCase()];
 const PHON={A:'ah',B:'buh',C:'kuh',D:'duh',E:'eh',F:'fff',G:'guh',H:'huh',I:'ih',J:'juh',K:'kuh',L:'lll',M:'mmm',N:'nnn',O:'aw',P:'puh',Q:'kwuh',R:'rrr',S:'sss',T:'tuh',U:'uh',V:'vvv',W:'wuh',X:'ks',Y:'yuh',Z:'zzz'};
 /* ---- phrase book: every sentence the app speaks comes from here, so all of them can be recorded ahead of time ---- */
 const NUML=['לְאֶפֶס','לְאַחַת','לִשְׁתַּיִם','לְשָׁלוֹשׁ','לְאַרְבַּע','לְחָמֵשׁ','לְשֵׁשׁ','לְשֶׁבַע','לִשְׁמוֹנֶה','לְתֵשַׁע','לְעֶשֶׂר','לְאַחַת עֶשְׂרֵה','לִשְׁתֵּים עֶשְׂרֵה','לִשְׁלוֹשׁ עֶשְׂרֵה','לְאַרְבַּע עֶשְׂרֵה','לַחֲמֵשׁ עֶשְׂרֵה','לְשֵׁשׁ עֶשְׂרֵה','לִשְׁבַע עֶשְׂרֵה','לִשְׁמוֹנֶה עֶשְׂרֵה','לִתְשַׁע עֶשְׂרֵה','לְעֶשְׂרִים'];
@@ -508,6 +526,10 @@ const PB={
   enqAsk:(type,L)=>en(type===0?`Where is big ${L}?`:type===1?`Where is small ${lc(L)}?`:`This is big ${L}. Where is small ${lc(L)}?`),
   enqThat:(type,v)=>en(`That is ${type===0?'big':'small'} ${v}`),
   esndAsk:d=>en(`${d[1]}. Which letter does ${d[1]} start with?`),esndRight:d=>en(`${d[1]} starts with ${d[0]}. ${d[0]} says ${PHON[d[0]]}`),esndSays:L=>en(`${L} says ${PHON[L]}`),
+  ewAsk:w=>en(`Where is the ${w}?`),ewColAsk:w=>en(`Which one is ${w}?`),
+  ewRight:(t,w)=>en(t==='colors'?`Yes! This is ${w}`:`Yes! This is ${art(w)} ${w}`),ewThat:(t,w)=>en(t==='colors'?`That is ${w}`:`That is ${art(w)} ${w}`),
+  ecAsk:(up,L)=>en(up?`This is big ${L}. Find small ${lc(L)}`:`This is small ${lc(L)}. Find big ${L}`),ecRight:L=>en(`Big ${L}, small ${lc(L)}`),ecThat:(up,v)=>en(up?`That is small ${lc(v)}`:`That is big ${v}`),
+  blAsk:w=>en(`${[...w].map(snd1).join('... ')}... What word is it?`),blRight:w=>en(`${[...w].map(snd1).join(', ')}. ${w}!`),blThat:w=>en(`That is ${art(w)} ${w}`),
   trAsk:(set,i)=>set==='en'?en(`Let's write the letter ${EN[i][0]}`):set==='num'?he(`כּוֹתְבִים אֶת הַמִּסְפָּר ${NUM[i]}`):he(`כּוֹתְבִים אֶת הָאוֹת ${HE[i][1]}`),
   trDone:(set,i)=>set==='en'?en(`${EN[i][0]} is for ${EN[i][1]}`):set==='num'?he(`יֹפִי! זֶה הַמִּסְפָּר ${NUM[i]}`):he(`יֹפִי! זֹאת הָאוֹת ${HE[i][1]}`),
   stkNew:s=>he(`יש מדבקה חדשה באלבום: ${s[2]}!`),stkName:s=>he(s[1]),wow:()=>he('וָואוּ! עוֹד עֶשֶׂר כּוֹכָבִים!'),
@@ -536,6 +558,9 @@ function allPhrases(){
   HE.forEach((d,i)=>{add(PB.heName(d));add(PB.heAsk(d));add(PB.heLike(d));add(PB.heIs(d[0]));add(PB.trAsk('he',i));add(PB.trDone('he',i))});
   EN.forEach((d,i)=>{add(PB.enLetter(d[0]));add(PB.enSays(d));[0,1,2].forEach(t=>{add(PB.enqAsk(t,d[0]));add(PB.enqThat(t,d[0]))});add(PB.esndAsk(d));add(PB.esndRight(d));add(PB.esndSays(d[0]));add(PB.trAsk('en',i));add(PB.trDone('en',i))});
   R(0,9).forEach(i=>{add(PB.trAsk('num',i));add(PB.trDone('num',i))});
+  EWALL.forEach(([t,w])=>{add(t==='colors'?PB.ewColAsk(w):PB.ewAsk(w));add(PB.ewRight(t,w));add(PB.ewThat(t,w))});
+  EN.forEach(d=>[true,false].forEach(up=>{add(PB.ecAsk(up,d[0]));add(PB.ecThat(up,d[0]))}));EN.forEach(d=>add(PB.ecRight(d[0])));
+  CVC.forEach(([w])=>{add(PB.blAsk(w));add(PB.blRight(w));add(PB.blThat(w))});
   STK.forEach(x=>{add(PB.stkNew(x));add(PB.stkName(x))});
   add(PB.ennCntAsk());add(PB.ennAgain());
   ['wow','tapHe','tapEn','album','voiceOn','hello','hi','testHe','testEn','rateHe'].forEach(k=>add(PB[k]()));
@@ -623,6 +648,23 @@ const GAMES={
     return{key:t[0],cf:1,top:`<p class="prompt en">Which letter does it start with?</p><div class="bigL">${t[2]}</div>`,cols:3,
       opts:set.map(d=>({v:d[0],h:`<span class="en">${d[0]}${lc(d[0])}</span>`})),v:t[0],
       ask:PB.esndAsk(t),right:PB.esndRight(t),wrong:o=>[...PB.esndSays(o.v),...PB.againEn()]}}},
+  ewd:{t:'Words',en:true,make(){const f=again();let it=f&&EWALL.find(x=>x[0]+'/'+x[1]===f);if(!it)it=pick(EWALL);const[t,w]=it;
+    const set=shuffle([it,...shuffle(EWALL.filter(x=>x[0]===t&&x!==it)).slice(0,3)]);
+    const face=x=>t==='colors'?`<span class="sw" style="background:${x[2]}"></span>`:`<span class="em">${x[2]}</span>`;
+    return{key:t+'/'+w,cf:1,top:`<p class="prompt en">${EWT[t]} 🔊</p>`,opts:set.map(x=>({v:x[1],h:face(x),cls:'lite'})),v:w,
+      ask:t==='colors'?PB.ewColAsk(w):PB.ewAsk(w),right:PB.ewRight(t,w),wrong:o=>[...PB.ewThat(t,o.v),...PB.againEn()]}}},
+  ecase:{t:'Big & small',en:true,make(){const CONF={B:'DPR',D:'BPQ',P:'BDQ',Q:'PDO',M:'NW',N:'MH',W:'MV',U:'VN',I:'LJ',L:'IJ'};
+    const f=again(),t=(f&&EN.find(d=>d[0]===f))||pick(EN),L=t[0],up=Math.random()<.5;
+    const near=[...(CONF[L]||'')].map(c=>EN.find(d=>d[0]===c)),rest=shuffle(EN.filter(d=>d!==t&&!near.includes(d)));
+    const set=shuffle([t,...shuffle(near).slice(0,2),...rest].slice(0,4));
+    return{key:L,cf:1,top:`<p class="prompt en">${up?'Find the small letter':'Find the big letter'}</p><div class="bigL en">${up?L:lc(L)}</div>`,
+      opts:set.map(d=>({v:d[0],h:`<span class="en">${up?lc(d[0]):d[0]}</span>`})),v:L,
+      ask:PB.ecAsk(up,L),right:PB.ecRight(L),wrong:o=>[...PB.ecThat(up,o.v),...PB.againEn()]}}},
+  eblend:{t:'Sound it out',en:true,make(){const f=again(),t=(f&&CVC.find(x=>x[0]===f))||pick(CVC),w=t[0];
+    const set=shuffle([t,...shuffle(CVC.filter(x=>x!==t&&x[0][0]!==w[0])).slice(0,2)]);
+    return{key:w,cf:1,top:`<p class="prompt en">Listen and find the word 🔊</p><div class="blend en">${[...w].map(c=>`<span>${c}</span>`).join('')}</div>`,cols:3,
+      opts:set.map(x=>({v:x[0],h:`<span class="em">${x[1]}</span>`,cls:'lite'})),v:w,
+      ask:PB.blAsk(w),right:PB.blRight(w),wrong:o=>[...PB.blThat(o.v),...PB.againEn()]}}},
   shp:{t:'צורות וצבעים',lang:true,make(){const E=S.shpLang==='en',type=rnd(3);let opts,t;
     const desc=(s,c)=>E?`${c[3]} ${s[3]}`:`${s[1]} ${c[1]}`;
     if(type===0){const ss=shuffle(SH.slice()).slice(0,4);opts=ss.map(s=>({s,c:pick(CL)}));t=pick(opts)}
@@ -870,9 +912,9 @@ $('kCancel').addEventListener('click',()=>{if(S.kids.length)$('kForm').classList
 
 /* ---- settings ---- */
 let armed=null;
-const GT=g=>({nb:'שכנים',heq:'אותיות בעברית',enq:'English ABC',enn:'Numbers',esnd:'First letter'})[g]||(GAMES[g]?GAMES[g].t:g);
+const GT=g=>({nb:'שכנים',heq:'אותיות בעברית',enq:'English ABC',enn:'Numbers',esnd:'First letter',ewd:'Words',ecase:'Big & small',eblend:'Sound it out'})[g]||(GAMES[g]?GAMES[g].t:g);
 const NUMG=new Set(['nb','add','sub','cmp','count','num','seq','enn']);
-const ilabel=(g,x)=>g==='enn'?(x[0]==='c'?'ספירה '+x.slice(1):x.slice(1)):g==='sub'?x.replace('-','−'):g==='ten'?x+'+?':x;
+const ilabel=(g,x)=>g==='ewd'?x.split('/')[1]:g==='enn'?(x[0]==='c'?'ספירה '+x.slice(1):x.slice(1)):g==='sub'?x.replace('-','−'):g==='ten'?x+'+?':x;
 function paintReport(){const k=K();if(!k){$('rep').innerHTML='';return}prep(k);
   const rows=Object.entries(k.acc).filter(([g,a])=>a[1]>0).map(([g,a])=>{const p=Math.round(100*a[0]/a[1]);
     const lv=NUMG.has(g)&&k.lv[g]!=null?` · רמה נוכחית: עד ${Math.min(LV[k.lv[g]],maxN())}`:'';
