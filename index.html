@@ -141,6 +141,7 @@ body.inq #tSets,body.inq #tPrev,body.inq #tNext,body.inq #gNext,body.inq #memNex
 .prz.lock{opacity:.5}
 .prz .dot{width:30px;height:30px;border-radius:50%;border:3px solid rgba(0,0,0,.15)}
 @media(max-width:560px){.prizes{flex-direction:column;align-items:stretch}.przOwl{margin:0 auto}}
+.petTop{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:44px}.petTop .przOwl{width:clamp(130px,34vw,180px)}
 </style>
 </head>
 <body>
@@ -308,23 +309,25 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 .stk.pop{animation:pop .5s}
 </style>
 <section id="album" class="hide">
-  <div class="board prizes">
-    <div class="owl przOwl" id="przOwl"></div>
-    <div style="flex:1">
-      <p class="prompt" style="text-align:start;font-size:24px;margin:0">🐾 החבר שלי: <span id="przName"></span></p>
-      <div class="przs" id="przPet" style="margin:6px 0 12px"></div>
-      <p class="prompt" style="text-align:start;font-size:22px;margin:0">🎁 הפרסים שלי</p>
-      <p class="note" style="margin:2px 0 8px">נפתחים לפי הכוכבים. לוחצים כדי להלביש את החבר או לשנות את הרקע.</p>
-      <div class="przs" id="przWear"></div>
-      <div class="przs" id="przBg" style="margin-top:10px"></div>
-    </div>
-  </div>
   <p class="prompt" id="albT"></p>
   <div class="stks" id="stks"></div>
 </section>
 
+<section id="pet" class="hide">
+  <div class="board petTop"><div class="owl przOwl" id="przOwl"></div><p class="prompt" style="margin:0"><span id="przName"></span></p></div>
+  <div class="board" style="margin-top:14px">
+    <p class="prompt" style="text-align:start;font-size:22px;margin:0 0 6px">🐾 בוחרים חבר</p>
+    <div class="przs" id="przPet"></div>
+    <p class="prompt" style="text-align:start;font-size:22px;margin:16px 0 0">👕 בגדים</p>
+    <p class="note" style="margin:2px 0 8px">נפתחים לפי הכוכבים. לוחצים כדי להלביש או להוריד.</p>
+    <div class="przs" id="przWear"></div>
+    <p class="prompt" style="text-align:start;font-size:22px;margin:16px 0 6px">🎨 צבע רקע</p>
+    <div class="przs" id="przBg"></div>
+  </div>
+</section>
+
 <section id="map" class="hide">
-  <div class="mapTop"><button class="albumBar" data-go="album">🎁 האלבום שלי · <b id="albN">0/30</b></button><button class="albumBar petBar" id="petBtn">🐾 החבר שלי</button></div>
+  <div class="mapTop"><button class="albumBar" data-go="album">📒 המדבקות שלי · <b id="albN">0/30</b></button><button class="albumBar petBar" id="petBtn">🐾 החבר שלי</button></div>
   <p class="prompt" id="mapT"></p>
   <div class="mapPath" id="mapPath"></div>
 </section>
@@ -448,7 +451,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 45</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 46</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -567,7 +570,7 @@ function addStar(){const k=K();if(!k)return[];k.stars++;save();paintKid();
   if(k.stars%10===0)return PB.wow();return[]}
 
 /* ---- navigation ---- */
-const SCR=['home','game','letters','trace','who','album','folder','map','mem','drag'];
+const SCR=['home','game','letters','trace','who','album','folder','map','mem','drag','pet'];
 const FOLDERS={
   num:{t:'מספרים',items:[['add','2+3','חיבור','c1'],['sub','5−2','חיסור','c3'],['ten','7+?','חברים של 10','c2'],['cmp','3<7','גדול או קטן','c5'],['count','●●●','כמה יש?','c4'],['num','7','איפה המספר?','c1'],['bal','🎈','בלונים','c2'],['drag','🧺','שמים בסל','c5'],['seq','4 ? 6','מה חסר?','c3'],['nb','?5?','שכנים','c4'],['trace:num','✍️','כותבים מספרים','c5']]},
   he:{t:'אותיות',items:[['he','אב','לומדים אותיות','c2'],['snd','מ🚗','צליל פותח','c3'],['mem','🃏','זיכרון','c4'],['trace:he','✍️','כותבים אותיות','c5']]},
@@ -590,7 +593,8 @@ function go(m){
   if(m==='who'){show('who','מי משחק?');paintKids();return}
   if(m==='he'||m==='en'){show('letters',m==='he'?'אותיות בעברית':'English ABC');buildGrid();say(m==='he'?PB.tapHe():PB.tapEn());return}
   if(m==='trace'){show('trace','כותבים באצבע');startTrace();return}
-  if(m==='album'){show('album','האלבום שלי');paintAlbum();paintPrizes();say(PB.album());return}
+  if(m==='album'){show('album','המדבקות שלי');paintAlbum();say(PB.album());return}
+  if(m==='pet'){show('pet','החבר שלי');paintPrizes();setTimeout(()=>{mascot('happy');bubble(`היי! אני ${PETS[petOf()].nd}!`)},300);return}
   if(m==='map'){curFolder=null;show('map','המסע שלי');paintMap();if(K()&&!K().pet)setTimeout(openPets,500);return}
   if(m==='mem'){show('mem','זיכרון');paintMascots();startMem();return}
   if(m==='drag'){gid='drag';show('drag','שמים בסל');paintMascots();startDrag();return}
@@ -1322,7 +1326,7 @@ function petSay(cb){const i=rnd(CHEERS.length),t=petOf();bubble(CHEERS[i],1800);
 function openPets(){const pt=K()&&K().pet;$('petPick').innerHTML=PETORD.map(t=>`<button class="pp${t===pt?' on':''}" data-pp="${t}"><span class="pbig">${petSVG(t)}</span><b>${PETS[t].nd}</b><small>${PETS[t].a}</small></button>`).join('');$('petDlg').classList.remove('hide')}
 $('petPick').addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b||!K())return;K().pet=b.dataset.pp;save();$('petDlg').classList.add('hide');fanfare();
   if(mode==='map'){paintMap();setTimeout(()=>{mascot('happy');bubble(`היי! אני ${PETS[petOf()].nd}! 🎉`,3500)},400)}else paintMascots()});
-$('petBtn').addEventListener('click',openPets);
+$('petBtn').addEventListener('click',()=>go('pet'));
 
 
 /* ---- balloons: pop the right number (uses the number game's approved phrases) ---- */
