@@ -297,7 +297,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 33</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 34</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -420,7 +420,7 @@ const SCR=['home','game','letters','trace','who','album','folder'];
 const FOLDERS={
   num:{t:'מספרים',items:[['add','2+3','חיבור','c1'],['sub','5−2','חיסור','c3'],['ten','7+?','חברים של 10','c2'],['cmp','3<7','גדול או קטן','c5'],['count','●●●','כמה יש?','c4'],['num','7','איפה המספר?','c1'],['seq','4 ? 6','מה חסר?','c3'],['nb','?5?','שכנים','c4'],['trace:num','✍️','כותבים מספרים','c5']]},
   he:{t:'אותיות',items:[['he','אב','לומדים אותיות','c2'],['snd','מ🚗','צליל פותח','c3'],['trace:he','✍️','כותבים אותיות','c5']]},
-  en:{t:'English',items:[['ewd','🐱🍎','Words · מילים','c1'],['en','Aa','ABC · אותיות','c4'],['ecase','B b','Big & small · גדולה וקטנה','c3'],['esnd','🐶D','First letter · אות ראשונה','c2'],['eblend','c·a·t','Sound it out · מחברים צלילים','c4'],['enn','1 2 3','Numbers · מספרים','c3'],['trace:en','✍️','Writing · כותבים','c5']]}
+  en:{t:'English',items:[['ewd','🐱🍎','Words · מילים','c1'],['en','Aa','ABC · אותיות','c4'],['ecase','B b','Big & small · גדולה וקטנה','c3'],['esnd','🐶D','First letter · אות ראשונה','c2'],['enn','1 2 3','Numbers · מספרים','c3'],['trace:en','✍️','Writing · כותבים','c5']]}
 };
 let curFolder=null;
 function openFolder(f){curFolder=f;mode='folder';const F=FOLDERS[f];show('folder',F.t);
@@ -494,7 +494,7 @@ const EW={
 const EWT={animals:'Animals',food:'Food',colors:'Colors',body:'My body',family:'Family',clothes:'Clothes',things:'Things'};
 const EWALL=Object.entries(EW).flatMap(([t,a])=>a.map(w=>[t,...w]));
 const art=w=>/^[aeiou]/.test(w)?'an':'a';
-/* three-letter words to sound out (c-a-t → cat) */
+/* three-letter words to sound out (c-a-t → cat) – game hidden from the English folder for now (sounds weren't clear enough) */
 const CVC=[['cat','🐱'],['dog','🐶'],['sun','☀️'],['bus','🚌'],['pig','🐷'],['hat','👒'],['bed','🛏️'],['box','📦'],['fox','🦊'],['hen','🐔'],['bat','🦇'],['map','🗺️'],['pen','🖊️'],['web','🕸️'],['van','🚐'],['rat','🐀'],['cup','🥤'],['bug','🐛'],['jam','🍯'],['net','🥅']];
 const CVCS={a:'ah',e:'eh',i:'ih',o:'aw',u:'uh'};
 const snd1=ch=>CVCS[ch]||PHON[ch.toUpperCase()];
