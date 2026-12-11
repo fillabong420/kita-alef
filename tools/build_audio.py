@@ -24,16 +24,24 @@ HEB='\u05B0-\u05EA'
 # Hebrew is sent without nikud, in full spelling: Chirp reads that far better than pointed text.
 # Letter names keep their nikud (otherwise בית reads as "bayit"); דלת is sent in Latin letters.
 LETTERS=['אָלֶף','בֵּית','גִּימֶל','דָּלֶת','הֵא','וָו','זַיִן','חֵית','טֵית','יוֹד','כַּף','לָמֶד','מֵם','נוּן','סָמֶךְ','עַיִן','פֵּא','צָדִי','קוֹף','רֵישׁ','שִׁין','תָּו']
-LETTER_SAY={'דָּלֶת':'dalet'}
-FIX={'אפס':'0','לאפס':'ל-0','עשר':'eser','לעשר':'ל-eser','עשרים':'עסרים','לעשרים':'לעסרים'}
+# how each letter name is sent (chosen by ear); names not listed keep their nikud
+LETTER_SAY={'אָלֶף':'alef','בֵּית':'bet','גִּימֶל':'gimmel','דָּלֶת':'dalet','הֵא':'hey','וָו':'vav','זַיִן':'zayin','חֵית':'khet','טֵית':'tet','יוֹד':'yod',
+  'כַּף':'כף','לָמֶד':'LAmed','מֵם':'מֵם','נוּן':'נוּן','סָמֶךְ':'samekh','עַיִן':'ayin','פֵּא':'pey','צָדִי':'tsadi','קוֹף':'koof','רֵישׁ':'reysh','שִׁין':'shin','תָּו':'tav'}
+UNTESTED={'hey','vav','zayin','tet','yod','ayin','pey','tav'}
+KEEP_WORDS={'תֻּכִּי':'תוּכִּי'}   # words that read better with nikud
+# example words that need a different spelling, per voice (chosen by ear)
+WORD_SAY={'Leda':{'גָּמָל':'gamal','טַוָּס':'tavas','פִּיל':'פִּיל','נָמֵר':'נָמֵר'},'Puck':{'גָּמָל':'gamal','טַוָּס':'tavas'}}
+FIX={'אפס':'0','לאפס':'ל-0','עשר':'10','לעשר':'ל-10','עשרים':'עסרים','לעשרים':'לעסרים'}
 TRIM={'אֶפֶס':'המספר, 0.','אֶפֶס?':'המספר, 0?'}   # said on their own: record with context, then cut the context off
 def respell(t,l,V):
   if l!='he': return t
   if t in TRIM: return TRIM[t]
   keep={}
-  def protect(m):
-    k=f'\uE000{len(keep)}\uE001';keep[k]=LETTER_SAY.get(m.group(0),m.group(0));return k
-  for w in sorted(LETTERS,key=len,reverse=True):
+  def protect(m,WS=None):
+    WS=WORD_SAY.get(V,{})
+    k=f'\uE000{len(keep)}\uE001';keep[k]=WS.get(m.group(0)) or LETTER_SAY.get(m.group(0)) or KEEP_WORDS.get(m.group(0),m.group(0));return k
+  WS=WORD_SAY.get(V,{})
+  for w in sorted(LETTERS+list(KEEP_WORDS)+list(WS),key=len,reverse=True):
     t=re.sub(f'(?<![{HEB}]){re.escape(w)}(?![{HEB}])',protect,t)
   t=plain(t)
   for w in sorted(FIX,key=len,reverse=True):
@@ -84,7 +92,7 @@ with ThreadPoolExecutor(8) as ex: list(ex.map(synth,todo))
 used={(j[0],j[3]) for j in jobs}
 for V in VOICES:
   for f in os.listdir(f'{OUT}/{V}'):
-    if f.endswith('.mp3') and (V,f[:-4]) not in used: os.remove(f'{OUT}/{V}/{f}')
+    if f.endswith('.mp3') and (V,f[:-4]) not in used and f'{V}/{f[:-4]}' not in PINNED: os.remove(f'{OUT}/{V}/{f}')
 keys=sorted({j[3] for j in jobs if os.path.exists(f'{OUT}/{j[0]}/{j[3]}.mp3')})
 json.dump({"voices":VOICES,"keys":keys},open(f'{OUT}/index.json','w'))
 json.dump(SENT,open(SENT_F,'w'),ensure_ascii=False,indent=0)

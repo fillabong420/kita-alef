@@ -91,5 +91,387 @@
  "Puck/d3cc5ec1f1a404df": {
   "number": 9,
   "approved": "0-10 page"
+ },
+ "Leda/be6996e2aa2ce406": {
+  "letter": "ב",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/3dae23eb9e205bd1": {
+  "letter": "ג",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/28575ae8c13771b4": {
+  "letter": "ד",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/986b979ecade9dd6": {
+  "letter": "ו",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/1c4aa943406b2365": {
+  "letter": "ט",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/1b4d56c9d685764f": {
+  "letter": "כ",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/b58171c47a4e3a74": {
+  "letter": "מ",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/8ec9b5470acb9e35": {
+  "letter": "פ",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/e026c0d39c096095": {
+  "letter": "צ",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/952c745d0d16ddeb": {
+  "letter": "ק",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/9aca231052a5b850": {
+  "letter": "ש",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/34fa4d1e16bf9476": {
+  "letter": "ח",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/2dce94d7affa8ba1": {
+  "letter": "נ",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/eca67d0a0e2297ce": {
+  "letter": "ע",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Puck/a4718ca7d50b450d": {
+  "letter": "ב",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Puck/6f5a2a7eee301ede": {
+  "letter": "ג",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Puck/4c62fd4d035fe56b": {
+  "letter": "ד",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Puck/f97fc793fa44321d": {
+  "letter": "ו",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Puck/7d96a6f2f61aaf32": {
+  "letter": "ט",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Puck/44f17e647c4b0624": {
+  "letter": "כ",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Puck/2b31b3eda329f92b": {
+  "letter": "מ",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Puck/d001b5dece6ef282": {
+  "letter": "פ",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Puck/18adfc26f67fca62": {
+  "letter": "צ",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Puck/df8dabf0ffe6fe40": {
+  "letter": "ק",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Puck/25562a69ea681c67": {
+  "letter": "ש",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Puck/06cabfcd39f73d4b": {
+  "letter": "א",
+  "kind": "name",
+  "approved": "round7"
+ },
+ "Leda/a2f28d1c93951e14": {
+  "letter": "א",
+  "kind": "name",
+  "take": 1
+ },
+ "Leda/3160739b5ad855e5": {
+  "letter": "י",
+  "kind": "name",
+  "take": 3
+ },
+ "Leda/6e2f8d78b15ef394": {
+  "letter": "ס",
+  "kind": "name",
+  "take": 4
+ },
+ "Leda/2145ffc6037dfeee": {
+  "letter": "ר",
+  "kind": "name",
+  "take": 4
+ },
+ "Puck/624e60f4c1825c38": {
+  "letter": "ה",
+  "kind": "name",
+  "take": 3
+ },
+ "Puck/0d31a8af489f91bd": {
+  "letter": "ח",
+  "kind": "name",
+  "take": 1
+ },
+ "Puck/0ce7673a1087e1b2": {
+  "letter": "י",
+  "kind": "name",
+  "take": 3
+ },
+ "Puck/6377bf06605904ae": {
+  "letter": "נ",
+  "kind": "name",
+  "take": 2
+ },
+ "Leda/6e41104e227adcc2": {
+  "letter": "ז",
+  "kind": "name",
+  "take": 3,
+  "say": "zayin"
+ },
+ "Leda/c939b78130a0edf7": {
+  "letter": "ת",
+  "kind": "name",
+  "take": 2,
+  "say": "טאב"
+ },
+ "Leda/2de6af55f47fa2a3": {
+  "letter": "ה",
+  "kind": "name",
+  "take": 3,
+  "say": "hay"
+ },
+ "Puck/7449c0bc62c55ccc": {
+  "letter": "ת",
+  "kind": "name",
+  "take": 2,
+  "say": "טאב"
+ },
+ "Puck/5e3ee4af70dac975": {
+  "letter": "ע",
+  "kind": "name",
+  "take": 4,
+  "say": "עַיִן"
+ },
+ "Leda/f5f4e842570a9156": {
+  "letter": "ל",
+  "kind": "name",
+  "take": 8,
+  "say": "la-med"
+ },
+ "Puck/a4b416537c16dbf9": {
+  "letter": "ז",
+  "kind": "name",
+  "take": 8,
+  "say": "זַיִן"
+ },
+ "Puck/999f033557c112cb": {
+  "letter": "ס",
+  "kind": "name",
+  "take": 3,
+  "say": "samech"
+ },
+ "Puck/1541099f8670259d": {
+  "letter": "ל",
+  "kind": "name",
+  "say": "LAmed"
+ },
+ "Leda/dbeca5043d688cba": {
+  "letter": "ל",
+  "kind": "ask",
+  "say": "LAmed"
+ },
+ "Puck/02b4071f3d721ff1": {
+  "letter": "ל",
+  "kind": "ask",
+  "say": "LAmed"
+ },
+ "Leda/a6bc52fd2d3ae28b": {
+  "letter": "ל",
+  "kind": "like",
+  "word": "לימון",
+  "say": "LAMED",
+  "take": 4
+ },
+ "Leda/75de652131448127": {
+  "letter": "ב",
+  "kind": "like"
+ },
+ "Leda/6115721ca2ac6d4c": {
+  "letter": "ג",
+  "kind": "like"
+ },
+ "Leda/3bcfe95fa33fa2e5": {
+  "letter": "ד",
+  "kind": "like"
+ },
+ "Leda/7f52e2c49e9f9cdc": {
+  "letter": "ה",
+  "kind": "like"
+ },
+ "Leda/d6590bb2872c73ce": {
+  "letter": "ח",
+  "kind": "like"
+ },
+ "Leda/d6b9983cd0ce6f0c": {
+  "letter": "כ",
+  "kind": "like"
+ },
+ "Leda/051278bdf90506ab": {
+  "letter": "מ",
+  "kind": "like"
+ },
+ "Leda/0581361b613cc229": {
+  "letter": "נ",
+  "kind": "like"
+ },
+ "Leda/760122725147d846": {
+  "letter": "צ",
+  "kind": "like"
+ },
+ "Leda/3d29a465e1cd0bf3": {
+  "letter": "ק",
+  "kind": "like"
+ },
+ "Puck/418651080b499abc": {
+  "letter": "ב",
+  "kind": "like"
+ },
+ "Puck/64f38c6545ba2e23": {
+  "letter": "ג",
+  "kind": "like"
+ },
+ "Puck/2ab3295a58ef2eb2": {
+  "letter": "ד",
+  "kind": "like"
+ },
+ "Puck/07c5b2658dc685b3": {
+  "letter": "ה",
+  "kind": "like"
+ },
+ "Puck/a4255a5be9e4a575": {
+  "letter": "ח",
+  "kind": "like"
+ },
+ "Puck/45130b6d73dc2fe3": {
+  "letter": "כ",
+  "kind": "like"
+ },
+ "Puck/27d3afc4ebd52700": {
+  "letter": "מ",
+  "kind": "like"
+ },
+ "Puck/5279a17a6bcd0af6": {
+  "letter": "נ",
+  "kind": "like"
+ },
+ "Puck/15a7a16f62d7f14d": {
+  "letter": "צ",
+  "kind": "like"
+ },
+ "Puck/0a1187e472b8c348": {
+  "letter": "ק",
+  "kind": "like"
+ },
+ "Leda/306c9f1fedacd851": {
+  "letter": "ר",
+  "kind": "like"
+ },
+ "Leda/36a92aff4a4d8d9d": {
+  "letter": "א",
+  "kind": "like"
+ },
+ "Leda/edd1c8667f388d3e": {
+  "letter": "פ",
+  "kind": "like"
+ },
+ "Leda/d1d50164814ff720": {
+  "letter": "ש",
+  "kind": "like"
+ },
+ "Leda/19444f604c14e4ac": {
+  "letter": "י",
+  "kind": "like"
+ },
+ "Leda/63044d994c3a95bf": {
+  "letter": "ט",
+  "kind": "like"
+ },
+ "Puck/246dfc02ad885c4a": {
+  "letter": "א",
+  "kind": "like"
+ },
+ "Puck/b496dd587d7a4e94": {
+  "letter": "ט",
+  "kind": "like"
+ },
+ "Puck/2c05cedf2e0853e5": {
+  "letter": "פ",
+  "kind": "like"
+ },
+ "Puck/15ac517952ad6177": {
+  "letter": "ש",
+  "kind": "like"
+ },
+ "Puck/397603dd6ca90603": {
+  "letter": "י",
+  "kind": "like"
+ },
+ "Leda/f4211e21f9cded37": {
+  "letter": "ת",
+  "kind": "like"
+ },
+ "Puck/62bffe6c453f110c": {
+  "letter": "ת",
+  "kind": "like"
+ },
+ "Leda/b677a1e82729b25e": {
+  "letter": "ל",
+  "kind": "is",
+  "take": 1
+ },
+ "Puck/6eefb17b58731885": {
+  "letter": "ל",
+  "kind": "is",
+  "take": 1
  }
 }

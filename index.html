@@ -58,37 +58,31 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 .tile{border-radius:26px;padding:clamp(14px,2.4vw,24px) 8px;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .12s}
 .tile:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .tile .sym{font-size:clamp(42px,8vw,70px);font-weight:900;line-height:1.1;direction:ltr}
-@media(min-width:641px){.full3{grid-column:1/-1}}
+@media(min-width:641px){.full3{grid-column:1/-1}.span2{grid-column:span 2}}
 @media(max-width:640px){.full2{grid-column:1/-1}}
 .albumBar{display:block;width:100%;margin:2px 0 14px;background:var(--card);border-radius:999px;box-shadow:0 5px 0 var(--sh);padding:12px 18px;font-size:clamp(18px,3vw,22px);font-weight:700;min-height:56px}
 .tile .lb{font-size:clamp(18px,3vw,24px);font-weight:700;text-align:center}
 </style>
 <main>
+<style>
+.folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.6vw,24px)}
+.fold{border-radius:30px;padding:clamp(20px,3.4vw,34px) 12px;color:#fff;background:var(--c);box-shadow:0 8px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:clamp(170px,28vh,260px);transition:transform .12s}
+.fold:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.fold .sym{font-size:clamp(54px,11vw,96px);font-weight:900;line-height:1;direction:ltr}
+.fold .lb{font-size:clamp(24px,4.4vw,36px);font-weight:900}
+.fold small{font-size:clamp(14px,2.4vw,18px);font-weight:700;opacity:.92;text-align:center}
+</style>
 <section id="home" class="hide">
   <button class="albumBar" data-go="album">🎁 האלבום שלי · <b id="albN">0/30</b> מדבקות</button>
-  <h2 class="sec">🔢 חשבון</h2>
-  <div class="tiles">
-    <button class="tile" style="background:var(--c1)" data-go="add"><span class="sym">2+3</span><span class="lb">חיבור</span></button>
-    <button class="tile" style="background:var(--c3)" data-go="sub"><span class="sym">5−2</span><span class="lb">חיסור</span></button>
-    <button class="tile" style="background:var(--c2)" data-go="ten"><span class="sym">7+?</span><span class="lb">חברים של 10</span></button>
-    <button class="tile" style="background:var(--c5)" data-go="cmp"><span class="sym">3&lt;7</span><span class="lb">גדול או קטן</span></button>
-    <button class="tile" style="background:var(--c4)" data-go="count"><span class="sym">●●●</span><span class="lb">כמה יש?</span></button>
-    <button class="tile" style="background:var(--c1)" data-go="num"><span class="sym">7</span><span class="lb">איפה המספר?</span></button>
-    <button class="tile full3 full2" style="background:var(--c3)" data-go="seq"><span class="sym">4 ? 6</span><span class="lb">מה חסר?</span></button>
+  <div class="folders">
+    <button class="fold" style="--c:var(--c1)" data-folder="num"><span class="sym">1 2 3</span><span class="lb">מספרים</span><small>חיבור, חיסור, ספירה ועוד</small></button>
+    <button class="fold" style="--c:var(--c2)" data-folder="he"><span class="sym">א ב</span><span class="lb">אותיות</span><small>לומדים, משחקים וכותבים</small></button>
+    <button class="fold" style="--c:var(--c4)" data-folder="en"><span class="sym en">ABC</span><span class="lb">English</span><small>אותיות ומספרים באנגלית</small></button>
+    <button class="fold" style="--c:var(--c5)" data-go="shp"><span class="sym">▲●■</span><span class="lb">צורות וצבעים</span><small>בעברית ובאנגלית</small></button>
   </div>
-  <h2 class="sec">🔤 עברית וצורות</h2>
-  <div class="tiles">
-    <button class="tile" style="background:var(--c2)" data-go="he"><span class="sym">אב</span><span class="lb">אותיות בעברית</span></button>
-    <button class="tile" style="background:var(--c3)" data-go="snd"><span class="sym">מ🚗</span><span class="lb">צליל פותח</span></button>
-    <button class="tile" style="background:var(--c1)" data-go="shp"><span class="sym">▲●■</span><span class="lb">צורות וצבעים</span></button>
-    <button class="tile full3" style="background:var(--c5)" data-go="trace"><span class="sym">✍️</span><span class="lb">כותבים באצבע</span></button>
-  </div>
-  <h2 class="sec">🔠 English</h2>
-  <div class="tiles">
-    <button class="tile" style="background:var(--c4)" data-go="en"><span class="sym en">Aa</span><span class="lb">ABC · אותיות</span></button>
-    <button class="tile" style="background:var(--c3)" data-go="enn"><span class="sym en">1 2 3</span><span class="lb">Numbers · מספרים</span></button>
-    <button class="tile full2" style="background:var(--c2)" data-go="esnd"><span class="sym">🐶<span class="en">D</span></span><span class="lb">First letter · אות ראשונה</span></button>
-  </div>
+</section>
+<section id="folder" class="hide">
+  <div class="tiles" id="ftiles"></div>
 </section>
 
 <style>
@@ -267,7 +261,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 20</p>
+    <p class="note">גרסה 22</p>
   </div>
 </div>
 
@@ -280,7 +274,7 @@ const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---- content ---- */
-const HE=[['א','אָלֶף','אַרְיֵה','🦁'],['ב','בֵּית','בָּנָנָה','🍌'],['ג','גִּימֶל','גָּמָל','🐪'],['ד','דָּלֶת','דָּג','🐟'],['ה','הֵא','הַר','⛰️'],['ו','וָו','וֶרֶד','🌹'],['ז','זַיִן','זֶבְּרָה','🦓'],['ח','חֵית','חָתוּל','🐱'],['ט','טֵית','טַוָּס','🦚'],['י','יוֹד','יָרֵחַ','🌙'],['כ','כַּף','כֶּלֶב','🐶'],['ל','לָמֶד','לִימוֹן','🍋'],['מ','מֵם','מָטוֹס','✈️'],['נ','נוּן','נָמֵר','🐯'],['ס','סָמֶךְ','סוּס','🐴'],['ע','עַיִן','עוּגָה','🎂'],['פ','פֵּא','פִּיל','🐘'],['צ','צָדִי','צָב','🐢'],['ק','קוֹף','קִפּוֹד','🦔'],['ר','רֵישׁ','רַכֶּבֶת','🚂'],['ש','שִׁין','שֶׁמֶשׁ','☀️'],['ת','תָּו','תַּפּוּחַ','🍎']];
+const HE=[['א','אָלֶף','אֲנָנָס','🍍'],['ב','בֵּית','בָּנָנָה','🍌'],['ג','גִּימֶל','גָּמָל','🐪'],['ד','דָּלֶת','דָּג','🐟'],['ה','הֵא','הַר','⛰️'],['ו','וָו','וֶרֶד','🌹'],['ז','זַיִן','זֶבְּרָה','🦓'],['ח','חֵית','חָתוּל','🐱'],['ט','טֵית','טֶלֶפוֹן','📱'],['י','יוֹד','יֶלֶד','👦'],['כ','כַּף','כֶּלֶב','🐶'],['ל','לָמֶד','לִימוֹן','🍋'],['מ','מֵם','מָטוֹס','✈️'],['נ','נוּן','נָמֵר','🐯'],['ס','סָמֶךְ','סוּס','🐴'],['ע','עַיִן','עוּגָה','🎂'],['פ','פֵּא','פֶּרַח','🌸'],['צ','צָדִי','צָב','🐢'],['ק','קוֹף','קִפּוֹד','🦔'],['ר','רֵישׁ','רַכֶּבֶת','🚂'],['ש','שִׁין','שָׁעוֹן','⏰'],['ת','תָּו','תַּפּוּחַ','🍎']];
 const HEN=Object.fromEntries(HE.map(d=>[d[0],d[1]]));
 const EN=[['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Dog','🐶'],['E','Elephant','🐘'],['F','Fish','🐟'],['G','Grapes','🍇'],['H','House','🏠'],['I','Ice cream','🍦'],['J','Juice','🧃'],['K','Kite','🪁'],['L','Lion','🦁'],['M','Moon','🌙'],['N','Nose','👃'],['O','Orange','🍊'],['P','Pig','🐷'],['Q','Queen','👑'],['R','Rainbow','🌈'],['S','Sun','☀️'],['T','Tree','🌳'],['U','Umbrella','☂️'],['V','Violin','🎻'],['W','Watermelon','🍉'],['X','Xylophone','🎶'],['Y','Yo-yo','🪀'],['Z','Zebra','🦓']];
 const WB={'א':[['אַרְיֵה','🦁'],['אֲנָנָס','🍍'],['אֳנִיָּה','🚢']],'ב':[['בָּנָנָה','🍌'],['בַּיִת','🏠'],['בַּלּוֹן','🎈']],'ג':[['גָּמָל','🐪'],['גְּלִידָה','🍦'],['גֶּזֶר','🥕']],'ד':[['דָּג','🐟'],['דֻּבִּי','🧸'],['דְּבוֹרָה','🐝']],'ה':[['הַר','⛰️'],['הִיפּוֹפּוֹטָם','🦛']],'ו':[['וֶרֶד','🌹']],'ז':[['זֶבְּרָה','🦓']],'ח':[['חָתוּל','🐱'],['חָלָב','🥛']],'ט':[['טַוָּס','🦚'],['טֶלֶפוֹן','📱'],['טִיל','🚀']],'י':[['יָרֵחַ','🌙'],['יֶלֶד','👦']],'כ':[['כֶּלֶב','🐶'],['כַּדּוּר','⚽'],['כּוֹכָב','⭐']],'ל':[['לִימוֹן','🍋'],['לֵב','❤️']],'מ':[['מָטוֹס','✈️'],['מְכוֹנִית','🚗'],['מַפְתֵּחַ','🔑']],'נ':[['נָמֵר','🐯'],['נָחָשׁ','🐍'],['נֵר','🕯️']],'ס':[['סוּס','🐴'],['סֵפֶר','📖'],['סַבָּא','👴']],'ע':[['עוּגָה','🎂'],['עֵץ','🌳'],['עַכְבָּר','🐭']],'פ':[['פִּיל','🐘'],['פֶּרַח','🌸'],['פִּיצָה','🍕']],'צ':[['צָב','🐢'],['צִפּוֹר','🐦'],['צְפַרְדֵּעַ','🐸']],'ק':[['קִפּוֹד','🦔'],['קוֹף','🐒'],['קֶשֶׁת','🌈']],'ר':[['רַכֶּבֶת','🚂'],['רַמְזוֹר','🚦']],'ש':[['שֶׁמֶשׁ','☀️'],['שָׁעוֹן','⏰']],'ת':[['תַּפּוּחַ','🍎'],['תּוּת','🍓'],['תַּרְנְגוֹל','🐓']]};
@@ -378,13 +372,24 @@ function addStar(){const k=K();if(!k)return[];k.stars++;save();paintKid();
   if(k.stars%10===0){const n=k.stars/10;if(n<=STK.length){const s=STK[n-1];showPrize(s);return PB.stkNew(s)}return PB.wow()}return[]}
 
 /* ---- navigation ---- */
-const SCR=['home','game','letters','trace','who','album'];
+const SCR=['home','game','letters','trace','who','album','folder'];
+const FOLDERS={
+  num:{t:'מספרים',items:[['add','2+3','חיבור','c1'],['sub','5−2','חיסור','c3'],['ten','7+?','חברים של 10','c2'],['cmp','3<7','גדול או קטן','c5'],['count','●●●','כמה יש?','c4'],['num','7','איפה המספר?','c1'],['seq','4 ? 6','מה חסר?','c3'],['trace:num','✍️','כותבים מספרים','c5']]},
+  he:{t:'אותיות',items:[['he','אב','לומדים אותיות','c2'],['snd','מ🚗','צליל פותח','c3'],['trace:he','✍️','כותבים אותיות','c5']]},
+  en:{t:'English',items:[['en','Aa','ABC · אותיות','c4'],['esnd','🐶D','First letter · אות ראשונה','c2'],['enn','1 2 3','Numbers · מספרים','c3'],['trace:en','✍️','Writing · כותבים','c5']]}
+};
+let curFolder=null;
+function openFolder(f){curFolder=f;mode='folder';const F=FOLDERS[f];show('folder',F.t);
+  $('ftiles').innerHTML=F.items.map(([g,sym,lb,c],i,a)=>`<button class="tile${i===a.length-1?(a.length%3===2?' span2':a.length%3===1?' full3':'')+(a.length%2===1?' full2':''):''}" style="background:var(--${c})" data-go="${g}"><span class="sym${f==='en'&&/[A-Za-z]/.test(sym)?' en':''}">${esc(sym)}</span><span class="lb">${esc(lb)}</span></button>`).join('')}
+$('ftiles').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+document.querySelectorAll('[data-folder]').forEach(b=>b.addEventListener('click',()=>{clearTimeout(timer);hush();openFolder(b.dataset.folder)}));
 let mode='home',timer=0;
 function show(id,t){SCR.forEach(s=>$(s).classList.toggle('hide',s!==id));$('homeBtn').classList.toggle('hide',id==='home'||id==='who');$('title').textContent=t||'מוכנים לכיתה א';window.scrollTo(0,0)}
 function go(m){
-  clearTimeout(timer);hush();mode=m;
+  clearTimeout(timer);hush();if(mode==='home'||m==='home')curFolder=null;mode=m;
   if(!K()&&m!=='who')m='who';
-  if(m==='home'){show('home');return}
+  if(m==='home'){curFolder=null;show('home');return}
+  if(m.startsWith('trace:')){T.set=m.split(':')[1];T.i=0;mode='trace';show('trace','כותבים באצבע');startTrace();return}
   if(m==='who'){show('who','מי משחק?');paintKids();return}
   if(m==='he'||m==='en'){show('letters',m==='he'?'אותיות בעברית':'English ABC');buildGrid();say(m==='he'?PB.tapHe():PB.tapEn());return}
   if(m==='trace'){show('trace','כותבים באצבע');startTrace();return}
@@ -392,7 +397,7 @@ function go(m){
   startGame(m);
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-$('homeBtn').addEventListener('click',()=>go('home'));
+$('homeBtn').addEventListener('click',()=>{if(curFolder&&mode!=='folder'&&mode!=='album'){clearTimeout(timer);hush();openFolder(curFolder)}else go('home')});
 $('kidBtn').addEventListener('click',()=>go('who'));
 
 /* ---- learning memory: per-kid level per game, weak items, confusions, accuracy ---- */
@@ -438,8 +443,8 @@ const PB={
   numAsk:t=>he(`אֵיפֹה הַמִּסְפָּר ${NUM[t]}?`),
   seqAsk:()=>he('אֵיזֶה מִסְפָּר חָסֵר?'),seqRight:s=>he([s,s+1,s+2,s+3].map(x=>NUM[x]).join(', ')),
   patAsk:()=>he('מָה בָּא בַּהֶמְשֵׁךְ?'),shapeIs:(s,c)=>he(`זֶה ${s[1]} ${c[1]}`),
-  sndAsk:L=>he(`אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת ${HEN[L]}?`),sndIs:(w,L)=>he(`${w} מַתְחִילָה בָּאוֹת ${HEN[L]}`),
-  heName:d=>he(d[1]),heAsk:d=>he(`אֵיפֹה הָאוֹת ${d[1]}?`),heLike:d=>he(`${d[1]} כְּמוֹ ${d[2]}`),heIs:L=>he(`זֹאת ${HEN[L]}`),
+  sndAsk:L=>he(`אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת ${HEN[L]}?`),sndIs:(w,L)=>he(`הַמִּלָּה ${w} מַתְחִילָה בָּאוֹת ${HEN[L]}`),
+  heName:d=>he(d[1]),heAsk:d=>he(`אֵיפֹה הָאוֹת ${d[1]}?`),heLike:d=>he(`הָאוֹת ${d[1]}, כְּמוֹ ${d[2]}`),heIs:L=>he(`זֹאת ${HEN[L]}`),
   shpAsk:(type,s,c)=>he(type===0?`אֵיפֹה ${s[2]}?`:type===1?`אֵיפֹה הַצֶּבַע ${c[2]}?`:`אֵיפֹה ${s[2]} ${c[2]}?`),
   enShpAsk:(type,s,c)=>en(type===0?`Where is the ${s[3]}?`:type===1?`Which one is ${c[3]}?`:`Where is the ${c[3]} ${s[3]}?`),
   enThis:(s,c)=>en(`This is a ${c[3]} ${s[3]}`),enThat:(s,c)=>en(`That is a ${c[3]} ${s[3]}`),
@@ -607,7 +612,7 @@ $('stks').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!
 /* ---- letters: learn grid ---- */
 const isHe=()=>mode==='he';
 const L=()=>isHe()?HE:EN;
-const letterSpeech=i=>isHe()?[...PB.heName(HE[i]),...PB.heLike(HE[i])]:[...PB.enLetter(EN[i][0]),...PB.enSays(EN[i])];
+const letterSpeech=i=>isHe()?PB.heLike(HE[i]):[...PB.enLetter(EN[i][0]),...PB.enSays(EN[i])];
 function showFocus(i){const d=L()[i];$('focus').innerHTML=isHe()?`<div class="bigL">${d[0]}</div><div class="w">${d[3]} ${d[2]}</div>`:`<div class="bigL en">${d[0]}${d[0].toLowerCase()}</div><div class="w en">${d[2]} ${d[1]}</div>`}
 function buildGrid(){
   $('lgrid').innerHTML=L().map((d,i)=>isHe()?`<button class="lt" data-i="${i}"><b>${d[0]}</b><i>${d[3]} ${strip(d[1])}</i></button>`:`<button class="lt en" data-i="${i}"><b>${d[0]}${d[0].toLowerCase()}</b><i>${d[2]} ${d[1]}</i></button>`).join('');
