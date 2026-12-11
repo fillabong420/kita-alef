@@ -17,20 +17,28 @@ for V in VOICES:
   os.makedirs(f'{OUT}/{V}',exist_ok=True)
   for it in items: jobs.append((V,it['t'],it['l'],it['ids'][V]))
 print('total',len(jobs),flush=True)
-# ---- pronunciation fixes (chosen by ear) ----
-import re,hashlib,subprocess,tempfile
+# ---- pronunciation fixes (chosen by ear, see the listening pages) ----
+import re,hashlib,subprocess,tempfile,sys
+sys.path.insert(0,HERE);from plainheb import plain
 HEB='\u05B0-\u05EA'
-FIX_ALL={'שָׁלוֹשׁ':'שלוש','חָמֵשׁ':'חָמֵש','שֵׁשׁ':'שֵש','שֶׁבַע':'שבע','שְׁמוֹנֶה':'שמונה','תֵּשַׁע':'תשע','עֶשְׂרִים':'עֶסְרִים',
-  'לְשָׁלוֹשׁ':'לשלוש','לְחָמֵשׁ':'לְחָמֵש','לְשֵׁשׁ':'לְשֵש','לְשֶׁבַע':'לשבע','לִשְׁמוֹנֶה':'לשמונה','לְתֵשַׁע':'לתשע','לְעֶשְׂרִים':'לְעֶסְרִים',
-  'אֶפֶס':'0','לְאֶפֶס':'ל-0'}
-FIX_VOICE={'Leda':{'עֶשֶׂר':'eser','לְעֶשֶׂר':'לְ-eser'},'Puck':{'עֶשֶׂר':'eser','לְעֶשֶׂר':'לְ-eser'}}
+# Hebrew is sent without nikud, in full spelling: Chirp reads that far better than pointed text.
+# Letter names keep their nikud (otherwise בית reads as "bayit"); דלת is sent in Latin letters.
+LETTERS=['אָלֶף','בֵּית','גִּימֶל','דָּלֶת','הֵא','וָו','זַיִן','חֵית','טֵית','יוֹד','כַּף','לָמֶד','מֵם','נוּן','סָמֶךְ','עַיִן','פֵּא','צָדִי','קוֹף','רֵישׁ','שִׁין','תָּו']
+LETTER_SAY={'דָּלֶת':'dalet'}
+FIX={'אפס':'0','לאפס':'ל-0','עשר':'eser','לעשר':'ל-eser','עשרים':'עסרים','לעשרים':'לעסרים'}
 TRIM={'אֶפֶס':'המספר, 0.','אֶפֶס?':'המספר, 0?'}   # said on their own: record with context, then cut the context off
 def respell(t,l,V):
   if l!='he': return t
   if t in TRIM: return TRIM[t]
-  m={**FIX_ALL,**FIX_VOICE.get(V,{})}
-  for w in sorted(m,key=len,reverse=True):
-    t=re.sub(f'(?<![{HEB}]){re.escape(w)}(?![{HEB}])',m[w],t)
+  keep={}
+  def protect(m):
+    k=f'\uE000{len(keep)}\uE001';keep[k]=LETTER_SAY.get(m.group(0),m.group(0));return k
+  for w in sorted(LETTERS,key=len,reverse=True):
+    t=re.sub(f'(?<![{HEB}]){re.escape(w)}(?![{HEB}])',protect,t)
+  t=plain(t)
+  for w in sorted(FIX,key=len,reverse=True):
+    t=re.sub(f'(?<![{HEB}]){re.escape(w)}(?![{HEB}])',FIX[w],t)
+  for k,v in keep.items(): t=t.replace(k,v)
   return t
 SENT_F=os.path.join(OUT,'..','tools','sent.json')
 SENT=json.load(open(SENT_F)) if os.path.exists(SENT_F) else {}

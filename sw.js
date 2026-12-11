@@ -1,8 +1,8 @@
 // Offline support. The app page is fetched fresh when online (so updates arrive),
 // and served from the cache when offline. Bump VERSION on every release.
 // Voice clips live in their own cache that survives releases, so they are downloaded once.
-const VERSION = 'kita-alef-v20';
-const AUDIO = 'kita-audio-v2';  // bump when existing clip files are replaced
+const VERSION = 'kita-alef-v21';
+const AUDIO = 'kita-audio-v3';  // bump when existing clip files are replaced
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {

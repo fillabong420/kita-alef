@@ -267,7 +267,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 19</p>
+    <p class="note">גרסה 20</p>
   </div>
 </div>
 
@@ -430,8 +430,8 @@ const PB={
   num:v=>he(NUM[v]),numQ:v=>he(`${NUM[v]}?`),isNum:v=>he(`זֶה ${NUM[v]}`),
   addAsk:(a,b)=>he(`כַּמָּה זֶה ${NUM[a]} וְעוֹד ${NUM[b]}?`),addRight:(a,b)=>he(`${NUM[a]} וְעוֹד ${NUM[b]} שָׁוֶה ${NUML[a+b]}`),
   subAsk:(a,b)=>he(`כַּמָּה זֶה ${NUM[a]} פָּחוֹת ${NUM[b]}?`),subRight:(a,b)=>he(`${NUM[a]} פָּחוֹת ${NUM[b]} שָׁוֶה ${NUML[a-b]}`),
-  subHint:b=>he(b?`בּוֹאוּ נוֹרִיד ${NUM[b]} וְנִסְפֹּר מָה נִשְׁאַר`:'פָּחוֹת אֶפֶס זֶה לֹא מוֹרִידִים כְּלוּם. נַסּוּ שׁוּב'),
-  tenAsk:(a,T)=>he(`${NUM[a]} וְעוֹד כַּמָּה שָׁוֶה ${NUML[T]}?`),tenRight:(a,T)=>he(`${NUM[a]} וְעוֹד ${NUM[T-a]} שָׁוֶה ${NUML[T]}`),tenHint:()=>he('סִפְרוּ אֶת הָעִגּוּלִים הָרֵיקִים'),
+  subHint:b=>he(b?`בּוֹאוּ נוֹרִיד ${NUM[b]} וְנִסְפֹּר מָה נִשְׁאַר`:'כְּשֶׁמּוֹרִידִים אֶפֶס, לֹא מוֹרִידִים כְּלוּם. נַסּוּ שׁוּב'),
+  tenAsk:(a,T)=>he(`${NUM[a]} וְעוֹד כַּמָּה שָׁוֶה ${NUML[T]}?`),tenRight:(a,T)=>he(`${NUM[a]} וְעוֹד ${NUM[T-a]} שָׁוֶה ${NUML[T]}`),tenHint:()=>he('בּוֹאוּ נִסְפֹּר אֶת הָעִגּוּלִים הָרֵיקִים'),
   cmpAsk:big=>he(big?'אֵיזֶה מִסְפָּר גָּדוֹל יוֹתֵר?':'אֵיזֶה מִסְפָּר קָטָן יוֹתֵר?'),cmpRight:(hi,lo)=>he(`${NUM[hi]} גָּדוֹל יוֹתֵר, ${NUM[lo]} קָטָן יוֹתֵר`),
   cmpWrong:(v,big)=>he(`${NUM[v]} ${big?'קָטָן':'גָּדוֹל'} יוֹתֵר`),
   cntAsk:()=>he('כמה יש? בואו נספור'),cntTotal:n=>he(`יש ${strip(NUM[n])}!`),cntAgain:()=>he('בּוֹאוּ נִסְפֹּר שׁוּב'),
@@ -450,11 +450,11 @@ const PB={
   enqThat:(type,v)=>en(`That is ${type===0?'big':'small'} ${v}`),
   esndAsk:d=>en(`${d[1]}. Which letter does ${d[1]} start with?`),esndRight:d=>en(`${d[1]} starts with ${d[0]}. ${d[0]} says ${PHON[d[0]]}`),esndSays:L=>en(`${L} says ${PHON[L]}`),
   trAsk:(set,i)=>set==='en'?en(`Let's write the letter ${EN[i][0]}`):set==='num'?he(`כּוֹתְבִים אֶת הַמִּסְפָּר ${NUM[i]}`):he(`כּוֹתְבִים אֶת הָאוֹת ${HE[i][1]}`),
-  trDone:(set,i)=>set==='en'?en(`${EN[i][0]} is for ${EN[i][1]}`):set==='num'?he(`הַמִּסְפָּר ${NUM[i]} כָּתוּב יָפֶה!`):he(`הָאוֹת ${HE[i][1]} כְּתוּבָה יָפֶה!`),
+  trDone:(set,i)=>set==='en'?en(`${EN[i][0]} is for ${EN[i][1]}`):set==='num'?he(`יֹפִי! זֶה הַמִּסְפָּר ${NUM[i]}`):he(`יֹפִי! זֹאת הָאוֹת ${HE[i][1]}`),
   stkNew:s=>he(`יש מדבקה חדשה באלבום: ${s[2]}!`),stkName:s=>he(s[1]),wow:()=>he('וָואוּ! עוֹד עֶשֶׂר כּוֹכָבִים!'),
   tapHe:()=>he('לוֹחֲצִים עַל אוֹת וְשׁוֹמְעִים'),tapEn:()=>en('Tap a letter to hear it'),album:()=>he('הָאַלְבּוֹם שֶׁלִּי'),
   voiceOn:()=>he('הַהַקְרָאָה פּוֹעֶלֶת'),hello:()=>he('שָׁלוֹם! בּוֹחֲרִים מִשְׂחָק'),hi:()=>he('שָׁלוֹם!'),
-  testHe:()=>he('שָׁלוֹם! בּוֹאוּ נִלְמַד יַחַד'),testEn:()=>en('Hello! Let us learn together'),rateHe:()=>he('כָּכָה אֲנִי מְדַבֶּרֶת')
+  testHe:()=>he('שָׁלוֹם! בּוֹאוּ נִלְמַד יַחַד'),testEn:()=>en('Hello! Let us learn together'),rateHe:()=>he('כָּכָה זֶה נִשְׁמָע')
 };
 /* every phrase the app can say, for recording ahead of time */
 function allPhrases(){
@@ -767,7 +767,7 @@ const stepT=d=>{clearTimeout(timer);const n=TS[T.set].length;T.i=(T.i+d+n)%n;sta
 $('tNext').addEventListener('click',()=>stepT(1));$('tPrev').addEventListener('click',()=>stepT(-1));
 $('tClear').addEventListener('click',clearTrace);$('tSay').addEventListener('click',tSpeak);
 $('tDemo').addEventListener('click',()=>{clearTrace();runDemo()});
-window.__rec={allPhrases,clipId};
+window.__rec={allPhrases,clipId,PB,HE,EN,SH,CL,STK,WB};
 window.__t={G0,stop:()=>clearTimeout(timer)};
 
 /* ---- kids / profiles ---- */
