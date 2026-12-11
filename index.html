@@ -323,7 +323,6 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
   <div class="mapTop"><button class="albumBar" data-go="album">🎁 האלבום שלי · <b id="albN">0/30</b></button><button class="albumBar petBar" id="petBtn">🐾 החבר שלי</button></div>
   <p class="prompt" id="mapT"></p>
   <div class="mapPath" id="mapPath"></div>
-  <div class="goWrap"><button class="goBtn" id="goBtn">▶ יוצאים לדרך</button></div>
 </section>
 
 <section id="mem" class="hide">
@@ -445,7 +444,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 41</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 42</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -1269,19 +1268,20 @@ const POOL=['add','sub','ten','cmp','count','num','seq','nb','bal','drag','heq',
 const STI=['🌟','🐢','🍎','🚀','🐬','🌈','🦋','🍦','⚽','🐘','🌻','🎈','🦄','🐙','🍉','🚂','🦁','🎨','🐝','🏰'];
 let quest=null,justDone=-1;
 function mkSeq(){const out=[];while(out.length<5){const g=pick(POOL);if(!out.includes(g))out.push(g)}return out}
-function paintMap(){const k=K(),at=(k&&k.map)||0,from=Math.max(0,at-4),to=at+9;$('mapPath').style.paddingTop=at<4?'28vh':'';
+function paintMap(){const k=K(),at=(k&&k.map)||0,from=Math.max(0,at-4),to=at+9;$('mapPath').style.paddingTop='';
   $('mapT').textContent=`תחנה ${at+1}`;
   $('mapPath').innerHTML=Array.from({length:to-from},(_,j)=>{const i=from+j,st=i<at?'done':i===at?'cur':'lock',side=['s0','s1','s2','s1'][i%4];
     return `<div class="stn ${side}">${i===at?'<div class="owl owl-map" id="mapOwl"></div><div class="tapme">👆</div>':''}<button class="st ${st}" data-st="${i}" ${st==='lock'?'disabled':''} aria-label="תחנה ${i+1}"><span>${st==='done'?'⭐':st==='cur'?'▶':STI[i%STI.length]}</span></button><small>${i+1}</small></div>`}).join('');
-  $('goBtn').textContent=`▶ יוצאים לתחנה ${at+1}`;
   paintMascots();setTimeout(()=>bubble(pick(BUB.map),3200),900);const c=$('mapPath').querySelector('.st.cur');
-  if(c)setTimeout(()=>{const r=c.getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top+r.height/2-innerHeight*.45),behavior:calm()?'auto':'smooth'});
+  /* the current station always sits about 70% down the screen (lower third), whatever the station number */
+  const place=()=>{if(!c.isConnected)return;const r=c.getBoundingClientRect(),want=innerHeight*.7,abs=r.top+scrollY+r.height/2;
+    if(abs<want){const P=$('mapPath');P.style.paddingTop=(parseFloat(getComputedStyle(P).paddingTop)+want-abs)+'px';window.scrollTo(0,0)}else window.scrollTo(0,abs-want)};
+  if(c){place();setTimeout(place,250);setTimeout(()=>{
     if(justDone===at-1&&at>0){justDone=-1;const prev=$('mapPath').querySelector(`[data-st="${at-1}"]`),o=$('mapOwl');
       if(prev&&o&&!calm()){const a=prev.getBoundingClientRect(),b=c.getBoundingClientRect();o.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:`translate(${(a.left-b.left)/2}px,${(a.top-b.top)/2-50}px)`},{transform:'translate(0,0)'}],{duration:1100,easing:'ease-in-out'})}
-      setTimeout(()=>{const r=c.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,26,190);ding()},1000)}},80)}
+      setTimeout(()=>{const r=c.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,26,190);ding()},1000)}},80)}}
 function startStation(){const k=K();if(!k)return;const i=k.map||0;quest={i,need:5,got:0,seq:mkSeq()};paintQuest();launchQ()}
 $('mapPath').addEventListener('click',e=>{if(e.target.closest('.st.cur'))startStation()});
-$('goBtn').addEventListener('click',startStation);
 /* runs question number quest.got of the station, in whatever screen its game needs */
 function launchQ(){clearTimeout(timer);hush();const g=quest.seq[quest.got],ttl=`🗺️ תחנה ${quest.i+1}`;mode=g;
   document.body.classList.add('inq');
