@@ -79,7 +79,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--c3);outline-off
 .hbars .albumBar{margin:2px 0 14px}
 @media(max-width:560px){.hbars{grid-template-columns:1fr;gap:0}.hbars .albumBar{margin:2px 0 10px}}
 .mapBar{background:var(--c3)!important;color:#fff}
-.mapPath{display:flex;flex-direction:column-reverse;gap:6px;max-width:520px;margin:0 auto;padding:40px 0 30px}
+.mapPath{display:flex;flex-direction:column;gap:6px;max-width:520px;margin:0 auto;padding:40px 0 30vh}
 .stn{display:flex;flex-direction:column;align-items:center;position:relative;width:46%}
 .stn.s0{align-self:flex-start}.stn.s1{align-self:center}.stn.s2{align-self:flex-end}
 .stn small{font-weight:700;opacity:.7}
@@ -430,7 +430,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 37</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 38</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -1215,13 +1215,13 @@ const POOL=['add','sub','ten','cmp','count','num','seq','nb','bal','drag','heq',
 const STI=['🌟','🐢','🍎','🚀','🐬','🌈','🦋','🍦','⚽','🐘','🌻','🎈','🦄','🐙','🍉','🚂','🦁','🎨','🐝','🏰'];
 let quest=null,justDone=-1;
 function mkSeq(){const out=[];while(out.length<5){const g=pick(POOL);if(!out.includes(g))out.push(g)}return out}
-function paintMap(){const k=K(),at=(k&&k.map)||0,from=Math.max(0,at-3),to=at+9;
+function paintMap(){const k=K(),at=(k&&k.map)||0,from=Math.max(0,at-4),to=at+9;$('mapPath').style.paddingTop=at<4?'28vh':'';
   $('mapT').textContent=`תחנה ${at+1}`;
   $('mapPath').innerHTML=Array.from({length:to-from},(_,j)=>{const i=from+j,st=i<at?'done':i===at?'cur':'lock',side=['s0','s1','s2','s1'][i%4];
     return `<div class="stn ${side}">${i===at?'<div class="owl owl-map" id="mapOwl"></div><div class="tapme">👆</div>':''}<button class="st ${st}" data-st="${i}" ${st==='lock'?'disabled':''} aria-label="תחנה ${i+1}"><span>${st==='done'?'⭐':st==='cur'?'▶':STI[i%STI.length]}</span></button><small>${i+1}</small></div>`}).join('');
   $('goBtn').textContent=`▶ יוצאים לתחנה ${at+1}`;
   paintMascots();setTimeout(()=>bubble(pick(BUB.map),3200),900);const c=$('mapPath').querySelector('.st.cur');
-  if(c)setTimeout(()=>{c.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});
+  if(c)setTimeout(()=>{const r=c.getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top+r.height/2-innerHeight*.45),behavior:calm()?'auto':'smooth'});
     if(justDone===at-1&&at>0){justDone=-1;const prev=$('mapPath').querySelector(`[data-st="${at-1}"]`),o=$('mapOwl');
       if(prev&&o&&!calm()){const a=prev.getBoundingClientRect(),b=c.getBoundingClientRect();o.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:`translate(${(a.left-b.left)/2}px,${(a.top-b.top)/2-50}px)`},{transform:'translate(0,0)'}],{duration:1100,easing:'ease-in-out'})}
       setTimeout(()=>{const r=c.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,26,190);ding()},1000)}},80)}
