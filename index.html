@@ -96,6 +96,8 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 .tf span{aspect-ratio:1;border-radius:50%;border:4px dashed rgba(120,130,170,.6)}
 .tf span.on{background:var(--c1);border:4px solid var(--c1)}
 .tf span.add{background:var(--c2);border:4px solid var(--c2);animation:pop .4s}
+.nbx.act{outline:5px solid var(--c3);outline-offset:4px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{outline-color:transparent}}
 .box.fill{color:var(--c2);background:light-dark(#dcf7ee,#1f4d44);animation:pop .6s}
 .pat .sv.fill{animation:pop .6s;filter:drop-shadow(0 0 6px rgba(43,191,154,.9))}
 .objs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin:10px 0 4px;direction:ltr;min-height:50px}
@@ -261,7 +263,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <h3>ילדים</h3>
     <div id="kList"></div>
     <div class="row"><button class="opt" id="toWho">החלפת ילד / הוספה</button><button class="big" id="closeDlg">סגירה</button></div>
-    <p class="note">גרסה 23</p>
+    <p class="note">גרסה 24</p>
   </div>
 </div>
 
@@ -374,7 +376,7 @@ function addStar(){const k=K();if(!k)return[];k.stars++;save();paintKid();
 /* ---- navigation ---- */
 const SCR=['home','game','letters','trace','who','album','folder'];
 const FOLDERS={
-  num:{t:'מספרים',items:[['add','2+3','חיבור','c1'],['sub','5−2','חיסור','c3'],['ten','7+?','חברים של 10','c2'],['cmp','3<7','גדול או קטן','c5'],['count','●●●','כמה יש?','c4'],['num','7','איפה המספר?','c1'],['seq','4 ? 6','מה חסר?','c3'],['trace:num','✍️','כותבים מספרים','c5']]},
+  num:{t:'מספרים',items:[['add','2+3','חיבור','c1'],['sub','5−2','חיסור','c3'],['ten','7+?','חברים של 10','c2'],['cmp','3<7','גדול או קטן','c5'],['count','●●●','כמה יש?','c4'],['num','7','איפה המספר?','c1'],['seq','4 ? 6','מה חסר?','c3'],['nb','?5?','שכנים','c4'],['trace:num','✍️','כותבים מספרים','c5']]},
   he:{t:'אותיות',items:[['he','אב','לומדים אותיות','c2'],['snd','מ🚗','צליל פותח','c3'],['trace:he','✍️','כותבים אותיות','c5']]},
   en:{t:'English',items:[['en','Aa','ABC · אותיות','c4'],['esnd','🐶D','First letter · אות ראשונה','c2'],['enn','1 2 3','Numbers · מספרים','c3'],['trace:en','✍️','Writing · כותבים','c5']]}
 };
@@ -450,6 +452,7 @@ const PB={
   cmpWrong:(v,big)=>he(`${NUM[v]} ${big?'קָטָן':'גָּדוֹל'} יוֹתֵר`),
   cntAsk:()=>he('כמה יש? בואו נספור'),cntTotal:n=>he(`יש ${strip(NUM[n])}!`),cntAgain:()=>he('בּוֹאוּ נִסְפֹּר שׁוּב'),
   numAsk:t=>he(`אֵיפֹה הַמִּסְפָּר ${NUM[t]}?`),
+  nbBefore:n=>he(`מָה בָּא לִפְנֵי ${NUM[n]}?`),nbBeforeIs:n=>he(`לִפְנֵי ${NUM[n]} בָּא ${NUM[n-1]}`),nbAfter:n=>he(`מָה בָּא אַחֲרֵי ${NUM[n]}?`),nbAfterIs:n=>he(`אַחֲרֵי ${NUM[n]} בָּא ${NUM[n+1]}`),nbAll:n=>he([n-1,n,n+1].map(x=>NUM[x]).join(', ')),
   seqAsk:()=>he('אֵיזֶה מִסְפָּר חָסֵר?'),seqRight:s=>he([s,s+1,s+2,s+3].map(x=>NUM[x]).join(', ')),
   patAsk:()=>he('מָה בָּא בַּהֶמְשֵׁךְ?'),shapeIs:(s,c)=>he(`זֶה ${s[1]} ${c[1]}`),
   sndAsk:L=>he(`אֵיזוֹ מִלָּה מַתְחִילָה בָּאוֹת ${HEN[L]}?`),sndIs:(w,L)=>he(`הַמִּלָּה ${w} מַתְחִילָה בָּאוֹת ${HEN[L]}`),
@@ -483,6 +486,7 @@ function allPhrases(){
   add(PB.cmpAsk(true));add(PB.cmpAsk(false));R(0,20).forEach(hi=>R(0,hi-1).forEach(lo=>add(PB.cmpRight(hi,lo))));R(0,20).forEach(v=>{add(PB.cmpWrong(v,true));add(PB.cmpWrong(v,false))});
   add(PB.cntAsk());add(PB.cntAgain());R(1,15).forEach(n=>add(PB.cntTotal(n)));
   R(0,20).forEach(t=>{add(PB.numAsk(t));add(PB.ennAsk(t))});
+  R(1,19).forEach(n=>{add(PB.nbBefore(n));add(PB.nbBeforeIs(n));add(PB.nbAfter(n));add(PB.nbAfterIs(n));add(PB.nbAll(n))});
   add(PB.seqAsk());R(0,20).forEach(x=>add(PB.seqRight(x)));add(PB.patAsk());
   SH.forEach(sh=>CL.forEach(c=>{add(PB.shapeIs(sh,c));add(PB.enThis(sh,c));add(PB.enThat(sh,c));add(PB.shpAsk(2,sh,c));add(PB.enShpAsk(2,sh,c))}));
   SH.forEach(sh=>{add(PB.shpAsk(0,sh,CL[0]));add(PB.enShpAsk(0,sh,CL[0]))});CL.forEach(c=>{add(PB.shpAsk(1,SH[0],c));add(PB.enShpAsk(1,SH[0],c))});
@@ -516,6 +520,14 @@ const GAMES={
     return{key:String(a),top:`<p class="prompt">כמה חסר כדי להגיע ל־${T}?</p>`+qLine(String(a),'+','?','=',String(T))+frame,opts:numOpts(near(c,0,T)),v:c,
       reveal(){fillMiss(c);[...document.querySelectorAll('#gTop .tf span:not(.on)')].forEach((x,i)=>setTimeout(()=>x.classList.add('add'),i*220))},
       ask:PB.tenAsk(a,T),right:PB.tenRight(a,T),wrong:o=>[...PB.numQ(o.v),...PB.tenHint()]}}},
+  nb:{t:'שכנים',make(){const m=Math.max(lim(),3),f=again();const n=f&&+f>=1&&+f<m?+f:1+rnd(m-1);
+    const box=(id,v)=>`<span class="box nbx" id="${id}">${v}</span>`;
+    const mark=id=>()=>{document.querySelectorAll('#gTop .nbx').forEach(x=>x.classList.toggle('act',x.id===id))};
+    const fill=(id,v)=>()=>{const x=document.getElementById(id);if(x){x.textContent=v;x.classList.add('fill');x.classList.remove('miss','act')}};
+    return{key:String(n),top:`<p class="prompt">השכנים של&nbsp;${n}</p><div class="q">${box('nbL','?').replace('box nbx','box nbx miss')}<span class="box">${n}</span>${box('nbR','?').replace('box nbx','box nbx miss')}</div>`,
+      right:PB.nbAll(n),
+      steps:[{v:n-1,opts:numOpts(near(n-1,0,m)),ask:PB.nbBefore(n),right:PB.nbBeforeIs(n),reveal:fill('nbL',n-1),mark:mark('nbL'),wrong:o=>[...PB.numQ(o.v),...PB.again()]},
+             {v:n+1,opts:numOpts(near(n+1,0,m+1)),ask:PB.nbAfter(n),right:PB.nbAfterIs(n),reveal:fill('nbR',n+1),mark:mark('nbR'),wrong:o=>[...PB.numQ(o.v),...PB.again()]}]}}},
   cmp:{t:'גדול או קטן',make(){const m=lim();let a=rnd(m+1),b;do{b=rnd(m+1)}while(b===a);const big=Math.random()<.5,o=pick(OBJ);
     const hi=Math.max(a,b),lo=Math.min(a,b);
     return{top:`<p class="prompt">${big?'🐘 איזה מספר גדול יותר?':'🐭 איזה מספר קטן יותר?'}</p>`,cols:2,
@@ -583,15 +595,24 @@ const GAMES={
 };
 let gen=null,G=null;
 function startGame(id){gid=id;gen=GAMES[id];show('game',gen.t);$('gLang').classList.toggle('hide',!gen.lang);paintLang();nextQ()}
-function nextQ(){
-  clearTimeout(timer);G=gen.make();G.done=false;G.first=true;G.ok=G.opts.findIndex(o=>o.v===G.v);
-  $('gTop').innerHTML=G.top;$('gCheer').textContent='';
+function renderOpts(){G.done=false;G.ok=G.opts.findIndex(o=>o.v===G.v);
   $('gAns').className='ans'+(G.cols?' c'+G.cols:'');
   $('gAns').innerHTML=G.opts.map((o,i)=>`<button class="a ${o.cls||''}" style="background:${COL[i%4]}" data-i="${i}">${o.h}</button>`).join('');
-  say(G.ask);warm(G.right);
+  say(G.ask);warm(G.right)}
+/* a question may have several steps (G.steps): each step brings its own options, answer and speech */
+function applyStep(){const st=G.steps[G.si];Object.assign(G,st);if(st.mark)st.mark()}
+function nextQ(){
+  clearTimeout(timer);G=gen.make();G.first=true;
+  if(G.steps){G.si=0;G.final=G.right;G.finalReveal=G.reveal}
+  $('gTop').innerHTML=G.top;$('gCheer').textContent='';
+  if(G.steps)applyStep();
+  renderOpts();
 }
 $('gAns').addEventListener('click',e=>{
   const b=e.target.closest('.a');if(!b||G.done)return;const i=+b.dataset.i,o=G.opts[i];
+  if(i===G.ok&&G.steps&&G.si<G.steps.length-1){G.done=true;b.classList.add('ok');if(G.reveal)G.reveal();const q=G;
+    say(G.right,{onDone:()=>{if(G===q){G.si++;applyStep();renderOpts()}}});return}
+  if(i===G.ok&&G.steps){G.right=G.final?[...G.right,...G.final]:G.right}
   if(i===G.ok){G.done=true;if(G.first)learn(true,G.key);b.classList.add('ok');if(G.reveal&&!G.hinted)G.reveal();const extra=addStar();const E=G.en||gen.en;const[p,pd]=praise(E);
     $('gCheer').textContent=pd+' ⭐';const q=G;
     say([[p,E?'en':'he'],...G.right,...extra],{
@@ -802,8 +823,8 @@ $('kCancel').addEventListener('click',()=>{if(S.kids.length)$('kForm').classList
 
 /* ---- settings ---- */
 let armed=null;
-const GT=g=>({heq:'אותיות בעברית',enq:'English ABC',enn:'Numbers',esnd:'First letter'})[g]||(GAMES[g]?GAMES[g].t:g);
-const NUMG=new Set(['add','sub','cmp','count','num','seq','enn']);
+const GT=g=>({nb:'שכנים',heq:'אותיות בעברית',enq:'English ABC',enn:'Numbers',esnd:'First letter'})[g]||(GAMES[g]?GAMES[g].t:g);
+const NUMG=new Set(['nb','add','sub','cmp','count','num','seq','enn']);
 const ilabel=(g,x)=>g==='enn'?(x[0]==='c'?'ספירה '+x.slice(1):x.slice(1)):g==='sub'?x.replace('-','−'):g==='ten'?x+'+?':x;
 function paintReport(){const k=K();if(!k){$('rep').innerHTML='';return}prep(k);
   const rows=Object.entries(k.acc).filter(([g,a])=>a[1]>0).map(([g,a])=>{const p=Math.round(100*a[0]/a[1]);
