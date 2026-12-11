@@ -63,7 +63,7 @@ svg .m-joy{display:none}
 @keyframes tailw{to{transform:rotate(12deg)}}
 .owl .m-ears{transform-box:fill-box;transform-origin:50% 100%;animation:ears 3s ease-in-out infinite}
 @keyframes ears{50%{transform:rotate(4deg)}}
-.bub{position:absolute;bottom:100%;inset-inline-start:50%;transform:translateX(50%);margin-bottom:4px;background:#fff;color:#1d2a6b;font-weight:900;font-size:clamp(14px,3.4vw,18px);white-space:nowrap;padding:6px 12px;border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,.15);animation:pop .3s;z-index:4;pointer-events:none}
+.bub{unicode-bidi:plaintext;position:absolute;bottom:100%;inset-inline-start:50%;transform:translateX(50%);margin-bottom:4px;background:#fff;color:#1d2a6b;font-weight:900;font-size:clamp(14px,3.4vw,18px);white-space:nowrap;padding:6px 12px;border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,.15);animation:pop .3s;z-index:4;pointer-events:none}
 .bub::after{content:'';position:absolute;top:100%;left:50%;border:7px solid transparent;border-top-color:#fff;transform:translateX(-50%)}
 .pmini{display:block;width:54px}.pmini svg{width:100%;height:auto;display:block}
 .prz.pet{min-width:80px}
@@ -444,7 +444,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 43</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 44</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -1247,7 +1247,7 @@ function dressOwl(root){const k=K(),on=new Set((k&&k.wear)||[]);root.querySelect
 function paintMascots(){const t=petOf();document.querySelectorAll('.owl').forEach(o=>{if(o.dataset.pet!==t){o.innerHTML=petSVG(t)+'<span class="bub hide"></span>';o.dataset.pet=t}dressOwl(o)})}
 function mascot(state){document.querySelectorAll('.owl').forEach(o=>{if(o.offsetParent===null)return;o.classList.remove('m-happy','m-oops');void o.offsetWidth;o.classList.add('m-'+state);clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove('m-'+state),1300)})}
 /* speech bubble (text only – the recorded voices aren't used for it) */
-function bubble(txt,ms=2600){document.querySelectorAll('.owl').forEach(o=>{if(o.offsetParent===null)return;const b=o.querySelector('.bub');if(!b)return;b.textContent=txt;b.classList.remove('hide');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.add('hide'),ms)})}
+function bubble(txt,ms=2600){document.querySelectorAll('.owl').forEach(o=>{if(o.offsetParent===null)return;const b=o.querySelector('.bub');if(!b)return;b.textContent=txt;b.dir=/[\u0590-\u05FF]/.test(txt)?'rtl':'ltr';b.classList.remove('hide');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.add('hide'),ms)})}
 const BUB={ok:['כל הכבוד!','יש!','אלופים!','וואו!','מעולה!'],no:['כמעט!','ננסה שוב 💪','לא נורא!'],map:['בואו נמשיך! 👆','לחצו על התחנה!','יוצאים לדרך? 🚀'],tap:['היי! 👋','אני {n}!','🤗','איזה כיף לשחק!','קדימה!']};
 document.addEventListener('click',e=>{const o=e.target.closest('.owl');if(!o)return;mascot('happy');tone([784,988],.08,.07,.12);bubble(pick(BUB.tap).replace('{n}',PETS[petOf()].nd))});
 function applyBg(){const k=K(),b=BGS.find(x=>x[0]===((k&&k.bg)||'sun'));document.documentElement.style.setProperty('--bgl',b?b[2]:'#ffc93c')}
