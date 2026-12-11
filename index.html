@@ -295,7 +295,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 31</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 32</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -661,7 +661,7 @@ $('gAns').addEventListener('click',e=>{
     say(G.right,{onDone:()=>{if(G===q){G.si++;applyStep();renderOpts()}}});return}
   if(i===G.ok&&G.steps){G.right=G.final?[...G.right,...G.final]:G.right}
   if(i===G.ok){G.done=true;if(G.first)learn(true,G.key);b.classList.add('ok');if(G.reveal&&!G.hinted)G.reveal();const extra=addStar();const E=G.en||gen.en;const[p,pd]=praise(E);
-    $('gCheer').textContent=pd+' ⭐';const q=G;
+    $('gCheer').textContent=pd+' ⭐';$('gCheer').dir=E?'ltr':'rtl';const q=G;
     say([[p,E?'en':'he'],...G.right,...extra],{
       onEach:k=>{if(q.count&&k>=1&&k<=q.count){const it=document.querySelectorAll('#gTop .grp.gray span')[k-1];if(it)it.classList.add('lit')}},
       onDone:()=>{if(G===q){clearTimeout(timer);timer=setTimeout(nextQ,1200)}}});
@@ -836,12 +836,12 @@ function checkTrace(){
   for(let i=3;i<A.length;i+=16){const ui=U[i]>0;if(A[i]>128){g++;if(ui)cov++}if(ui){u++;if(B[i]<10)out++}}
   if(!g||!u)return;
   const c=cov/g,o=out/u;
-  if(c>.55&&o<.3){T.done=true;paintTrace();const extra=addStar();const E=T.set==='en',[p,pd]=praise(E);$('tCheer').textContent=pd+' ⭐';
+  if(c>.55&&o<.3){T.done=true;paintTrace();const extra=addStar();const E=T.set==='en',[p,pd]=praise(E);$('tCheer').textContent=pd+' ⭐';$('tCheer').dir=E?'ltr':'rtl';
     const at0=T.i,st=T.set;
     say([[p,E?'en':'he'],...PB.trDone(T.set,T.i),...extra],
       {onDone:()=>{if(mode==='trace'&&T.done&&T.i===at0&&T.set===st){clearTimeout(timer);timer=setTimeout(()=>stepT(1),1200)}}});
     clearTimeout(timer);timer=setTimeout(()=>{if(mode==='trace'&&T.done&&T.i===at0&&T.set===st)stepT(1)},20000)}
-  else if(o>.4&&u>40){$('tCheer').textContent='נסו ללכת על הקו ולפי החצים ✏️'}
+  else if(o>.4&&u>40){$('tCheer').textContent='נסו ללכת על הקו ולפי החצים ✏️';$('tCheer').dir='rtl'}
 }
 const ro=new ResizeObserver(()=>{if(!$('trace').classList.contains('hide'))sizeTrace()});ro.observe(cv);
 $('tSets').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;clearTimeout(timer);T.set=b.dataset.set;T.i=0;startTrace();clearTrace()});
