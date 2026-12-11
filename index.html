@@ -88,6 +88,10 @@ svg .m-joy{display:none}
 .st.cur{background:var(--c1);color:#fff;animation:pulse2 1.4s infinite}
 .st.lock{opacity:.45}
 .st.goal{background:#ffd31a;font-size:40px}
+.stn.tre .st{background:linear-gradient(#ffe066,#ffb020);font-size:clamp(34px,8vw,46px);width:clamp(86px,21vw,116px)}
+.stn.tre .st.lock{opacity:.75}
+.stn.tre .st.cur{background:linear-gradient(#ffe066,#ff8a00);animation:pulse2 1s infinite}
+.stn.tre .st.done{background:linear-gradient(#b8f0da,#2bbf9a)}
 @keyframes pulse2{50%{transform:scale(1.08)}}
 .owl-map{position:absolute;inset-inline-end:-34%;top:-30px;width:clamp(96px,24vw,124px);z-index:3}
 .tapme{position:absolute;bottom:2px;inset-inline-start:-6px;font-size:40px;z-index:2;animation:tap 1s ease-in-out infinite;pointer-events:none}
@@ -444,7 +448,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 44</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 45</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -560,7 +564,7 @@ const he=t=>[[t,'he']],en=t=>[[t,'en']];
 /* ---- kid + stars ---- */
 function paintKid(){const k=K();applyBg();$('kidBtn').innerHTML=k?`<span style="font-size:1.4em">${k.av}</span>${esc(k.name)}`:'👤';$('stars').textContent=k?k.stars:0;$('albN').textContent=`${nStk(k)}/30`}
 function addStar(){const k=K();if(!k)return[];k.stars++;save();paintKid();
-  if(k.stars%10===0){const n=k.stars/10;if(n<=STK.length){const s=STK[n-1];showPrize(s);return PB.stkNew(s)}return PB.wow()}return[]}
+  if(k.stars%10===0)return PB.wow();return[]}
 
 /* ---- navigation ---- */
 const SCR=['home','game','letters','trace','who','album','folder','map','mem','drag'];
@@ -870,13 +874,17 @@ $('gLang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');
 const STK=[['🦁','אַרְיֵה','אריה'],['🐘','פִּיל','פיל'],['🦒','גִ\'ירָפָה','ג\'ירפה'],['🐼','פַּנְדָּה','פנדה'],['🦊','שׁוּעָל','שועל'],['🐸','צְפַרְדֵּעַ','צפרדע'],['🐵','קוֹף','קוף'],['🦄','חַד קֶרֶן','חד קרן'],['🐙','תְּמָנוּן','תמנון'],['🐢','צָב','צב'],
   ['🐬','דּוֹלְפִין','דולפין'],['🦋','פַּרְפַּר','פרפר'],['🐞','פָּרַת משֶׁה רַבֵּנוּ','פרת משה רבנו'],['🐧','פִּינְגְּוִין','פינגווין'],['🦉','יַנְשׁוּף','ינשוף'],['🐨','קוֹאָלָה','קואלה'],['🦓','זֶבְּרָה','זברה'],['🐳','לִוְיָתָן','לווייתן'],['🦖','דִּינוֹזָאוּר','דינוזאור'],['🐝','דְּבוֹרָה','דבורה'],
   ['🦜','תֻּכִּי','תוכי'],['🐰','אַרְנָב','ארנב'],['🐻','דֹּב','דוב'],['🦔','קִפּוֹד','קיפוד'],['🐯','נָמֵר','נמר'],['🦩','פְלָמִינְגּוֹ','פלמינגו'],['🐿️','סְנָאִי','סנאי'],['🦀','סַרְטָן','סרטן'],['🐊','תַּנִּין','תנין'],['🚀','חֲלָלִית','חללית']];
-const nStk=k=>Math.min(STK.length,Math.floor((k?k.stars:0)/10));
+/* stickers now come from treasure stations on the journey; kids keep the ones they already earned by stars */
+const migStk=k=>{if(k&&k.stkN==null)k.stkN=Math.min(STK.length,Math.floor(k.stars/10))};
+const nStk=k=>{if(!k)return 0;migStk(k);return Math.min(STK.length,k.stkN)};
+const TRE=5,isTre=i=>i%TRE===TRE-1;
+const toTre=k=>{const at=(k&&k.map)||0;return TRE-1-(at%TRE)};
 function showPrize(s){$('pE').textContent=s[0];$('pN').textContent=s[2];$('prize').classList.remove('hide');clearTimeout(showPrize.t);showPrize.t=setTimeout(()=>$('prize').classList.add('hide'),7000)}
 $('pOk').addEventListener('click',()=>$('prize').classList.add('hide'));
 $('pAlb').addEventListener('click',()=>{$('prize').classList.add('hide');go('album')});
 function paintAlbum(){const k=K(),n=nStk(k);
-  $('albT').textContent=n<STK.length?`${n} מתוך ${STK.length} מדבקות · עוד ${10-k.stars%10} ★ למדבקה הבאה`:`אספת את כל ${STK.length} המדבקות! 🏆`;
-  $('stks').innerHTML=STK.map((s,i)=>i<n?`<button class="stk" data-s="${i}"><span>${s[0]}</span><small>${s[2]}</small></button>`:`<div class="stk lock"><span>${i===n?'🎁':'🔒'}</span><small>${i===n?`עוד ${10*(i+1)-k.stars} ★`:''}</small></div>`).join('')}
+  {const d=toTre(k);$('albT').textContent=n<STK.length?`${n} מתוך ${STK.length} מדבקות · ${d===0?'תיבת האוצר בתחנה הבאה! 🎁':`עוד ${d+1} תחנות לתיבת האוצר 🎁`}`:`אספת את כל ${STK.length} המדבקות! 🏆`}
+  $('stks').innerHTML=STK.map((s,i)=>i<n?`<button class="stk" data-s="${i}"><span>${s[0]}</span><small>${s[2]}</small></button>`:`<div class="stk lock"><span>${i===n?'🎁':'🔒'}</span><small>${i===n?'בתיבת האוצר הבאה':''}</small></div>`).join('')}
 $('stks').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;say(PB.stkName(STK[+b.dataset.s]));b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});
 
 /* ---- letters: learn grid ---- */
@@ -1269,9 +1277,9 @@ const STI=['🌟','🐢','🍎','🚀','🐬','🌈','🦋','🍦','⚽','🐘',
 let quest=null,justDone=-1;
 function mkSeq(){const out=[];while(out.length<5){const g=pick(POOL);if(!out.includes(g))out.push(g)}return out}
 function paintMap(){const k=K(),at=(k&&k.map)||0,from=Math.max(0,at-4),to=at+9;$('mapPath').style.paddingTop='';
-  $('mapT').textContent=`תחנה ${at+1}`;
+  {const d=toTre(k);$('mapT').textContent=isTre(at)?`תחנה ${at+1} · תיבת אוצר! 🎁`:`תחנה ${at+1} · עוד ${d+1} תחנות למדבקה 🎁`}
   $('mapPath').innerHTML=Array.from({length:to-from},(_,j)=>{const i=from+j,st=i<at?'done':i===at?'cur':'lock',side=['s1','s2','s1','s0'][((i-at)%4+4)%4];
-    return `<div class="stn ${side}">${i===at?'<div class="owl owl-map" id="mapOwl"></div><div class="tapme">👆</div>':''}<button class="st ${st}" data-st="${i}" ${st==='lock'?'disabled':''} aria-label="תחנה ${i+1}"><span>${st==='done'?'⭐':st==='cur'?'▶':STI[i%STI.length]}</span></button><small>${i+1}</small></div>`}).join('');
+    return `<div class="stn ${side}${isTre(i)?' tre':''}">${i===at?'<div class="owl owl-map" id="mapOwl"></div><div class="tapme">👆</div>':''}<button class="st ${st}" data-st="${i}" ${st==='lock'?'disabled':''} aria-label="תחנה ${i+1}"><span>${isTre(i)?(st==='done'?((k.tre&&k.tre[i]!=null)?STK[k.tre[i]][0]:'🏅'):st==='cur'?'🎁':'🎁'):st==='done'?'⭐':st==='cur'?'▶':STI[i%STI.length]}</span></button><small>${isTre(i)?'🎁 ':''}${i+1}</small></div>`}).join('');
   paintMascots();setTimeout(()=>bubble(pick(BUB.map),3200),900);const c=$('mapPath').querySelector('.st.cur');
   /* the current station always sits in the middle column, a little below the middle of the screen */
   const place=()=>{if(!c.isConnected)return;const r=c.getBoundingClientRect(),want=innerHeight*.58,abs=r.top+scrollY+r.height/2;
@@ -1294,8 +1302,10 @@ function paintQuest(){document.querySelectorAll('.qdots').forEach(d=>{d.classLis
 function questStep(){if(!quest)return false;quest.got++;paintQuest();return quest.got>=quest.need}
 function questNext(){if(!quest)return;if(quest.got>=quest.need)questDone();else launchQ()}
 function questDone(){const k=K(),q=quest;quest=null;document.body.classList.remove('inq');if(k&&q){k.map=Math.max(k.map||0,q.i+1);save()}
-  justDone=q?q.i:-1;fanfare();rain(90);const extra=[addStar(),addStar(),addStar()].flat();const[p]=praise(false);
-  go('map');say([[p,'he'],...extra])}
+  justDone=q?q.i:-1;fanfare();rain(90);const extra=[addStar(),addStar(),addStar()].flat();const[p]=praise(false);let tre=[];
+  /* treasure station: a new sticker */
+  if(k&&q&&isTre(q.i)){migStk(k);if(k.stkN<STK.length){k.stkN++;k.tre=k.tre||{};k.tre[q.i]=k.stkN-1;save();paintKid();const s=STK[k.stkN-1];setTimeout(()=>showPrize(s),1300);tre=PB.stkNew(s)}}
+  go('map');say([[p,'he'],...extra,...tre])}
 const afterRight=()=>{if(quest)questNext();else nextQ()};
 
 /* ---- the friend cheers in its own voice (recorded once, raised pitch so it sounds like a cartoon) ---- */
