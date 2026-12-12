@@ -101,6 +101,7 @@ svg .m-joy{display:none}
 .goBtn{pointer-events:auto;background:var(--c1);color:#fff;font-size:clamp(24px,5vw,32px);font-weight:900;border-radius:999px;padding:14px 34px;min-height:64px;box-shadow:0 7px 0 #c2473a;animation:pulse2 1.4s infinite}
 body.inq #tSets,body.inq #tPrev,body.inq #tNext,body.inq #gNext,body.inq #memNext,body.inq #drNext{display:none!important}
 #map .albumBar{margin:2px 0 8px}
+.gamesRow{display:flex;justify-content:center}.gamesBtn{background:var(--card);color:var(--ink);font-weight:700;font-size:17px;border-radius:999px;padding:8px 18px;min-height:44px;box-shadow:0 4px 0 var(--sh)}
 .mapTop{display:grid;grid-template-columns:2fr 1fr;gap:10px}
 .petBar{background:var(--c4)!important;color:#fff}
 .petPick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.petPick .pp{width:calc(33.3% - 7px)}
@@ -355,6 +356,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
 <section id="map" class="hide">
   <div class="mapTop"><button class="albumBar" data-go="album">📒 המדבקות שלי · <b id="albN">0/30</b></button><button class="albumBar petBar" id="petBtn">🐾 החבר שלי</button></div>
+  <div class="gamesRow"><button class="gamesBtn" data-go="games">🎲 כל המשחקים</button></div>
   <p class="prompt" id="mapT"></p>
   <div class="mapPath" id="mapPath"></div>
 </section>
@@ -499,7 +501,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 49</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 50</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -630,20 +632,21 @@ function openFolder(f){curFolder=f;mode='folder';const F=FOLDERS[f];show('folder
 $('ftiles').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 document.querySelectorAll('[data-folder]').forEach(b=>b.addEventListener('click',()=>{clearTimeout(timer);hush();openFolder(b.dataset.folder)}));
 let mode='home',timer=0;
-function show(id,t){SCR.forEach(s=>$(s).classList.toggle('hide',s!==id));$('homeBtn').classList.toggle('hide',id==='home'||id==='who'||id==='map');$('title').textContent=t||'מוכנים לכיתה א';window.scrollTo(0,0)}
+function show(id,t){SCR.forEach(s=>$(s).classList.toggle('hide',s!==id));$('homeBtn').classList.toggle('hide',id==='who'||id==='map');$('title').textContent=t||'מוכנים לכיתה א';window.scrollTo(0,0)}
 let albumBack=null;
 function go(m){
   if(m==='album'){const vis=SCR.find(x=>!$(x).classList.contains('hide'));albumBack=vis&&vis!=='album'&&vis!=='who'?{screen:vis,mode,folder:curFolder,title:$('title').textContent}:null}
   clearTimeout(timer);hush();if(quest){quest=null;document.body.classList.remove('inq')}paintQuest();if(mode==='home'||m==='home'||m==='map')curFolder=null;mode=m;
   if(!K()&&m!=='who')m='who';
   if(m==='home')m='map';
+  if(m==='games'){fromGames=true;curFolder=null;show('home','כל המשחקים');return}
   if(m.startsWith('trace:')){T.set=m.split(':')[1];T.i=0;mode='trace';show('trace','כותבים באצבע');startTrace();return}
   if(m==='who'){show('who','מי משחק?');paintKids();return}
   if(m==='he'||m==='en'){show('letters',m==='he'?'אותיות בעברית':'English ABC');buildGrid();say(m==='he'?PB.tapHe():PB.tapEn());return}
   if(m==='trace'){show('trace','כותבים באצבע');startTrace();return}
   if(m==='album'){show('album','המדבקות שלי');paintAlbum();say(PB.album());return}
   if(m==='pet'){show('pet','החבר שלי');paintPrizes();setTimeout(()=>{mascot('happy');bubble(`היי! אני ${PETS[petOf()].nd}!`)},300);return}
-  if(m==='map'){curFolder=null;show('map','המסע שלי');paintMap();if(K()&&!PETS[K().pet])setTimeout(openPets,500);return}
+  if(m==='map'){curFolder=null;fromGames=false;show('map','המסע שלי');paintMap();if(K()&&!PETS[K().pet])setTimeout(openPets,500);return}
   if(m==='mem'){show('mem','זיכרון');paintMascots();startMem();return}
   if(m==='drag'){gid='drag';show('drag','שמים בסל');paintMascots();startDrag();return}
   startGame(m);
@@ -656,7 +659,8 @@ function backFromAlbum(){const r=albumBack;albumBack=null;hush();curFolder=r.fol
   show(r.screen,r.title);
   if(r.screen==='game'&&G){if(G.done)nextQ();else say(G.ask)}
   else if(r.screen==='trace'){requestAnimationFrame(()=>{sizeTrace();paintTrace()});if(T.done)stepT(1);else tSpeak()}}
-$('homeBtn').addEventListener('click',()=>{if(quest){go('map');return}if(mode==='album'&&albumBack){backFromAlbum();return}if(curFolder&&mode!=='folder'&&mode!=='album'){clearTimeout(timer);hush();openFolder(curFolder)}else go('home')});
+$('homeBtn').addEventListener('click',()=>{if(quest){go('map');return}if(mode==='album'&&albumBack){backFromAlbum();return}if(curFolder&&mode!=='folder'&&mode!=='album'){clearTimeout(timer);hush();openFolder(curFolder)}else if(mode==='games')go('map');else go(fromGames?'games':'home')});
+var fromGames=false;
 $('kidBtn').addEventListener('click',()=>go('who'));
 
 /* ---- learning memory: per-kid level per game, weak items, confusions, accuracy ---- */
