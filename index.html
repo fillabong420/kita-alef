@@ -530,7 +530,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verShow">גרסה 1.1</span><span hidden id="verNote">גרסה 54</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verShow">גרסה 1.2</span><span hidden id="verNote">גרסה 55</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -1483,7 +1483,7 @@ const piece=([k,x,y,w,h,c,down],on,act)=>{const a=on?`fill="${c}"`:`fill="none" 
 const PB2={
   colorIs:c=>he(`זֶה ${c[1]}`),shOnly:s=>he(`זֶה ${s[1]}`),shEx:s=>he(`${s[1]}!`),colEx:c=>he(`${c[1]}!`),
   oddAsk:()=>he('מָה שׁוֹנֶה מֵהַשְּׁאָר?'),oddRight:t=>he(['נָכוֹן! הַצֶּבַע שֶׁלּוֹ שׁוֹנֶה','נָכוֹן! הַצּוּרָה שֶׁלּוֹ שׁוֹנָה','נָכוֹן! הַגֹּדֶל שֶׁלּוֹ שׁוֹנֶה'][t]),oddNo:()=>he('זֶה דּוֹמֶה לָאֲחֵרִים. נַסּוּ שׁוּב'),
-  mixAsk:(a,b)=>he(`מְעַרְבְּבִים ${a[1]} וְ${b[1]}. אֵיזֶה צֶבַע יוֹצֵא?`),mixRight:(a,b,c)=>he(`${a[1]} וְ${b[1]} עוֹשִׂים ${c[1]}!`),
+  mixAsk:(a,b)=>he(`מְעַרְבְּבִים ${a[1]} וְ${b[1]}. אֵיזֶה צֶבַע יוֹצֵא?`),mixRight:(a,b,c)=>he(`כְּשֶׁמְּעָרְבְּבִים ${a[1]} עִם ${b[1]}, מְקַבְּלִים ${c[1]}!`),
   worldAsk:s=>he(`מָה בְּצוּרָה שֶׁל ${s[1]}?`),worldIs:(o,s)=>he(`${o} בְּצוּרָה שֶׁל ${s[1]}`),
   buildAsk:p=>he(`בּוֹנִים ${p}! אֵיזוֹ צוּרָה חֲסֵרָה?`),buildMore:()=>he('אֵיזוֹ צוּרָה חֲסֵרָה?'),buildDone:p=>he(`בָּנִינוּ ${p}!`),
   cshAsk:s=>he(`כַּמָּה ${SHPL[s[0]]} יֵשׁ?`),cshIs:(n,s)=>he(n===1?`יֵשׁ ${s[1]} אֶחָד`:`יֵשׁ ${MNUM[n]} ${SHPL[s[0]]}`),
