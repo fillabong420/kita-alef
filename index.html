@@ -530,7 +530,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 52</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verShow">גרסה 1.0</span><span hidden id="verNote">גרסה 53</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -1221,12 +1221,12 @@ $('updBtn').addEventListener('click',async()=>{
   try{
     const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw 0;
-    const nv=+(((await r.text()).match(/id="verNote">גרסה (\d+)/)||[0,0])[1]);
+    const tx=await r.text(),nv=+((tx.match(/id="verNote"[^>]*>גרסה (\d+)/)||[0,0])[1]),nshow=(tx.match(/id="verShow">גרסה ([\d.]+)/)||[0,nv])[1],show=$('verShow').textContent.replace('גרסה ','');
     if(nv>cur){
-      st.textContent=`נמצאה גרסה ${nv} – טוען…`;
+      st.textContent=`נמצאה גרסה ${nshow} – טוען…`;
       try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(_){}
       setTimeout(()=>location.reload(),700);
-    }else st.textContent=`אין גרסה חדשה כרגע (יש לכם את גרסה ${cur}). עדכון שפורסם עכשיו מגיע אחרי כמה דקות.`;
+    }else st.textContent=`אין גרסה חדשה כרגע (יש לכם את גרסה ${show}). עדכון שפורסם עכשיו מגיע אחרי כמה דקות.`;
   }catch(_){st.textContent='אין חיבור לאינטרנט כרגע – נסו שוב כשיש רשת'}
 });
 
