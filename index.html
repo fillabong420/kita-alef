@@ -248,7 +248,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <button class="fold" style="--c:var(--c1)" data-folder="num"><span class="sym">1 2 3</span><span class="lb">מספרים</span><small>חיבור, חיסור, ספירה ועוד</small></button>
     <button class="fold" style="--c:var(--c2)" data-folder="he"><span class="sym">א ב</span><span class="lb">אותיות</span><small>לומדים, משחקים וכותבים</small></button>
     <button class="fold" style="--c:var(--c4)" data-folder="en"><span class="sym en">ABC</span><span class="lb">English</span><small>אותיות ומספרים באנגלית</small></button>
-    <button class="fold" style="--c:var(--c5)" data-folder="shp"><span class="sym">▲●■</span><span class="lb">צורות וצבעים</span><small>10 משחקים</small></button>
+    <button class="fold" style="--c:var(--c5)" data-folder="shp"><span class="sym">▲●■</span><span class="lb">צורות וצבעים</span><small>9 משחקים</small></button>
   </div>
 </section>
 <section id="folder" class="hide">
@@ -530,7 +530,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verShow">גרסה 1.0</span><span hidden id="verNote">גרסה 53</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verShow">גרסה 1.1</span><span hidden id="verNote">גרסה 54</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -1551,8 +1551,8 @@ startMem=function(){$('memP').textContent=MEMK==='sh'?'מוצאים זוגות �
   $('memG').innerHTML=cards.map((c,i)=>`<button class="mc" data-m="${i}" aria-label="קלף"><span class="mf">${c.h}</span><span class="mb">?</span></button>`).join('');$('memNext').classList.add('hide')};
 var MEMK='he';
 FOLDERS.shp={t:'צורות וצבעים',items:[['shp','▲●','איפה הצורה?','c5'],['pat','🔺🔵?','מה בא אחרי?','c1'],['sort','🧺','מיון לסלים','c3'],['mix','🎨','ערבוב צבעים','c4'],['odd','🔵🔵🔴','מצא את השונה','c2'],
-  ['world','⚽🕐','צורות בעולם','c1'],['build','🏠','בונים תמונה','c3'],['cshp','🔺?','סופרים צורות','c4'],['memS','🃏','זיכרון צורות','c2'],['paint','🖌️','צובעים','c5']]};
-const SHG=['shp','pat','sort','mix','odd','world','build','cshp','memS','paint'];
+  ['world','⚽🕐','צורות בעולם','c1'],['build','🏠','בונים תמונה','c3'],['cshp','🔺?','סופרים צורות','c4'],['memS','🃏','זיכרון צורות','c2']]};
+const SHG=['shp','pat','sort','mix','odd','world','build','cshp','memS'];
 
 /* ---- start ---- */
 paintKid();paintMascots();
