@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+<script>/* the app moved to kita-alef.pages.dev: the old address passes the saved progress along */
+if(/github\.io$/.test(location.hostname)){document.documentElement.style.visibility='hidden';var d='';try{d=localStorage.getItem('kita-alef-v1')||''}catch(e){}location.replace('https://kita-alef.pages.dev/'+(d?'#import='+encodeURIComponent(d):''))}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -527,7 +530,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 51</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 52</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -570,6 +573,11 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,o);
   if(!o.kids&&(o.stars||o.max))S.kids=[{id:1,name:'',av:'🦁',stars:o.stars||0,max:o.max||10}],S.cur=1;
   delete S.stars;delete S.max}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* progress brought over from the old address: kids not here yet are added; for the same name, the one with more stars wins */
+try{const m=location.hash.match(/^#import=(.+)$/);if(m){history.replaceState(null,'',location.pathname);const o=JSON.parse(decodeURIComponent(m[1]));
+  if(o&&o.kids&&o.kids.length){if(!S.kids.length)Object.assign(S,o);
+    else o.kids.forEach(k=>{const x=S.kids.find(y=>y.name===k.name);if(!x){k.id=Math.max(0,...S.kids.map(y=>y.id))+1;S.kids.push(k)}else if((k.stars||0)>(x.stars||0))Object.assign(x,k,{id:x.id})});
+    if(!S.kids.some(k=>k.id===S.cur))S.cur=S.kids[0].id;save()}}}catch(e){}
 const K=()=>S.kids.find(k=>k.id===S.cur);
 /* numbers above 10 are switched off until 11–20 are recorded and approved */
 const MAX20=false;
