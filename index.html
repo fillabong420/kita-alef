@@ -153,6 +153,7 @@ body.inq #tSets,body.inq #tPrev,body.inq #tNext,body.inq #gNext,body.inq #memNex
 .mc .mf{background:var(--card2);transform:rotateY(180deg);font-size:clamp(40px,9vw,64px)}
 .mc .mf b{font-weight:900}.mc .mf .em{font-size:clamp(36px,8vw,58px)}
 .mc.up .mb{transform:rotateY(180deg)}.mc.up .mf{transform:rotateY(0)}
+.memG.dense .mc .mf{font-size:clamp(26px,6vw,48px)}.memG.dense .mc .mf .em{font-size:clamp(24px,5.5vw,44px)}.memG.dense .mc .mb{font-size:clamp(20px,5vw,34px)}.memG.dense .mc .mf .sv{width:80%;height:auto}
 .mc.got .mf{background:light-dark(#dcf7ee,#1f4d44);animation:pop .5s}
 .drN{color:var(--c1);font-size:1.4em}
 .drBox{position:relative;margin:8px auto;max-width:420px;min-height:130px;border-radius:26px;border:4px dashed rgba(120,130,170,.6);display:flex;align-items:center;justify-content:center;gap:10px;padding:10px}
@@ -530,7 +531,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verShow">גרסה 1.3</span><span hidden id="verNote">גרסה 56</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verShow">גרסה 1.4</span><span hidden id="verNote">גרסה 57</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -1427,7 +1428,12 @@ GAMES.bal={t:'בלונים',make(){const m=lim(),f=again(),t=f!=null&&+f<=m?+f:r
 
 /* ---- memory: Hebrew letter ↔ picture ---- */
 let MEM=null;
-function startMem(){const ds=shuffle(HE.slice()).slice(0,4);const cards=shuffle(ds.flatMap(d=>[{k:d[0],h:`<b>${d[0]}</b>`},{k:d[0],h:`<span class="em">${d[3]}</span>`}]));
+/* memory grows: each win adds a pair (2 cards), up to 12 pairs; kept per child and per kind */
+const MEM0=4,MEMMAX=12;
+const memN=kind=>{const k=K();return Math.min(MEMMAX,Math.max(MEM0,((k&&k.memP)||{})[kind]||MEM0))};
+function memGrid(n){const g=$('memG'),c=n*2,cols=c<=16?4:c<=20?5:6;g.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;g.classList.toggle('dense',cols>4)}
+function memWin(kind){const k=K();if(!k)return false;k.memP=k.memP||{};const n=memN(kind);if(n>=MEMMAX)return false;k.memP[kind]=n+1;save();return true}
+function startMem(){const n=memN('he'),ds=shuffle(HE.slice()).slice(0,n);memGrid(n);const cards=shuffle(ds.flatMap(d=>[{k:d[0],h:`<b>${d[0]}</b>`},{k:d[0],h:`<span class="em">${d[3]}</span>`}]));
   MEM={ds,cards,open:[],done:new Set(),busy:false,miss:0};
   $('memG').innerHTML=cards.map((c,i)=>`<button class="mc" data-m="${i}" aria-label="קלף"><span class="mf">${c.h}</span><span class="mb">?</span></button>`).join('');$('memNext').classList.add('hide')}
 $('memG').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b||!MEM||MEM.busy)return;const i=+b.dataset.m,c=MEM.cards[i];
@@ -1435,7 +1441,7 @@ $('memG').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b||!M
   const[a,z]=MEM.open,ca=MEM.cards[a],cz=MEM.cards[z];MEM.open=[];
   if(ca.k===cz.k){MEM.done.add(ca.k);[a,z].forEach(j=>$('memG').children[j].classList.add('got'));celebrate(b,MEM.miss===0);const d=MEM.kind==='sh'?MEM.ds.find(x=>x.k===ca.k):HE.find(x=>x[0]===ca.k);
     const extra=addStar();say([...(MEM.kind==='sh'?PB.shapeIs(d.s,d.c):PB.heLike(d)),...extra]);
-    if(MEM.done.size===MEM.ds.length){setTimeout(()=>{fanfare();rain();if(quest){questStep();setTimeout(questNext,1200)}else $('memNext').classList.remove('hide')},700)}}
+    if(MEM.done.size===MEM.ds.length){const grew=memWin(MEM.kind==='sh'?'sh':'he');$('memNext').textContent=grew?'משחק חדש – עוד 2 קלפים ⬅':'משחק חדש ⬅';setTimeout(()=>{fanfare();rain();if(quest){questStep();setTimeout(questNext,1200)}else $('memNext').classList.remove('hide')},700)}}
   else{MEM.busy=true;MEM.miss++;oops();setTimeout(()=>{[a,z].forEach(j=>$('memG').children[j].classList.remove('up'));MEM.busy=false},1000)}});
 $('memNext').addEventListener('click',()=>startMem());
 
@@ -1545,7 +1551,9 @@ Object.assign(GAMES,{
 /* memory with shapes: pairs of the same colored shape */
 const _startMem=startMem;
 startMem=function(){$('memP').textContent=MEMK==='sh'?'מוצאים זוגות של צורות':'מוצאים זוגות: אות ותמונה';if(MEMK!=='sh'){_startMem();MEM.kind='he';return}
-  const ss=shuffle(SH.slice()).slice(0,4),cs=shuffle(CL.slice()).slice(0,4),ds=ss.map((s,i)=>({k:s[0],s,c:cs[i]}));
+  const n=memN('sh');memGrid(n);const combos=shuffle(SH.flatMap(s=>CL.map(c=>({k:s[0]+c[0],s,c}))));const ds=[];
+  for(const x of combos){if(ds.length>=n)break;if(!ds.some(y=>y.s===x.s||y.c===x.c))ds.push(x)}
+  for(const x of combos){if(ds.length>=n)break;if(!ds.includes(x))ds.push(x)}
   const cards=shuffle(ds.flatMap(d=>[d,d].map(x=>({k:x.k,h:svg(x.s[0],x.c[0])}))));
   MEM={ds,cards,open:[],done:new Set(),busy:false,miss:0,kind:'sh'};
   $('memG').innerHTML=cards.map((c,i)=>`<button class="mc" data-m="${i}" aria-label="קלף"><span class="mf">${c.h}</span><span class="mb">?</span></button>`).join('');$('memNext').classList.add('hide')};
