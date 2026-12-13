@@ -20,6 +20,32 @@
 @font-face{font-family:'Rubik';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/rubik-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Fredoka';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fredoka-hebrew-600-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:'Fredoka';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+.mixr{display:flex;justify-content:center;align-items:center;gap:clamp(8px,2vw,18px);direction:ltr;margin:10px 0}
+.mixr b{font-size:clamp(30px,6vw,48px);color:var(--ink)}
+.blob{display:grid;place-items:center;width:clamp(60px,14vw,110px);aspect-ratio:1;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;border:4px solid rgba(0,0,0,.14);transition:transform .6s}
+.blob.q{border:4px dashed var(--c1);font-size:44px;font-weight:900;color:var(--c1);background:transparent}
+.blob.q.fill{border-style:solid;border-color:rgba(0,0,0,.14);animation:pop .7s .3s both}
+.blob.goR{transform:translateX(18px) rotate(12deg)}.blob.goL{transform:translateX(-18px) rotate(-12deg)}
+.bigS .sv{width:clamp(90px,20vw,150px);height:auto;display:block;margin:4px auto}
+.bld{display:block;width:min(70vw,300px);height:auto;margin:6px auto;background:var(--card2);border-radius:22px}
+.bld .act{animation:blink 1s infinite;stroke:var(--c1)!important}
+@keyframes blink{50%{opacity:.25}}
+.cshp{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px;margin:6px auto}
+.cshp .sv{width:clamp(42px,9vw,70px);height:auto;transition:transform .3s}
+.cshp .sv.lit{transform:scale(1.25);filter:drop-shadow(0 0 8px rgba(255,210,31,1))}
+.brush{font-size:clamp(50px,10vw,80px);display:flex;align-items:center;justify-content:center;gap:12px;direction:ltr}
+.brush span{width:clamp(44px,9vw,64px);aspect-ratio:1;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;border:4px dashed #bbb;transition:background .3s}
+.brush span.on{border:4px solid rgba(0,0,0,.14)}
+.brush span.on{animation:pop .5s}
+.a svg.painted{animation:pop .6s}
+.srtI{min-height:clamp(80px,18vw,130px);display:grid;place-items:center}.srtI .sv{width:clamp(80px,18vw,130px);height:auto;animation:pop .4s}
+.qdots2{text-align:center;font-weight:900;opacity:.6}
+.a.bk{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:150px}
+.bin{font-size:clamp(46px,9vw,70px);display:flex;align-items:center;gap:8px}
+.sw.sm,.sv.sm{width:clamp(30px,6vw,46px)!important;height:auto;max-width:none}
+.binIn{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:34px}
+.sv.mi{width:clamp(26px,5vw,36px)!important;height:auto}
 </style>
 <style>
 /* VOICE: warm, playful, huge and simple — a 5-year-old taps it alone.
@@ -219,7 +245,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
     <button class="fold" style="--c:var(--c1)" data-folder="num"><span class="sym">1 2 3</span><span class="lb">מספרים</span><small>חיבור, חיסור, ספירה ועוד</small></button>
     <button class="fold" style="--c:var(--c2)" data-folder="he"><span class="sym">א ב</span><span class="lb">אותיות</span><small>לומדים, משחקים וכותבים</small></button>
     <button class="fold" style="--c:var(--c4)" data-folder="en"><span class="sym en">ABC</span><span class="lb">English</span><small>אותיות ומספרים באנגלית</small></button>
-    <button class="fold" style="--c:var(--c5)" data-go="shp"><span class="sym">▲●■</span><span class="lb">צורות וצבעים</span><small>בעברית ובאנגלית</small></button>
+    <button class="fold" style="--c:var(--c5)" data-folder="shp"><span class="sym">▲●■</span><span class="lb">צורות וצבעים</span><small>10 משחקים</small></button>
   </div>
 </section>
 <section id="folder" class="hide">
@@ -363,7 +389,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
 <section id="mem" class="hide">
   <div class="board">
-    <p class="prompt">מוצאים זוגות: אות ותמונה</p>
+    <p class="prompt" id="memP">מוצאים זוגות: אות ותמונה</p>
     <div class="memG" id="memG"></div>
     <div class="tools"><button class="big hide" id="memNext">משחק חדש ⬅</button><div class="owl owl-g"></div></div>
     <div class="qdots hide"></div>
@@ -501,7 +527,7 @@ main{padding:4px max(3vw,14px) 32px;max-width:1100px;margin:0 auto}
 
     <section class="sec">
       <h3>ℹ️ על האפליקציה</h3>
-      <div class="row"><span class="note" id="verNote">גרסה 50</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
+      <div class="row"><span class="note" id="verNote">גרסה 51</span><button class="opt" id="updBtn">🔄 בדיקת עדכון</button></div>
       <p class="note" id="updNote" aria-live="polite"></p>
       <p class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a> · האפליקציה לא אוספת שום מידע ולא מציגה פרסומות.</p>
     </section>
@@ -647,7 +673,7 @@ function go(m){
   if(m==='album'){show('album','המדבקות שלי');paintAlbum();say(PB.album());return}
   if(m==='pet'){show('pet','החבר שלי');paintPrizes();setTimeout(()=>{mascot('happy');bubble(`היי! אני ${PETS[petOf()].nd}!`)},300);return}
   if(m==='map'){curFolder=null;fromGames=false;show('map','המסע שלי');paintMap();if(K()&&!PETS[K().pet])setTimeout(openPets,500);return}
-  if(m==='mem'){show('mem','זיכרון');paintMascots();startMem();return}
+  if(m==='mem'||m==='memS'){MEMK=m==='memS'?'sh':'he';show('mem',m==='memS'?'זיכרון צורות':'זיכרון');paintMascots();startMem();return}
   if(m==='drag'){gid='drag';show('drag','שמים בסל');paintMascots();startDrag();return}
   startGame(m);
 }
@@ -772,7 +798,7 @@ function allPhrases(){
   EN.forEach(d=>[true,false].forEach(up=>{add(PB.ecAsk(up,d[0]));add(PB.ecThat(up,d[0]))}));EN.forEach(d=>add(PB.ecRight(d[0])));
   CVC.forEach(([w])=>{add(PB.blAsk(w));add(PB.blRight(w));add(PB.blThat(w))});
   STK.forEach(x=>{add(PB.stkNew(x));add(PB.stkName(x))});
-  add(PB.ennCntAsk());add(PB.ennAgain());
+  add(PB.ennCntAsk());add(PB.ennAgain());shapePhrases(add);
   ['wow','tapHe','tapEn','album','voiceOn','hello','hi','testHe','testEn','rateHe'].forEach(k=>add(PB[k]()));
   const seen=new Set();return o.filter(([t,l])=>{const k=l+'|'+t;if(seen.has(k))return false;seen.add(k);return true});
 }
@@ -1321,10 +1347,11 @@ $('przWear').addEventListener('click',e=>{const b=e.target.closest('[data-wear]'
 $('przBg').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;K().bg=b.dataset.bg;save();applyBg();paintPrizes();ding()});
 
 /* ---- the journey: the app's main screen. Every station is 5 questions mixed from all the games ---- */
-const POOL=['add','sub','ten','cmp','count','num','seq','nb','bal','drag','heq','snd','mem','ewd','enq','ecase','esnd','enn','shp','trace'];
+const POOL=['add','sub','ten','cmp','count','num','seq','nb','bal','drag','heq','snd','mem','ewd','enq','ecase','esnd','enn','shp','shp2','trace'];
 const STI=['🌟','🐢','🍎','🚀','🐬','🌈','🦋','🍦','⚽','🐘','🌻','🎈','🦄','🐙','🍉','🚂','🦁','🎨','🐝','🏰'];
 let quest=null,justDone=-1;
-function mkSeq(){const out=[];while(out.length<5){const g=pick(POOL);if(!out.includes(g))out.push(g)}return out}
+function mkSeq(){const out=[],raw=[];while(out.length<5){const g=pick(POOL);if(raw.includes(g))continue;raw.push(g);
+  if(g==='shp'||g==='shp2'){const o=shuffle(SHG.filter(x=>!out.includes(x)))[0];out.push(o)}else out.push(g)}return out}
 function paintMap(){const k=K(),at=(k&&k.map)||0,from=Math.max(0,at-4),to=at+9;$('mapPath').style.paddingTop='';
   {const d=toTre(k);$('mapT').textContent=isTre(at)?`תחנה ${at+1} · תיבת אוצר! 🎁`:`תחנה ${at+1} · עוד ${d+1} תחנות למדבקה 🎁`}
   $('mapPath').innerHTML=Array.from({length:to-from},(_,j)=>{const i=from+j,st=i<at?'done':i===at?'cur':'lock',side=['s1','s2','s1','s0'][((i-at)%4+4)%4];
@@ -1342,7 +1369,7 @@ $('mapPath').addEventListener('click',e=>{if(e.target.closest('.st.cur'))startSt
 /* runs question number quest.got of the station, in whatever screen its game needs */
 function launchQ(){clearTimeout(timer);hush();const g=quest.seq[quest.got],ttl=`🗺️ תחנה ${quest.i+1}`;mode=g;
   document.body.classList.add('inq');
-  if(g==='mem'){show('mem',ttl);paintMascots();startMem()}
+  if(g==='mem'||g==='memS'){MEMK=g==='memS'?'sh':'he';show('mem',ttl);paintMascots();startMem()}
   else if(g==='drag'){gid='drag';show('drag',ttl);paintMascots();startDrag()}
   else if(g==='trace'){mode='trace';T.set=pick(['he','he','num','en']);T.i=rnd(TS[T.set].length);show('trace',ttl);startTrace()}
   else{if(g==='shp')S.shpLang=Math.random()<.5?'he':'en';startGame(g);$('title').textContent=ttl;$('gLang').classList.add('hide')}
@@ -1398,11 +1425,11 @@ function startMem(){const ds=shuffle(HE.slice()).slice(0,4);const cards=shuffle(
 $('memG').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b||!MEM||MEM.busy)return;const i=+b.dataset.m,c=MEM.cards[i];
   if(b.classList.contains('up')||MEM.done.has(c.k))return;b.classList.add('up');MEM.open.push(i);if(MEM.open.length<2){tone([660],.05);return}
   const[a,z]=MEM.open,ca=MEM.cards[a],cz=MEM.cards[z];MEM.open=[];
-  if(ca.k===cz.k){MEM.done.add(ca.k);[a,z].forEach(j=>$('memG').children[j].classList.add('got'));celebrate(b,MEM.miss===0);const d=HE.find(x=>x[0]===ca.k);
-    const extra=addStar();say([...PB.heLike(d),...extra]);
+  if(ca.k===cz.k){MEM.done.add(ca.k);[a,z].forEach(j=>$('memG').children[j].classList.add('got'));celebrate(b,MEM.miss===0);const d=MEM.kind==='sh'?MEM.ds.find(x=>x.k===ca.k):HE.find(x=>x[0]===ca.k);
+    const extra=addStar();say([...(MEM.kind==='sh'?PB.shapeIs(d.s,d.c):PB.heLike(d)),...extra]);
     if(MEM.done.size===MEM.ds.length){setTimeout(()=>{fanfare();rain();if(quest){questStep();setTimeout(questNext,1200)}else $('memNext').classList.remove('hide')},700)}}
   else{MEM.busy=true;MEM.miss++;oops();setTimeout(()=>{[a,z].forEach(j=>$('memG').children[j].classList.remove('up'));MEM.busy=false},1000)}});
-$('memNext').addEventListener('click',startMem);
+$('memNext').addEventListener('click',()=>startMem());
 
 /* ---- basket: drag (or tap) apples into the basket ---- */
 let DR=null;
@@ -1420,6 +1447,104 @@ $('drag').addEventListener('pointerup',e=>{if(!dragEl)return;const el=dragEl;dra
   const inBox=e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top&&e.clientY<b.bottom;
   if(el.parentElement.id==='drPile'){if(!moved||inBox)dropIn(el);else el.style.transform=''}else{el.style.transform='';if(!moved||!inBox)backOut(el)}});
 $('drNext').addEventListener('click',startDrag);
+
+
+/* ---- shapes & colors folder: 9 more games ---- */
+const WHT=['#ffffff','לָבָן','הַלָּבָן','white','לבן'];
+const SHPL={circle:'עִגּוּלִים',square:'רִבּוּעִים',triangle:'מְשֻׁלָּשִׁים',rectangle:'מַלְבְּנִים',star:'כּוֹכָבִים',heart:'לְבָבוֹת'};
+const SHPD={circle:'עיגולים',square:'ריבועים',triangle:'משולשים',rectangle:'מלבנים',star:'כוכבים',heart:'לבבות'};
+const MNUM=['','אֶחָד','שְׁנֵי','שְׁלוֹשָׁה','אַרְבָּעָה','חֲמִשָּׁה','שִׁשָּׁה','שִׁבְעָה'];
+const MIX=[[0,3,4],[1,3,2],[0,1,5],[0,'w',6]];const cOf=i=>i==='w'?WHT:CL[i];
+const WORLD={circle:[['⚽','הַכַּדּוּר'],['🕐','הַשָּׁעוֹן'],['🍪','הָעוּגִיָּה'],['🌕','הַיָּרֵחַ'],['🍊','הַתַּפּוּז']],
+  triangle:[['⛺','הָאֹהֶל'],['🍕','הַפִּיצָה'],['🧀','הַגְּבִינָה']],
+  rectangle:[['🚪','הַדֶּלֶת'],['📱','הַטֶּלֶפוֹן'],['📕','הַסֵּפֶר'],['✉️','הַמַּעֲטָפָה']],
+  square:[['🎁','הַמַּתָּנָה'],['🧇','הַוָּפֶל'],['🎲','הַקֻּבִּיָּה'],['🪟','הַחַלּוֹן']]};
+const SHK=k=>SH.find(s=>s[0]===k);
+/* build-a-picture: pieces in a 200x200 box; each step fills one shape (one or more pieces) */
+const PICS=[
+  ['בַּיִת',[[['square',45,85,110,100,'#ffd21f']],[['triangle',25,20,150,68,'#e63946']],[['rectangle',86,125,30,60,'#8b5a2b']]]],
+  ['עֵץ',[[['triangle',45,15,110,120,'#2a9d4b']],[['rectangle',86,135,28,55,'#8b5a2b']]]],
+  ['מְכוֹנִית',[[['rectangle',15,85,170,55,'#e63946']],[['square',62,48,52,40,'#9fd3ff']],[['circle',35,120,46,46,'#333'],['circle',120,120,46,46,'#333']]]],
+  ['חֲלָלִית',[[['rectangle',72,62,56,100,'#2f6fe4']],[['triangle',72,12,56,50,'#e63946']],[['circle',85,80,30,30,'#ffd21f']]]],
+  ['גְּלִידָה',[[['circle',58,22,84,84,'#ff7eb6']],[['triangle',62,85,76,105,'#e0a458',1]]]],
+  ['סִירָה',[[['rectangle',25,140,150,38,'#8b5a2b']],[['triangle',70,25,90,110,'#ffffff']],[['circle',22,18,36,36,'#ffd21f']]]]];
+const piece=([k,x,y,w,h,c,down],on,act)=>{const a=on?`fill="${c}"`:`fill="none" stroke-dasharray="7 6"`,cl=act?' class="act"':'',st=`stroke="${on?'rgba(0,0,0,.3)':'#999'}" stroke-width="3"${cl}`;
+  if(k==='circle')return`<ellipse cx="${x+w/2}" cy="${y+h/2}" rx="${w/2}" ry="${h/2}" ${a} ${st}/>`;
+  if(k==='triangle')return down?`<path d="M${x} ${y}H${x+w}L${x+w/2} ${y+h}Z" ${a} ${st}/>`:`<path d="M${x+w/2} ${y}L${x+w} ${y+h}H${x}Z" ${a} ${st}/>`;
+  return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" ${a} ${st}/>`};
+const PB2={
+  colorIs:c=>he(`זֶה ${c[1]}`),shOnly:s=>he(`זֶה ${s[1]}`),shEx:s=>he(`${s[1]}!`),colEx:c=>he(`${c[1]}!`),
+  oddAsk:()=>he('מָה שׁוֹנֶה מֵהַשְּׁאָר?'),oddRight:t=>he(['נָכוֹן! הַצֶּבַע שֶׁלּוֹ שׁוֹנֶה','נָכוֹן! הַצּוּרָה שֶׁלּוֹ שׁוֹנָה','נָכוֹן! הַגֹּדֶל שֶׁלּוֹ שׁוֹנֶה'][t]),oddNo:()=>he('זֶה דּוֹמֶה לָאֲחֵרִים. נַסּוּ שׁוּב'),
+  mixAsk:(a,b)=>he(`מְעַרְבְּבִים ${a[1]} וְ${b[1]}. אֵיזֶה צֶבַע יוֹצֵא?`),mixRight:(a,b,c)=>he(`${a[1]} וְ${b[1]} עוֹשִׂים ${c[1]}!`),
+  worldAsk:s=>he(`מָה בְּצוּרָה שֶׁל ${s[1]}?`),worldIs:(o,s)=>he(`${o} בְּצוּרָה שֶׁל ${s[1]}`),
+  buildAsk:p=>he(`בּוֹנִים ${p}! אֵיזוֹ צוּרָה חֲסֵרָה?`),buildMore:()=>he('אֵיזוֹ צוּרָה חֲסֵרָה?'),buildDone:p=>he(`בָּנִינוּ ${p}!`),
+  cshAsk:s=>he(`כַּמָּה ${SHPL[s[0]]} יֵשׁ?`),cshIs:(n,s)=>he(n===1?`יֵשׁ ${s[1]} אֶחָד`:`יֵשׁ ${MNUM[n]} ${SHPL[s[0]]}`),
+  paintAsk:(s,c)=>he(`בּוֹאוּ נִצְבַּע אֶת ${s[2]} בְּ${c[1]}. אֵיזֶה צֶבַע?`),paintWhere:s=>he(`וְעַכְשָׁו, אֵיפֹה ${s[2]}?`),
+  sortAsk:byC=>he(byC?'מְמַיְּנִים לְפִי צֶבַע':'מְמַיְּנִים לְפִי צוּרָה'),sortNo:byC=>he(byC?'הַצֶּבַע לֹא מַתְאִים. נַסּוּ שׁוּב':'הַצּוּרָה לֹא מַתְאִימָה. נַסּוּ שׁוּב'),sortDone:()=>he('מִיַּנְּנוּ הַכֹּל!'),good:()=>he('נָכוֹן מְאוֹד!')};
+function shapePhrases(add){const C=[...CL,WHT];
+  C.forEach(c=>{add(PB2.colorIs(c));add(PB2.colEx(c))});SH.forEach(s=>{add(PB2.shOnly(s));add(PB2.shEx(s));add(PB2.worldAsk(s));add(PB2.cshAsk(s));add(PB2.paintWhere(s));
+    for(let n=1;n<=6;n++)add(PB2.cshIs(n,s));CL.slice(0,6).forEach(c=>add(PB2.paintAsk(s,c)))});
+  add(PB2.oddAsk());[0,1,2].forEach(t=>add(PB2.oddRight(t)));add(PB2.oddNo());
+  MIX.forEach(([a,b,c])=>{[[a,b],[b,a]].forEach(([x,y])=>{add(PB2.mixAsk(cOf(x),cOf(y)));add(PB2.mixRight(cOf(x),cOf(y),cOf(c)))})});
+  Object.entries(WORLD).forEach(([k,os])=>os.forEach(o=>add(PB2.worldIs(o[1],SHK(k)))));
+  PICS.forEach(p=>{add(PB2.buildAsk(p[0]));add(PB2.buildDone(p[0]))});add(PB2.buildMore());
+  [true,false].forEach(b=>{add(PB2.sortAsk(b));add(PB2.sortNo(b))});add(PB2.sortDone());add(PB2.good())}
+const gsv=(k,c='#c9ccd6')=>svg(k,c);
+Object.assign(GAMES,{
+  pat:{t:'מה בא אחרי?',make(){let g;do{g=GAMES.seq.make()}while(!/class="pat"/.test(g.top));return g}},
+  odd:{t:'מצא את השונה',make(){const t=rnd(3),s=pick(SH),c=pick(CL);let it=Array.from({length:4},()=>({s,c,sz:1}));const k=rnd(4);
+    if(t===0)it[k]={s,c:pick(CL.filter(x=>x!==c)),sz:1};else if(t===1)it[k]={s:pick(SH.filter(x=>x!==s)),c,sz:1};else it[k]={s,c,sz:Math.random()<.5?.5:1.35};
+    if(t===2&&it[k].sz>1)it=it.map((x,i)=>i===k?{...x,sz:1}:{...x,sz:.62});
+    return{top:`<p class="prompt">מה שונה מהשאר?</p>`,opts:it.map((x,i)=>({v:i,h:svg(x.s[0],x.c[0]).replace('class="sv"',`class="sv" style="width:${70*x.sz}%"`),cls:'lite'})),v:k,
+      ask:PB2.oddAsk(),right:PB2.oddRight(t),wrong:()=>PB2.oddNo()}}},
+  mix:{t:'ערבוב צבעים',make(){const f=again(),m=MIX[f!=null&&MIX[+f]?+f:rnd(MIX.length)],sw=Math.random()<.5,a=cOf(sw?m[1]:m[0]),b=cOf(sw?m[0]:m[1]),c=cOf(m[2]);
+    const others=shuffle(CL.filter(x=>x!==c&&x!==a&&x!==b)).slice(0,2),opts=shuffle([c,...others]).map(x=>({v:x[0],h:`<span class="sw" style="background:${x[0]}"></span>`,cls:'lite',c:x}));
+    const blob=x=>`<span class="blob" style="background:${x}"></span>`;
+    return{key:String(MIX.indexOf(m)),cols:3,top:`<p class="prompt">מערבבים צבעים 🎨</p><div class="mixr">${blob(a[0])}<b>+</b>${blob(b[0])}<b>=</b><span class="blob q" id="mixQ">?</span></div>`,opts,v:c[0],
+      reveal(){const q=$('mixQ');if(q){q.textContent='';q.style.background=c[0];q.classList.add('fill')}document.querySelectorAll('#gTop .blob:not(.q)').forEach((x,i)=>x.classList.add(i?'goL':'goR'))},
+      ask:PB2.mixAsk(a,b),right:PB2.mixRight(a,b,c),wrong:o=>[...PB2.colorIs(o.c),...PB.again()]}}},
+  world:{t:'צורות בעולם',make(){const ks=Object.keys(WORLD),f=again(),k=f&&WORLD[f]?f:pick(ks),o=pick(WORLD[k]),s=SHK(k);
+    const pair={square:'rectangle',rectangle:'square'},oth=shuffle(ks.filter(x=>x!==k&&x!==pair[k])).slice(0,2).map(x=>[x,pick(WORLD[x])]);
+    const opts=shuffle([[k,o],...oth]).map(([kk,oo])=>({v:kk,w:oo[1],h:`<span class="em">${oo[0]}</span>`,cls:'lite'}));
+    return{key:k,cols:3,top:`<p class="prompt">מה בצורה של ${s[4]}?</p><div class="bigS">${svg(k,'#8fb3ff')}</div>`,opts,v:k,
+      ask:PB2.worldAsk(s),right:PB2.worldIs(o[1],s),wrong:x=>[...PB2.worldIs(x.w,SHK(x.v)),...PB.again()]}}},
+  build:{t:'בונים תמונה',make(){const f=again(),P=PICS.find(p=>p[0]===f)||pick(PICS),[name,steps]=P,filled=new Set(),cur={i:0};
+    const draw=()=>{const s=$('bldS');if(s)s.innerHTML=steps.map((st,i)=>st.map(pc=>piece(pc,filled.has(i),i===cur.i&&!filled.has(i))).join('')).join('')};
+    const B=['circle','square','triangle','rectangle'];
+    return{key:name,top:`<p class="prompt">בונים ${strip(name)} 🔨</p><svg id="bldS" class="bld" viewBox="0 0 200 200"></svg>`,right:PB2.buildDone(name),
+      steps:steps.map((st,i)=>{const k=st[0][0],s=SHK(k);const opts=shuffle([k,...shuffle(B.filter(x=>x!==k)).slice(0,2)]).map(x=>({v:x,h:gsv(x),cls:'lite'}));
+        return{v:k,cols:3,opts,ask:i?PB2.buildMore():PB2.buildAsk(name),right:PB2.shEx(s),mark(){cur.i=i;requestAnimationFrame(draw);setTimeout(draw,30)},reveal(){filled.add(i);draw()},wrong:o=>[...PB2.shOnly(SHK(o.v)),...PB.again()]}})}}},
+  cshp:{t:'סופרים צורות',make(){const f=again(),s=f&&SHK(f)||pick(SH),n=1+rnd(6),tot=Math.min(12,n+3+rnd(4));
+    const it=shuffle([...Array(n).fill(s),...Array.from({length:tot-n},()=>pick(SH.filter(x=>x!==s)))]);
+    return{key:s[0],top:`<p class="prompt">כמה ${SHPD[s[0]]} יש?</p><div class="cshp">${it.map(x=>svg(x[0],pick(CL)[0]).replace('class="sv"',`class="sv${x===s?' tg':''}"`)).join('')}</div>`,
+      opts:numOpts(near(n,1,7)),v:n,reveal(){document.querySelectorAll('#gTop .cshp .tg').forEach((x,i)=>setTimeout(()=>x.classList.add('lit'),i*200))},
+      ask:PB2.cshAsk(s),right:PB2.cshIs(n,s),wrong:()=>PB.cntAgain()}}},
+  paint:{t:'צובעים',make(){const s=pick(SH),c=pick(CL.slice(0,6)),cs=shuffle([c,...shuffle(CL.filter(x=>x!==c)).slice(0,3)]),ss=shuffle([s,...shuffle(SH.filter(x=>x!==s)).slice(0,3)]);
+    return{top:`<p class="prompt">צובעים 🖌️</p><div class="brush" id="pBr"><span id="pDot"></span>🖌️</div>`,right:PB.shapeIs(s,c),
+      steps:[{v:c[0],opts:cs.map(x=>({v:x[0],c:x,h:`<span class="sw" style="background:${x[0]}"></span>`,cls:'lite'})),ask:PB2.paintAsk(s,c),right:PB2.colEx(c),
+          reveal(){const d=$('pDot');if(d){d.style.background=c[0];d.classList.add('on')}},wrong:o=>[...PB2.colorIs(o.c),...PB.again()]},
+        {v:s[0],opts:ss.map(x=>({v:x[0],s:x,h:svg(x[0],'#ffffff'),cls:'lite'})),ask:PB2.paintWhere(s),
+          reveal(){const b=document.querySelector('#gAns .a.ok svg');if(b){b.setAttribute('fill',c[0]);b.classList.add('painted')}},wrong:o=>[...PB2.shOnly(o.s),...PB.again()]}]}}},
+  sort:{t:'מיון לסלים',make(){const byC=Math.random()<.5,A=byC?shuffle(CL.slice(0,6)).slice(0,2):shuffle(SH.slice()).slice(0,2);
+    const items=shuffle([0,0,1,1,rnd(2),rnd(2)].map(g=>byC?{g,s:pick(SH),c:A[g]}:{g,s:A[g],c:pick(CL)})),bins=[[],[]];
+    const lab=g=>byC?`<span class="sw sm" style="background:${A[g][0]}"></span>`:gsv(A[g][0],'#c9ccd6').replace('class="sv"','class="sv sm"');
+    const binH=g=>`<span class="bin">🧺${lab(g)}</span><span class="binIn">${bins[g].map(x=>svg(x.s[0],x.c[0]).replace('class="sv"','class="sv mi"')).join('')}</span>`;
+    return{top:`<p class="prompt">${byC?'ממיינים לפי צבע':'ממיינים לפי צורה'} 🧺</p><div class="srtI" id="srtI"></div><div class="qdots2" id="srtD"></div>`,right:PB2.sortDone(),
+      steps:items.map((x,i)=>({v:x.g,cols:2,opts:[0,1].map(g=>({v:g,cls:'lite bk',get h(){return binH(g)}})),ask:i?PB.shapeIs(x.s,x.c):[...PB2.sortAsk(byC),...PB.shapeIs(x.s,x.c)],right:PB2.good(),
+        mark(){$('srtI').innerHTML=svg(x.s[0],x.c[0]);$('srtD').textContent=`${i+1} / ${items.length}`},
+        reveal(){bins[x.g].push(x);const b=document.querySelector('#gAns .a.ok');if(b)b.innerHTML=binH(x.g);$('srtI').innerHTML=''},wrong:()=>PB2.sortNo(byC)}))}}}
+});
+/* memory with shapes: pairs of the same colored shape */
+const _startMem=startMem;
+startMem=function(){$('memP').textContent=MEMK==='sh'?'מוצאים זוגות של צורות':'מוצאים זוגות: אות ותמונה';if(MEMK!=='sh'){_startMem();MEM.kind='he';return}
+  const ss=shuffle(SH.slice()).slice(0,4),cs=shuffle(CL.slice()).slice(0,4),ds=ss.map((s,i)=>({k:s[0],s,c:cs[i]}));
+  const cards=shuffle(ds.flatMap(d=>[d,d].map(x=>({k:x.k,h:svg(x.s[0],x.c[0])}))));
+  MEM={ds,cards,open:[],done:new Set(),busy:false,miss:0,kind:'sh'};
+  $('memG').innerHTML=cards.map((c,i)=>`<button class="mc" data-m="${i}" aria-label="קלף"><span class="mf">${c.h}</span><span class="mb">?</span></button>`).join('');$('memNext').classList.add('hide')};
+var MEMK='he';
+FOLDERS.shp={t:'צורות וצבעים',items:[['shp','▲●','איפה הצורה?','c5'],['pat','🔺🔵?','מה בא אחרי?','c1'],['sort','🧺','מיון לסלים','c3'],['mix','🎨','ערבוב צבעים','c4'],['odd','🔵🔵🔴','מצא את השונה','c2'],
+  ['world','⚽🕐','צורות בעולם','c1'],['build','🏠','בונים תמונה','c3'],['cshp','🔺?','סופרים צורות','c4'],['memS','🃏','זיכרון צורות','c2'],['paint','🖌️','צובעים','c5']]};
+const SHG=['shp','pat','sort','mix','odd','world','build','cshp','memS','paint'];
 
 /* ---- start ---- */
 paintKid();paintMascots();
